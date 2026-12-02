@@ -2,7 +2,7 @@
 Rules: see CHANNEL_ANALYTICS.md. Avoid over-told classics (microwave, Fleming/penicillin, Velcro, Post-it, Newton's apple, Edison bulb).
 Verify every fact with 2 sources before scripting; mark single-source jokes.
 
-Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan safety hood (12-01/02).
+Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68).
 
 ## Next (ranked: underdog/medical first, then disasters, then absurd accidents)
 1. Alice Ball (1915-16) - 23-year-old chemist makes leprosy treatment injectable; dies at 24; a university president publishes it under his name; credited decades later.

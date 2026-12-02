@@ -1,0 +1,50 @@
+# Flash Discovery - daily production runbook
+
+The channel owner handed the channel over for 1-2 months: publish one animated Short per day, chosen and
+improved from the channel's own numbers. Approval to publish is standing (owner's words, 2026-12-01). English only.
+
+Channel: Flash Discovery, UCHqziRhuPxor-tt8JbGTAyw (@flashddiscovery). YouTube is reached ONLY through the Zapier
+connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitHubCLIAPI) and through this repo.
+
+## 0. Set up (fresh session)
+1. add_repo zellofiayoub-cyber/flash-discovery-media (push), clone, `git checkout production`.
+2. `cp -r studio ~/studio && cd ~/studio && npm i --no-audit --no-fund` (versions are pinned in package.json).
+3. Voice: `pip install --break-system-packages kokoro-onnx soundfile`; download
+   https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
+   into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
+4. Load the `cartoon-3d-short` skill and follow it (Look v2). Our working code is studio/src/videos/morgan/ (char3d.ts,
+   props.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
+   world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
+
+## 1. Review the numbers (every run, before choosing the story)
+- Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
+  likes, comments, shares, subscribersGained; sort_by "-views") and video_traffic_source_type.
+- Update shorts/CHANNEL_ANALYTICS.md: table row per video + what changed + the rule you take into today's script.
+- Reply to new comments when there is something real to say (no spam, no self-promotion).
+
+## 2. Choose the story
+- From shorts/BACKLOG.md (or a better find): a PERSON in danger or wronged + an invention/discovery that came of it.
+  Prefer stories rarely told on Shorts. Search to check they are not over-covered. Never repeat a done story.
+- Research with 2+ sources per fact; jokes are real facts. Write shorts/<slug>/SCRIPT.md (facts + sources + narration).
+- Narration 150-185 words (55-65 s at speed 1.18). Hook with stakes in the first 2 s. End with a one-line comment question.
+
+## 3. Produce
+- Voice: shorts/morgan/voice/tts.py + align.py (sentence-level TTS, word times snapped to energy minima) -> words.json,
+  then mkwords.py -> studio/src/videos/<slug>/words.ts.
+- Shots anchored to word indices (story.ts pattern). Check 1 still per shot (scripts/stills.mjs, scale 0.5) and FIX
+  framing before rendering: characters are ~1.6 m tall, faces at ~1.35 m; characters belong to a set group (reparent
+  shared ones into the active set); nothing within 1 m of a lens unless it is the subject.
+- Sound: shorts/morgan/audio/mix.py pattern (original synth score, SFX, ducking; music +3 dB, SFX -6 dB).
+- Render: `npx remotion bundle src/index.ts --out-dir .rbundle`, then two parallel `scripts/render_chunks.sh` halves
+  (resumable, ~25 frames/min total at 1080x1920). Background jobs die after 2 h: check and restart missing chunks.
+- Encode + captions + QA: shorts/morgan/final/encode.sh, captions.py, thumb.py (adapt the thumbnail words).
+
+## 4. Publish
+- Push ONLY the media to a throwaway orphan branch `media-<slug>` (video.mp4 < 100 MB, thumbnail.jpg), then Zapier
+  YouTube upload_video with raw.githubusercontent.com URLs: public, category 27, made_for_kids false, tags, en.
+- Post the comment-question as the first comment (commentThreads insert via the mutating API request).
+- After YouTube reports uploadStatus "uploaded", delete the remote media branch (`git push origin --delete media-<slug>`).
+- Commit code + SCRIPT.md + YOUTUBE.md + analytics to `production`.
+
+## 5. Report
+- Send the owner (Arabic) the video link, title, one line on what the numbers said and what you changed.
