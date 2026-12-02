@@ -48,3 +48,9 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
 
 ## 5. Report
 - Send the owner (Arabic) the video link, title, one line on what the numbers said and what you changed.
+
+## Notes from runs
+- 2026-12-02 (EP02 Alice Ball): shorts/ball/shots.py prints shot frame ranges (mid-shot still frames, audio/shots.txt).
+  Render at 1080x1920 with two scripts/rc_ball.sh-style halves took ~55 min for 1836 frames. Orbit cameras must be
+  centred on the character's actual spot (a 0.4 m offset turned medium close-ups into faces filling the frame).
+  In the narrow vertical frame, long props (forearm, vessel) must run along the lens axis, not across it.

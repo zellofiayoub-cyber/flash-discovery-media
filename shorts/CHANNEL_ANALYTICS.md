@@ -1,4 +1,25 @@
-# Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw) - review 2026-12-01 (data 2026-11-14..12-01)
+# Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
+
+## Review 2026-12-02 (Analytics API 11-02..12-02, plus live Data API counts)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 UTC | 76s | 260 (live, ~1.5 h) | n/a yet | n/a yet | 19 | 7.3% | 1 (our pinned question) | n/a | n/a |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1186 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 76 | 146s | 179% | 2 | 2.6% | 0 | 0 | 0 |
+Traffic (30 d): Shorts feed 2597 views (64% avg viewed), search 37, other pages 31, channel 13, subscribers 3.
+
+What changed: the four old titles were renamed (no more file names) and EP01 broke the 11-day gap. EP01 is getting the
+best like rate the channel has had (7.3% vs 2-4%) in its first hours: injustice + hero hook works. Analytics API has
+~2 days of lag, so EP01 retention is not in yet. No viewer comments yet (only our own question).
+
+Rule taken into EP02 (Alice Ball): same "wronged person + discovery" pattern (closest to Snow/Semmelweis winners), but
+SHORTER: 61 s (EP01 ran 76 s, over our 55-70 target) with the stakes ("exile, for life") inside the first 5 s, and
+a title that names the injustice ("He Took the Credit"). Ends on an open, easy-to-answer question
+("Who else deserves credit they never got?") to try to get the first real viewer comments.
+
+## Review 2026-12-01 (data 2026-11-14..12-01)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
 | John Snow cholera ("snow captions") | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |

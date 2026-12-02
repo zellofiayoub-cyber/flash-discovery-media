@@ -2,10 +2,9 @@
 Rules: see CHANNEL_ANALYTICS.md. Avoid over-told classics (microwave, Fleming/penicillin, Velcro, Post-it, Newton's apple, Edison bulb).
 Verify every fact with 2 sources before scripting; mark single-source jokes.
 
-Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68).
+Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68), EP02 Alice Ball (12-02, 88Vm4pVJH6I).
 
 ## Next (ranked: underdog/medical first, then disasters, then absurd accidents)
-1. Alice Ball (1915-16) - 23-year-old chemist makes leprosy treatment injectable; dies at 24; a university president publishes it under his name; credited decades later.
 2. Clair Patterson vs Thomas Midgley - leaded gasoline and CFCs; Midgley later strangled by his own pulley invention; Patterson found lead everywhere while dating the Earth.
 3. Henri Becquerel (1896) - cloudy Paris weather ruins his experiment; plates in a drawer fog anyway -> radioactivity.
 4. Mary Anderson (1903) - streetcar driver leans out in the snow -> wiper; companies say "no commercial value"; patent expires before cars take off.
