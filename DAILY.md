@@ -59,3 +59,4 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   before reading hand positions (props held in hands were landing 200 m away). Check every street camera against the
   car lanes (x = +-2.1) and parked cars: shot 1 first had a car drive through the lens, shot 2 sat inside a parked car.
   Render ran ~26-35 frames/min total with two halves (1894 frames in ~70 min).
+  Deleting the media branch with git push is cut off by the sandbox proxy: delete it with Zapier GitHub delete_branch.
