@@ -54,3 +54,8 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   Render at 1080x1920 with two scripts/rc_ball.sh-style halves took ~55 min for 1836 frames. Orbit cameras must be
   centred on the character's actual spot (a 0.4 m offset turned medium close-ups into faces filling the frame).
   In the narrow vertical frame, long props (forearm, vessel) must run along the lens axis, not across it.
+- 2026-12-03 (EP03 Clair Patterson): never post two Shorts the same morning (EP02, 3 h after EP01, got 8 views vs
+  EP01's 1.3k). Chars are added to several sets at build time: handWorld() now reparents the char into the shot's set
+  before reading hand positions (props held in hands were landing 200 m away). Check every street camera against the
+  car lanes (x = +-2.1) and parked cars: shot 1 first had a car drive through the lens, shot 2 sat inside a parked car.
+  Render ran ~26-35 frames/min total with two halves (1894 frames in ~70 min).

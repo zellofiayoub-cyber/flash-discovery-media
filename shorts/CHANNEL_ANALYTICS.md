@@ -1,5 +1,27 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-03 (Analytics API 11-03..12-03 still lags at 11-20 data; live Data API counts ~24 h after EP01/EP02)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1309 (live, ~25 h) | n/a yet | n/a yet | 51 | 3.9% | 1 (ours) | n/a | n/a |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 61s | 8 (live, ~22 h) | n/a yet | n/a yet | 0 | 0% | 1 (ours) | n/a | n/a |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1186 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 76 | 146s | 179% | 2 | 2.6% | 0 | 0 | 0 |
+Traffic (30 d, lagging): Shorts feed 2597 (64% viewed), search 37, other pages 31, channel 13, subscribers 3.
+
+What changed: EP01 reached ~1.3k views in a day (channel's best day-1, 51 likes). EP02, posted only 3 h after EP01,
+was barely tested by the feed (8 views): two uploads the same morning split the feed's test and the second one lost;
+its hook ("leprosy", "exile") was also slower and less concrete than EP01's numbers ("18 men went in, 11 died").
+Still no viewer comments on any video.
+
+Rule taken into EP03 (Clair Patterson): ONE upload per day, at least ~24 h after the previous one (EP03 goes out
+after 10:04 UTC). Title with a hard, physical stake in the first words ("He Found Poison in Every Human") like EP01,
+not an abstract one. Script 62 s, 30 shots (~2 s each), the antagonist joke (Midgley washing his hands in leaded fuel,
+then treated for lead poisoning) in the middle to hold the 30-40 s dip. Ends on a yes/no question about the viewer
+("Would you have kept fighting, if it cost you your funding?") - easier to answer than EP02's open "who else" question.
+
 ## Review 2026-12-02 (Analytics API 11-02..12-02, plus live Data API counts)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
