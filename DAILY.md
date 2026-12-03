@@ -12,9 +12,25 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
 3. Voice: `pip install --break-system-packages kokoro-onnx soundfile`; download
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
    into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
-4. Load the `cartoon-3d-short` skill and follow it (Look v2). Our working code is studio/src/videos/morgan/ (char3d.ts,
-   props.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
+4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
+   working code is studio/src/videos/patterson/ (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
    world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
+
+## Owner's rules (2026-12-03 feedback) - these override the skill's darker Look v2 defaults
+- BRIGHT AND COLOURFUL, never gloomy or "old": mostly daylight / bright interiors, saturated clean colours, no sepia,
+  no smog/dusk/night sets except one short beat when the story needs it, then back to bright. Light vignette only
+  (template Film.tsx: brightness +0.04, saturation +0.16, vignette 0.32). Check the stills sheet: mean luma >= 0.5,
+  no shot where the main subject sits in shadow.
+- Faces always bright and key-lit (a fill light on every face, no backlit or orange-dusk faces). Real people keep
+  their real skin tone; extras and crowds use a varied mix of tones.
+- THUMBNAIL = a curious picture, not big titles: one strange, bright, story-specific object or moment that makes people
+  ask "what is that?" (e.g. a man grinning with his hands in a bowl of red fuel; a bone full of metal balls), red
+  circle + arrow on it, at most a 2-3 word tag. Script: shorts/brand/curiosity_thumb.py <frame> cx cy r "TAG" out.jpg
+  (use a frame from the clean render seq). Plan that shot in the storyboard on purpose.
+- BRANDING at the end of every video: after the comment question, the 3.3 s branded outro shorts/brand/outro.mp4
+  (bolt logo, FLASH DISCOVERY, "A true story every day", voice "This was Flash Discovery. See you tomorrow.").
+  encode.sh appends it and writes video.mp4 = the upload file. The curiosity thumbnail carries a small bolt +
+  FLASH DISCOVERY mark too. Keep the same look, voice and sign-off every episode so viewers learn the channel.
 
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
@@ -37,10 +53,11 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
 - Sound: shorts/morgan/audio/mix.py pattern (original synth score, SFX, ducking; music +3 dB, SFX -6 dB).
 - Render: `npx remotion bundle src/index.ts --out-dir .rbundle`, then two parallel `scripts/render_chunks.sh` halves
   (resumable, ~25 frames/min total at 1080x1920). Background jobs die after 2 h: check and restart missing chunks.
-- Encode + captions + QA: shorts/morgan/final/encode.sh, captions.py, thumb.py (adapt the thumbnail words).
+- Encode + captions + outro + QA: shorts/patterson/final/encode.sh (appends shorts/brand/outro.mp4 -> video.mp4),
+  captions.py; thumbnail with shorts/brand/curiosity_thumb.py (not thumb.py).
 
 ## 4. Publish
-- Push ONLY the media to a throwaway orphan branch `media-<slug>` (video.mp4 < 100 MB, thumbnail.jpg), then Zapier
+- Push ONLY the media to a throwaway orphan branch `media-<slug>` (video.mp4 with the outro, < 100 MB, curiosity thumbnail.jpg), then Zapier
   YouTube upload_video with raw.githubusercontent.com URLs: public, category 27, made_for_kids false, tags, en.
 - Post the comment-question as the first comment (commentThreads insert via the mutating API request).
 - After YouTube reports uploadStatus "uploaded", delete the remote media branch (`git push origin --delete media-<slug>`).

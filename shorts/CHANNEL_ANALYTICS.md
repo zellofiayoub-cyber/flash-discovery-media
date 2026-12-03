@@ -22,6 +22,11 @@ not an abstract one. Script 62 s, 30 shots (~2 s each), the antagonist joke (Mid
 then treated for lead poisoning) in the middle to hold the 30-40 s dip. Ends on a yes/no question about the viewer
 ("Would you have kept fighting, if it cost you your funding?") - easier to answer than EP02's open "who else" question.
 
+Owner feedback 12-03 (after EP03): recent videos too dark / old-looking; covers must show a curious, strange object
+that makes people click (not big titles); add channel branding at the end. Done: EP03 cover replaced with a curiosity
+cover (Midgley grinning over the bowl of red leaded fuel, circled); from EP04 on: bright colourful grade, lit faces,
+branded outro, curiosity covers (rules in DAILY.md). Compare EP04+ views against EP01-EP03 to see if it works.
+
 ## Review 2026-12-02 (Analytics API 11-02..12-02, plus live Data API counts)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

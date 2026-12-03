@@ -54,9 +54,9 @@ const Inner: React.FC<{ idx: number }> = ({ idx }) => {
     const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.55, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
     const grade = new GradeEffect(GRADES.day, 1);
-    const bc = new BrightnessContrastEffect({ brightness: -0.03, contrast: 0.14 });
-    const hs = new HueSaturationEffect({ saturation: 0.04 });
-    const vig = new VignetteEffect({ offset: 0.22, darkness: 0.62 });
+    const bc = new BrightnessContrastEffect({ brightness: 0.04, contrast: 0.1 }); // owner 12-03: brighter
+    const hs = new HueSaturationEffect({ saturation: 0.16 }); // owner 12-03: more vivid colour
+    const vig = new VignetteEffect({ offset: 0.3, darkness: 0.32 }); // owner 12-03: light vignette only
     const comp = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType });
     comp.addPass(new RenderPass(scene, cam));
     if (on.ink) comp.addPass(ink);
