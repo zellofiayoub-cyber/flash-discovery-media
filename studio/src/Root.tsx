@@ -4,9 +4,11 @@ import { Test } from "./test/Test";
 import { MorganShort, MORGAN_FRAMES } from "./videos/morgan/Film";
 import { BallShort, BALL_FRAMES } from "./videos/ball/Film";
 import { PattersonShort, PATTERSON_FRAMES } from "./videos/patterson/Film";
+import { AndersonShort, ANDERSON_FRAMES } from "./videos/anderson/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="BallShort" component={BallShort} durationInFrames={BALL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PattersonShort" component={PattersonShort} durationInFrames={PATTERSON_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="AndersonShort" component={AndersonShort} durationInFrames={ANDERSON_FRAMES} fps={30} width={1080} height={1920} />
 </>);

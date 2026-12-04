@@ -1,5 +1,30 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-04 (live Data API counts at 08:45 UTC; Analytics API 11-04..12-04 now has EP01's first day only)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1337 live (173 in API, day 1) | 44s | 59% | 50 | 3.7% | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 61s | 115 live (~47 h) | n/a yet | n/a yet | 6 | 5.2% | 1 (ours) | n/a | n/a |
+| EP03 Clair Patterson "He Found Poison in Every Human..." | 12-03 10:29 | 62s | 10 live (~22 h) | n/a yet | n/a yet | 0 | 0% | 1 (ours) | n/a | n/a |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1186 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 76 | 146s | 179% | 2 | 2.6% | 0 | 0 | 0 |
+Traffic (30 d): Shorts feed 2764 (64% viewed), search 42, other pages 31, channel 14, subscribers 3.
+
+What changed: EP01 stalled at ~1.3k (it got its whole push on day 1). EP02 recovered a little (8 -> 115) once it
+had the feed to itself. EP03 is the weakest launch so far: 10 views in ~22 h. Its cover was swapped after upload and
+its look was the darkest of the three (smog, dusk, dark stage), and the topic (lead in the air, age of the Earth)
+is the most abstract - the same pattern as Thermus (abstract science = weak feed test). Hooks that win here are a
+concrete, everyday object or a body count, not a chemical. Still zero viewer comments on any video.
+
+Rule taken into EP04 (Mary Anderson, windshield wiper): an everyday object every viewer touches (the wiper) +
+injustice, hook "Every car on Earth uses her idea. She never earned a single cent from it." First episode in the
+owner's new bright look (snowy daylight street, sunny rooms, lit faces, mean luma ~0.6), branded outro and a planned
+curiosity cover (the motorman with his face plastered in snow). 59 s narration, 28 shots (~2.1 s each), a running
+visual gag (the motorman) and a cow for the "cattle rancher" beat. Posted >= 24 h after EP03 (after 10:30 UTC).
+Next check: does a bright, everyday-object short beat EP03's 10 views and get near EP01's day-1 (~1k)?
+
 ## Review 2026-12-03 (Analytics API 11-03..12-03 still lags at 11-20 data; live Data API counts ~24 h after EP01/EP02)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -77,3 +77,8 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   car lanes (x = +-2.1) and parked cars: shot 1 first had a car drive through the lens, shot 2 sat inside a parked car.
   Render ran ~26-35 frames/min total with two halves (1894 frames in ~70 min).
   Deleting the media branch with git push is cut off by the sandbox proxy: delete it with Zapier GitHub delete_branch.
+- 2026-12-04 (EP04 Mary Anderson): first episode in the bright look (studio/src/videos/anderson: snowy daylight street,
+  sunny rooms; hemi 0.75 + key 0.9-1.1 + a camera-following fill PointLight in Film.tsx; stills mean luma 0.5-0.75, no
+  curves lift needed at encode). Gotcha: `S.add(at(obj, ...)).rotation.x = ...` rotates the PARENT (add() returns the
+  parent) and flipped the whole street set 90 degrees - write `at(obj, x, y, z, parent).rotation...`. Hide desk props
+  (the wiper model) in shots where they would sit between the lens and a face. 1806 frames rendered in ~62 min (two halves).
