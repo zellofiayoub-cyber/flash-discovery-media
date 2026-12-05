@@ -1,0 +1,6 @@
+# derived intermediates (rebuilt by encode.sh / mix.py / tts.py)
+shorts/*/final/clean.mp4
+shorts/*/final/final_captions.mp4
+shorts/*/final/lnk/
+shorts/*/audio/mix.wav
+shorts/*/voice/voice_raw.wav
