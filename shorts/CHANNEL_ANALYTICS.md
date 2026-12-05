@@ -1,5 +1,30 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-05 (live Data API counts at 13:20 UTC; Analytics API 11-05..12-05 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP04 Mary Anderson "Every Car Uses Her Idea. She Never Made a Cent" | 12-04 10:31 | 63s | 1289 live (~27 h) | n/a yet | n/a yet | 61 | 4.7% | 1 (ours) | n/a | n/a |
+| EP03 Clair Patterson "He Found Poison in Every Human..." | 12-03 10:29 | 62s | 57 live (~51 h) | n/a yet | n/a yet | 2 | 3.5% | 1 (ours) | n/a | n/a |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 61s | 146 live (10 in API) | 74s | 121% (API, 10 views) | 7 | 4.8% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1357 live (1329 API) | 42s | 57% | 51 | 3.8% | 1 (ours) | 0 | +1 |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1186 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 76 | 146s | 179% | 2 | 2.6% | 0 | 0 | 0 |
+Traffic (30 d): Shorts feed 3885 (62% viewed), search 63 (257%), other pages 48, channel 15, subscribers 3.
+
+What changed: EP04, the first episode in the owner's bright look with a curiosity cover and an everyday-object hook,
+got 1289 views in ~27 h, 61 likes (best like count on the channel) - 22x EP03 (57 views in two days, dark look,
+abstract topic). Bright + everyday object + injustice is the formula. EP01's retention came in at 57% over 76 s
+(42 s avg) - the 60-63 s episodes should do better. Still ZERO viewer comments on 8 videos: "yes or no" questions
+about courage have not worked.
+
+Rule taken into EP05 (Jan Matzeliger, shoe-lasting machine): same formula - an everyday object (shoes) + injustice
+(churches turned him away, "impossible" machine), bright sunny factory/town sets, 61.6 s. New comment test: a
+concrete, personal, one-tap money question tied to a joke in the story ("Be honest. Would you have taken the fifty
+dollars?") instead of an abstract courage question; pinned as the first comment too. Facts: dropped two single-source
+claims (floor sweeping, "the town laughed") after checking.
+
 ## Review 2026-12-04 (live Data API counts at 08:45 UTC; Analytics API 11-04..12-04 now has EP01's first day only)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

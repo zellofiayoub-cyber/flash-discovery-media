@@ -82,3 +82,12 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   curves lift needed at encode). Gotcha: `S.add(at(obj, ...)).rotation.x = ...` rotates the PARENT (add() returns the
   parent) and flipped the whole street set 90 degrees - write `at(obj, x, y, z, parent).rotation...`. Hide desk props
   (the wiper model) in shots where they would sit between the lens and a face. 1806 frames rendered in ~62 min (two halves).
+- 2026-12-05 (EP05 Jan Matzeliger): an earlier run that day stopped after the voice; the next run resumed from the
+  untracked shorts/matzeliger + ~/studio copies (check `git status` and ~/studio/src/videos first). Fact check removed
+  two single-source lines before production (re-voicing one sentence is cheap: tts.py re-runs the whole script in ~1 min).
+  New sets: factory floor, workshop, Patent Office, chapel (props4.ts: shoe/shoePile, lastingBench, cigarModel,
+  lastingMachine, church facade with doors, pews, coins, bills, drawing). Gotchas: a prop built into one set but posed
+  in another lands 200 m away (reparent it in stage(), e.g. W.sets.F.add(W.modelHeld.g)); over-the-shoulder cameras
+  in a 9:16 frame must keep the lens line >= 0.5 m from the near head or it fills the frame; a raised hand near the face
+  reads as eating/covering the mouth - keep gesture hands >= 0.25 m to the side; arms on heads read as distress, cheer
+  with hands high and wide. Three still rounds (27, 19, 8 frames) were enough.
