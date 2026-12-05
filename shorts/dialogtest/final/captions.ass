@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,165,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,-1,0,0,0,100,100,0,0,1,12,4,2,60,60,746,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:00.55,Cap,,0,0,0,,{\c&H3ADCFF&}LYNN,{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.55,0:00:01.67,Cap,,0,0,0,,{\c&H3ADCFF&}MASSACHUSETTS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.67,0:00:01.79,Cap,,0,0,0,,{\c&H3ADCFF&}A{\c&HFFFFFF&} BUSINESSMAN\NWALKS
+Dialogue: 0,0:00:01.79,0:00:02.50,Cap,,0,0,0,,A {\c&H3ADCFF&}BUSINESSMAN{\c&HFFFFFF&}\NWALKS
+Dialogue: 0,0:00:02.50,0:00:02.71,Cap,,0,0,0,,A BUSINESSMAN\N{\c&H3ADCFF&}WALKS{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.71,0:00:03.11,Cap,,0,0,0,,{\c&H3ADCFF&}INTO{\c&HFFFFFF&} JAN'S\NWORKSHOP.
+Dialogue: 0,0:00:03.11,0:00:03.18,Cap,,0,0,0,,INTO {\c&H3ADCFF&}JAN'S{\c&HFFFFFF&}\NWORKSHOP.
+Dialogue: 0,0:00:03.18,0:00:04.08,Cap,,0,0,0,,INTO JAN'S\N{\c&H3ADCFF&}WORKSHOP.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.08,0:00:04.42,Cap,,0,0,0,,{\c&H3ADCFF&}FIFTY{\c&HFFFFFF&} DOLLARS\NFOR
+Dialogue: 0,0:00:04.42,0:00:04.91,Cap,,0,0,0,,FIFTY {\c&H3ADCFF&}DOLLARS{\c&HFFFFFF&}\NFOR
+Dialogue: 0,0:00:04.91,0:00:05.20,Cap,,0,0,0,,FIFTY DOLLARS\N{\c&H3ADCFF&}FOR{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.20,0:00:05.48,Cap,,0,0,0,,{\c&H3ADCFF&}THAT{\c&HFFFFFF&} LITTLE\NTOY.
+Dialogue: 0,0:00:05.48,0:00:05.57,Cap,,0,0,0,,THAT {\c&H3ADCFF&}LITTLE{\c&HFFFFFF&}\NTOY.
+Dialogue: 0,0:00:05.57,0:00:06.30,Cap,,0,0,0,,THAT LITTLE\N{\c&H3ADCFF&}TOY.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.30,0:00:07.14,Cap,,0,0,0,,{\c&H3ADCFF&}CASH.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.14,0:00:07.40,Cap,,0,0,0,,{\c&H3ADCFF&}RIGHT{\c&HFFFFFF&} NOW.
+Dialogue: 0,0:00:07.40,0:00:08.26,Cap,,0,0,0,,RIGHT {\c&H3ADCFF&}NOW.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.26,0:00:08.42,Cap,,0,0,0,,{\c&H3ADCFF&}IT'S{\c&HFFFFFF&} NOT A
+Dialogue: 0,0:00:08.42,0:00:08.74,Cap,,0,0,0,,IT'S {\c&H3ADCFF&}NOT{\c&HFFFFFF&} A
+Dialogue: 0,0:00:08.74,0:00:08.78,Cap,,0,0,0,,IT'S NOT {\c&H3ADCFF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.78,0:00:09.46,Cap,,0,0,0,,{\c&H3ADCFF&}TOY.{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.46,0:00:09.66,Cap,,0,0,0,,{\c&H3ADCFF&}AND{\c&HFFFFFF&} IT'S NOT
+Dialogue: 0,0:00:09.66,0:00:09.94,Cap,,0,0,0,,AND {\c&H3ADCFF&}IT'S{\c&HFFFFFF&} NOT
+Dialogue: 0,0:00:09.94,0:00:09.99,Cap,,0,0,0,,AND IT'S {\c&H3ADCFF&}NOT{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.99,0:00:10.19,Cap,,0,0,0,,{\c&H3ADCFF&}FOR{\c&HFFFFFF&} SALE.
+Dialogue: 0,0:00:10.19,0:00:11.15,Cap,,0,0,0,,FOR {\c&H3ADCFF&}SALE.{\c&HFFFFFF&}

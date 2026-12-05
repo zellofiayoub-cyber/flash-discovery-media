@@ -6,6 +6,7 @@ import { BallShort, BALL_FRAMES } from "./videos/ball/Film";
 import { PattersonShort, PATTERSON_FRAMES } from "./videos/patterson/Film";
 import { AndersonShort, ANDERSON_FRAMES } from "./videos/anderson/Film";
 import { MatzeligerShort, MATZELIGER_FRAMES } from "./videos/matzeliger/Film";
+import { DialogTest, DIALOGTEST_FRAMES } from "./videos/dialogtest/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -13,4 +14,5 @@ export const Root: React.FC = () => (<>
   <Composition id="PattersonShort" component={PattersonShort} durationInFrames={PATTERSON_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="AndersonShort" component={AndersonShort} durationInFrames={ANDERSON_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MatzeligerShort" component={MatzeligerShort} durationInFrames={MATZELIGER_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DialogTest" component={DialogTest} durationInFrames={DIALOGTEST_FRAMES} fps={30} width={1080} height={1920} />
 </>);

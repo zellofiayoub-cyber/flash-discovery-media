@@ -19,8 +19,8 @@ const INK = "#241726";
 
 /** face textures, cached by expression + blink */
 const faceCache = new Map<string, THREE.CanvasTexture>();
-function faceTex(e: Expr, blink: boolean, moustache: boolean, skin: string): THREE.CanvasTexture {
-  const key = `${e}|${blink}|${moustache}|${skin}`;
+function faceTex(e: Expr, blink: boolean, moustache: boolean, skin: string, talk = 0): THREE.CanvasTexture {
+  const key = `${e}|${blink}|${moustache}|${skin}|${talk}`;
   const hit = faceCache.get(key);
   if (hit) return hit;
   const W = 1024, H = 512;
@@ -67,7 +67,15 @@ function faceTex(e: Expr, blink: boolean, moustache: boolean, skin: string): THR
     g.bezierCurveTo(cx + 100, my - 40, cx + 40, my - 54, cx, my - 36); g.fill();
   }
   g.strokeStyle = INK; g.lineWidth = 12;
-  switch (e) {
+  if (talk > 0) { // speaking: open mouth (3 sizes) with teeth + tongue, synced to the speaker's voice envelope
+    const mw = 44 + talk * 12, mh = 14 + talk * 17, smile = e === "smile" || e === "relief" ? 8 : 0;
+    g.fillStyle = "#3b1420"; g.beginPath(); g.ellipse(cx, my + 6 + smile, mw, mh, 0, 0, Math.PI * 2); g.fill();
+    g.save(); g.clip();
+    g.fillStyle = "#ffffff"; g.fillRect(cx - mw, my + 6 + smile - mh, mw * 2, Math.max(6, mh * 0.32));
+    g.fillStyle = "#e0707a"; g.beginPath(); g.ellipse(cx, my + 6 + smile + mh * 0.85, mw * 0.7, mh * 0.55, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+    g.strokeStyle = INK; g.lineWidth = 11; g.beginPath(); g.ellipse(cx, my + 6 + smile, mw, mh, 0, 0, Math.PI * 2); g.stroke();
+  } else switch (e) {
     case "smile": case "relief":
       g.fillStyle = "#5a1f2a"; g.beginPath(); g.moveTo(cx - 70, my - 8); g.quadraticCurveTo(cx, my + 70, cx + 70, my - 8); g.closePath(); g.fill(); g.stroke(); break;
     case "shock": case "goo":
@@ -133,6 +141,7 @@ export type Pose = {
   footL?: V3; footR?: V3;
   expr?: Expr; blink?: boolean;
   walk?: number; // walk phase (cycles); overrides feet
+  talk?: number; // 0..1 mouth openness while speaking (use talkAt() from the dialogue envelope)
 };
 
 export class Char3D {
@@ -140,7 +149,7 @@ export class Char3D {
   body = new THREE.Group(); // lean / bounce
   head = new THREE.Group();
   private faceMat: THREE.MeshStandardMaterial;
-  arms: { up: Bone; lo: Bone; hand: THREE.Mesh; elbow: THREE.Mesh }[] = [];
+  arms: { up: Bone; lo: Bone; hand: THREE.Group; elbow: THREE.Mesh; shoulder: THREE.Mesh; thumb: THREE.Mesh }[] = [];
   private legs: { up: Bone; lo: Bone; shoe: THREE.Mesh }[] = [];
   private o: CharOpts & { skin: string; moustache: boolean; scale: number; hairStyle: "side" | "crew" | "bald-ring"; shirt: string; tie: string; pants: string; shoes: string; limb: string };
   readonly sh = 1.05; // shoulder height
@@ -257,10 +266,16 @@ export class Char3D {
     // limbs
     for (let i = 0; i < 2; i++) {
       const sleeve = o.coat ? std(o.coat, 0.8) : shirt;
-      const up = new Bone(sleeve, 0.042, this.body), lo = new Bone(sleeve, 0.036, this.body);
-      const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), sleeve); this.body.add(elbow);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), limb); hand.castShadow = true; this.body.add(hand);
-      this.arms.push({ up, lo, hand, elbow });
+      // owner 12-05: arms must look attached and solid - a rounded shoulder cap joins the sleeve to the torso,
+      // thicker tapered sleeves, a cuff, and a skin-coloured mitten hand with a thumb (no floating ink dots)
+      const up = new Bone(sleeve, 0.052, this.body), lo = new Bone(sleeve, 0.045, this.body);
+      const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.064, 16, 12), o.vest && !o.coat ? std(o.vest, 0.75) : sleeve); shoulder.scale.set(1.08, 1, 0.95); shoulder.castShadow = true; this.body.add(shoulder);
+      const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), sleeve); this.body.add(elbow);
+      const hand = new THREE.Group(); this.body.add(hand);
+      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.049, 0.049, 0.03, 14), std("#f6f2ea", 0.7)); cuff.position.y = 0.035; hand.add(cuff);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), skin); palm.scale.set(0.95, 1.15, 0.62); palm.position.y = -0.03; palm.castShadow = true; hand.add(palm);
+      const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), skin); thumb.scale.set(1, 1.6, 1); thumb.position.set((i === 0 ? 1 : -1) * 0.042, -0.01, 0.018); thumb.rotation.z = (i === 0 ? -1 : 1) * 0.5; hand.add(thumb);
+      this.arms.push({ up, lo, hand, elbow, shoulder, thumb });
       const lu = new Bone(pants, 0.058, this.body), ll = new Bone(pants, 0.05, this.body);
       const sg = new THREE.SphereGeometry(0.07, 16, 10); sg.scale(0.9, 0.55, 1.5);
       const sh = new THREE.Mesh(sg, shoe); sh.castShadow = true; this.root.add(sh);
@@ -297,17 +312,18 @@ export class Char3D {
     this.body.position.y = bounce + walkBob;
     this.body.rotation.set(p.lean ?? 0, p.twist ?? 0, p.side ?? 0);
     this.head.rotation.set(p.headPitch ?? 0, p.headYaw ?? 0, p.headTilt ?? 0, "YXZ");
-    this.faceMat.map = faceTex(p.expr ?? "neutral", !!p.blink, o.moustache, o.skin);
+    this.faceMat.map = faceTex(p.expr ?? "neutral", !!p.blink && !(p.talk && p.talk > 0), o.moustache, o.skin, Math.max(0, Math.min(3, Math.round((p.talk ?? 0) * 3))));
     // arms (body space)
     const hands: V3[] = [p.handL ?? [-0.22, 0.6, 0.06], p.handR ?? [0.22, 0.6, 0.06]];
     for (let i = 0; i < 2; i++) {
       const s = i === 0 ? -1 : 1;
-      const S = tmpA.set(s * 0.19, this.sh, 0);
+      const S = tmpA.set(s * 0.168, this.sh - 0.025, 0);
       const Hd = tmpB.set(...hands[i]);
       const E = new THREE.Vector3();
       this.ik(S, Hd, 0.29, 0.3, new THREE.Vector3(s * 0.6, -0.5, -0.6), E);
       const A = this.arms[i];
-      A.up.set(S, E); A.lo.set(E, Hd); A.elbow.position.copy(E); A.hand.position.copy(Hd);
+      const S2 = E.clone().sub(S).normalize().multiplyScalar(0.045).add(S); A.up.set(S2, E); A.lo.set(E, Hd); // sleeve starts inside the cap A.elbow.position.copy(E); A.shoulder.position.copy(S);
+      A.hand.position.copy(Hd); A.hand.quaternion.setFromUnitVectors(UP, tmpD.subVectors(E, Hd).normalize());
     }
     // legs: hips in body space, feet in root space (planted)
     const feet = [fL, fR];

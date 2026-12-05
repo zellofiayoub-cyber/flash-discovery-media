@@ -30,13 +30,28 @@ const skyMat = new THREE.ShaderMaterial({
   fragmentShader: `uniform vec3 top,hor,gnd; varying vec3 vD; void main(){ float y=vD.y; vec3 c = y>0.0 ? mix(hor,top,pow(clamp(y,0.0,1.0),0.55)) : mix(hor,gnd,pow(clamp(-y,0.0,1.0),0.35)); gl_FragColor=vec4(c,1.0); }`,
 });
 
+/** owner 12-05: thin bars (window mullions, rails, wires, poles) got a 1-3 px ink band that popped on and off as the
+ * camera crept ("the window lines flicker"). Long thin set meshes (2nd-largest size <= 0.12 m and >= 6x longer, e.g. 0.08 x 0.1 x 2.9 m mullions) skip
+ * the ink pass; characters and chunky props keep their outlines. */
+function thinNoInk(w: World) {
+  const cast = new Set<THREE.Object3D>(); for (const c of w.cast) c.root.traverse((o) => cast.add(o));
+  const sc = new THREE.Vector3(), sz = new THREE.Vector3();
+  w.root.updateWorldMatrix(true, true);
+  w.root.traverse((o) => {
+    const m = o as THREE.Mesh; if (!m.isMesh || cast.has(m) || !m.geometry) return;
+    m.geometry.computeBoundingBox(); m.geometry.boundingBox!.getSize(sz); m.getWorldScale(sc);
+    const d = [Math.abs(sz.x * sc.x), Math.abs(sz.y * sc.y), Math.abs(sz.z * sc.z)].sort((a, b) => a - b);
+    if (d[1] <= 0.12 && d[2] >= 6 * d[1]) m.layers.set(NOINK);
+  });
+}
+
 const toggles = () => ({ ink: true, lens: true, mb: true, ...((getInputProps() as { post?: Record<string, boolean> }).post ?? {}) });
 
 const Inner: React.FC<{ idx: number }> = ({ idx }) => {
   const f = useCurrentFrame();
   const { camera, scene, gl } = useThree();
   const on = useMemo(toggles, []);
-  const W = useMemo(() => new World(), []);
+  const W = useMemo(() => { const w = new World(); thinNoInk(w); return w; }, []);
   const sky = useMemo(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat.clone()); m.layers.set(NOINK); m.renderOrder = -10; m.frustumCulled = false; return m; }, []);
   const envs = useMemo(() => {
     const o: Partial<Record<Light, THREE.Texture>> = {};

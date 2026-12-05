@@ -13,7 +13,7 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
    into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
 4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
-   working code is studio/src/videos/patterson/ (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
+   working code is studio/src/videos/matzeliger/ (newest: dialogue + new arms/hands, fineTable, thinNoInk; older: patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
    world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
 
 ## Owner's rules (2026-12-03 feedback) - these override the skill's darker Look v2 defaults
@@ -31,6 +31,33 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   (bolt logo, FLASH DISCOVERY, "A true story every day", voice "This was Flash Discovery. See you tomorrow.").
   encode.sh appends it and writes video.mp4 = the upload file. The curiosity thumbnail carries a small bolt +
   FLASH DISCOVERY mark too. Keep the same look, voice and sign-off every episode so viewers learn the channel.
+
+## Owner's rules (2026-12-05 feedback) - visual and sound "wow", dialogue
+- VISUAL WOW, NOT PLAIN BOXES: every prop the camera lingers on is crafted - bevels, trims, mouldings, turned/lathe
+  parts, two-tone materials, texture (grain, wear, pattern), small details (knobs, screws, labels). A table is never
+  a box on four sticks: use props4.ts `fineTable()` as the standard (bevelled top + edge band, apron, turned legs with
+  collars, drawer + brass pull, grain). Build new hero props to the same level.
+- NO FLICKER: thin bars (window mullions, rails, wires, poles) got ink lines that popped on and off. Film.tsx
+  `thinNoInk()` now drops the outline on long thin set meshes; keep it, and check two consecutive frames of any shot
+  with windows/railings for shimmer before the render.
+- ARMS LOOK ATTACHED AND REAL: char3d.ts now has shoulder caps joining sleeve to torso, thicker sleeves, cuffs and
+  skin-coloured mitten hands with a thumb (no floating ink-dot hands, no gap at the shoulder). Copy char3d.ts from
+  studio/src/videos/matzeliger/ (or newer) - never from older episodes.
+- SOUND WOW: layered foley for every on-screen action (steps, paper, coins, machines, doors), a whoosh on every cut,
+  a stinger/hit on each punchline, a riser into the reveal, room tone under every interior; music +3 dB, ducked.
+- DIALOGUE FORMAT (default from EP06): the narrator (am_michael@1.18, the channel voice) sets the situation in 1-3
+  short lines, then the story moves forward through the characters SPEAKING on screen in their own voices, with the
+  narrator only bridging time jumps and asking the closing question. Aim for ~60 % character lines. Dialogue must
+  stay true: real quotes where they exist (say so in SCRIPT.md), otherwise lines that only restate sourced facts in
+  the character's mouth (no invented events, no invented opinions on real people); mark them "dramatised" in
+  YOUTUBE.md. Tools: SCRIPT.md sections `## Cast voices` (NAME=voice@speed) + `## Dialogue` (NAME: text), then
+  `python3 ../../tools/dialogue_tts.py ../SCRIPT.md` and `python3 ../../tools/mkwords.py ~/studio/src/videos/<slug>`
+  (inside shorts/<slug>/voice/). In story.ts pose the speaker with `talk: talkAt("NAME", f)` (mouth syncs to the
+  voice) and frame the speaker in a medium close-up, face lit, mouth clearly visible and in the UPPER half of
+  the frame (eyes ~30-38 % from the top: aim the camera at the chest) so the captions never cover the mouth; cut on
+  turn changes.
+  Distinct voices per character (Kokoro English: am_*/af_* US, bm_*/bf_* UK; e.g. am_adam, am_onyx, am_echo,
+  af_bella, af_sarah, bm_george, bf_emma). Working example: shorts/dialogtest + studio/src/videos/dialogtest.
 
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,

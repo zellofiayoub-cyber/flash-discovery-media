@@ -9,7 +9,7 @@ import { std, emissive, rbox, box, cyl, sph, at, ctex, plankTex, noiseFill, rng 
 import { deskLamp } from "./props";
 import { chair } from "./props2";
 import { page, rowhouse, lampPost } from "./props3";
-import { shoe, shoePile, lastingBench, stitchMachine, cigarModel, lastingMachine, coins, bills, drawing, certificate, church, pew, tree, factory, hatHook } from "./props4";
+import { shoe, shoePile, lastingBench, stitchMachine, cigarModel, lastingMachine, coins, bills, drawing, certificate, church, pew, tree, factory, hatHook, fineTable } from "./props4";
 import { Char3D, CharOpts } from "./char3d";
 
 export type SetId = "A" | "F" | "W" | "P" | "C";
@@ -137,8 +137,7 @@ export class World {
     for (let i = 0; i < 3; i++) { const d = drawing(0.55, 0.4, 11 + i); d.position.set(-1.6 + i * 0.62, 2.1 + (i % 2) * 0.35, -2.56); d.rotation.z = (i - 1) * 0.05; S.add(d); }
     // work table (Jan stands behind at z = -0.6 facing +z)
     const wood = new THREE.MeshStandardMaterial({ map: plankTex("#a86a3a", [2, 1], 21, 6), roughness: 0.6 });
-    S.add(at(rbox(1.8, 0.07, 0.9, wood, 0.02), 0, 0.8, 0));
-    for (const x of [-0.82, 0.82]) for (const z of [-0.38, 0.38]) S.add(at(cyl(0.035, 0.035, 0.78, std("#7a4a24", 0.6), 8), x, 0.39, z));
+    void wood; S.add(fineTable(1.8, 0.9, 0.835, "#a86a3a"));
     this.modelW = cigarModel(); this.modelW.g.position.set(0.35, 0.835, 0.1); S.add(this.modelW.g);
     const lamp = deskLamp(); lamp.scale.setScalar(1.3); lamp.position.set(-0.65, 0.835, -0.2); S.add(lamp);
     const tools = std("#3a4a5a", 0.35, 0.6);

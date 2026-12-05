@@ -1,0 +1,44 @@
+[
+ {
+  "text": "Lynn, Massachusetts.",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 1.36725
+ },
+ {
+  "text": "A businessman walks into Jan's workshop.",
+  "spk": "NARRATOR",
+  "s": 1.6672500000000001,
+  "e": 3.6625833333333335
+ },
+ {
+  "text": "Fifty dollars for that little toy.",
+  "spk": "BUYER",
+  "s": 4.082583333333333,
+  "e": 6.004666666666666
+ },
+ {
+  "text": "Cash.",
+  "spk": "BUYER",
+  "s": 6.304666666666666,
+  "e": 6.837291666666666
+ },
+ {
+  "text": "Right now.",
+  "spk": "BUYER",
+  "s": 7.137291666666666,
+  "e": 7.836416666666667
+ },
+ {
+  "text": "It's not a toy.",
+  "spk": "JAN",
+  "s": 8.256416666666667,
+  "e": 9.162749999999999
+ },
+ {
+  "text": "And it's not for sale.",
+  "spk": "JAN",
+  "s": 9.46275,
+  "e": 10.569374999999999
+ }
+]

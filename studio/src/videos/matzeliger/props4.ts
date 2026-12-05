@@ -307,3 +307,34 @@ export function hatHook() {
   const coat = rbox(0.34, 0.6, 0.08, std("#3a4a6a", 0.8), 0.06); coat.position.set(0.15, -0.34, 0.06); g.add(coat);
   return g;
 }
+
+/** owner 12-05 ("a table is not three lines"): a crafted work table - bevelled two-tone top with a darker edge band,
+ * moulded apron, lathe-turned legs with collars and feet, a drawer with a brass pull, plank grain + wear. Top at y = h. */
+export function fineTable(w = 1.8, d = 0.9, h = 0.835, col = "#a86a3a") {
+  const g = new THREE.Group();
+  const grain = ctex(512, 256, (c, W, H) => {
+    noiseFill(c, W, H, col, 16, 1500, 31);
+    const r = rng(17); c.lineWidth = 2;
+    for (let i = 0; i < 46; i++) { c.strokeStyle = `rgba(60,30,10,${0.12 + r() * 0.15})`; const y = r() * H; c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= W; x += 32) c.lineTo(x, y + Math.sin(x * 0.02 + i) * 4); c.stroke(); }
+    c.fillStyle = "rgba(40,20,8,0.55)"; for (let k = 1; k < 4; k++) c.fillRect(0, (k * H) / 4 - 1, W, 3);
+    c.fillStyle = "rgba(255,240,210,0.10)"; c.fillRect(W * 0.3, H * 0.35, W * 0.4, H * 0.3);
+  });
+  const top = new THREE.MeshStandardMaterial({ map: grain, roughness: 0.42, metalness: 0.02 });
+  const dark = std(new THREE.Color(col).multiplyScalar(0.62).getStyle(), 0.5);
+  g.add(at(rbox(w, 0.06, d, top, 0.025, 4), 0, h - 0.03, 0));
+  g.add(at(rbox(w + 0.03, 0.022, d + 0.03, dark, 0.01), 0, h - 0.07, 0));
+  // apron + moulding
+  for (const s of [-1, 1]) { g.add(at(rbox(w - 0.16, 0.11, 0.03, dark, 0.012), 0, h - 0.14, s * (d / 2 - 0.07))); g.add(at(rbox(0.03, 0.11, d - 0.16, dark, 0.012), s * (w / 2 - 0.07), h - 0.14, 0)); }
+  g.add(at(rbox(w - 0.2, 0.018, 0.02, std("#e8b840", 0.3, 0.7), 0.006), 0, h - 0.205, d / 2 - 0.06));
+  // turned legs
+  const prof = [[0.03, 0], [0.045, 0.02], [0.03, 0.06], [0.026, 0.25], [0.04, 0.33], [0.028, 0.4], [0.034, 0.55], [0.036, h - 0.2], [0.04, h - 0.19], [0.04, h - 0.08]].map(([r, y]) => new THREE.Vector2(r, y));
+  const legG = new THREE.LatheGeometry(prof, 18);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const l = new THREE.Mesh(legG, dark); l.castShadow = true; l.position.set(sx * (w / 2 - 0.08), 0, sz * (d / 2 - 0.08)); g.add(l);
+    const col2 = cyl(0.044, 0.044, 0.025, std("#e8b840", 0.3, 0.7), 16); col2.position.set(sx * (w / 2 - 0.08), 0.33, sz * (d / 2 - 0.08)); g.add(col2); }
+  // drawer
+  g.add(at(rbox(0.5, 0.085, 0.02, top, 0.01), w * 0.18, h - 0.14, d / 2 - 0.05));
+  g.add(at(sph(0.018, std("#e8b840", 0.25, 0.85), 12, 8), w * 0.18, h - 0.14, d / 2 - 0.035));
+  // lower stretcher
+  g.add(at(rbox(w - 0.2, 0.04, 0.04, dark, 0.012), 0, 0.18, 0));
+  return g;
+}
