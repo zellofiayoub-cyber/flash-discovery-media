@@ -1,5 +1,32 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-06 (live Data API counts at 09:15 UTC; Analytics API 11-06..12-06 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP05 Jan Matzeliger "They Said His Machine Was Impossible..." | 12-05 14:45 | 65s | 1294 live (~18.5 h) | n/a yet | n/a yet | 42 | 3.2% | 2 (1 viewer + ours) | n/a | n/a |
+| EP04 Mary Anderson "Every Car Uses Her Idea..." | 12-04 10:31 | 63s | 1295 live (~47 h) | n/a yet | n/a yet | 61 | 4.7% | 1 (ours) | n/a | n/a |
+| EP03 Clair Patterson "He Found Poison in Every Human..." | 12-03 10:29 | 62s | 59 live (9 in API) | 19s | 31% (API, 9 views) | 2 | 3.4% | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 61s | 146 live (138 API) | 44s | 72% | 7 | 4.8% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1360 live (1337 API) | 43s | 57% | 51 | 3.8% | 1 (ours) | 0 | +1 |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1186 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 76 | 146s | 179% | 2 | 2.6% | 0 | 0 | 0 |
+Traffic (30 d): Shorts feed 4022 (62% viewed), search 68 (250%), other pages 49, channel 18, subscribers 3.
+
+What changed: EP05 reached ~1.3k in under a day - the second bright everyday-object episode in a row to hit the
+channel's ~1.3k ceiling (EP04 also sits at ~1.3k, so the feed seems to give each good episode one ~1.3k push, then
+stop). FIRST REAL VIEWER COMMENT on the channel (EP05: "From out of all places Suriname.") - a comment about a
+surprising fact in the story, NOT an answer to our yes/no question. Replied with a sourced fact (born in Paramaribo,
+worked in his father's machine shops from about age 10). EP05's like rate (3.2%) is below EP04 (4.7%).
+
+Rule taken into EP06 (Dr. Charles Drew, blood banking): keep bright + injustice + an everyday thing (giving blood,
+the bloodmobile), go back to the medical-underdog-vs-authority theme of the channel's first winners (Snow,
+Semmelweis). First episode in the owner's DIALOGUE format (narrator bridges, ~45% of the words spoken by the
+characters on screen, 4 voices). Surprising concrete fact in the middle for people to comment on ("his thesis was
+literally called Banked Blood"). Comment question changed to the easiest possible personal one-tap answer
+("Have you ever given blood? Yes or no."). Posted ~21 h after EP05 (back toward the 10-12 UTC slot that EP04 used).
+
 ## Review 2026-12-05 (live Data API counts at 13:20 UTC; Analytics API 11-05..12-05 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
