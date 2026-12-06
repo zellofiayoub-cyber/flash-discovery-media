@@ -1,5 +1,7 @@
 # EP06 - Dr. Charles R. Drew and the blood bank (Flash Discovery)
 
+Published 2026-12-06 10:40 UTC: https://www.youtube.com/shorts/s8oVHOi94oA (public, category 27, not for kids, en, curiosity thumbnail sent with the upload). First comment posted (question). Temporary media branch deleted (Zapier GitHub delete_branch).
+
 ## Title options (<= 70 chars)
 1. He Built the Blood Bank. His Own Blood Wasn't Allowed In It  <- used
 2. His Thesis Was Literally Called "Banked Blood." Then This Happened

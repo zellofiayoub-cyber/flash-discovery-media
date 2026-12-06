@@ -69,12 +69,12 @@ export const SHOTS: Shot[] = [
     cam: (t, L) => glide(C([0.9, 1.05, 2.4], [0.05, 1.15, -0.6], 48, 0.04), C([0.5, 1.25, 1.85], [0.05, 1.18, -0.7], 44, -0.02), t, 0, L),
     stage: (W, t, f) => {
       const k = sstep((t - 8) / 14);
-      drewLab(W, f, { yaw: 0.1, expr: "smile", handR: [0.26, 1.0 + k * 0.25, 0.3], headPitch: -0.05 });
-      inHand(W, W.drew, "L", [0.26, 1.0 + k * 0.25, 0.3], W.held, -0.12);
+      drewLab(W, f, { yaw: 0.1, expr: "smile", handR: [0.34, 1.0 + k * 0.12, 0.36], headPitch: -0.05 });
+      inHand(W, W.drew, "L", [0.34, 1.0 + k * 0.12, 0.36], W.held, -0.12);
     } },
   // NARRATOR "Then the military said ..." the ward: Drew on a cot, sleeve ready; an official holds up a flat palm
   { id: 2, set: "L", light: "room", w: 8, dof: 8, focus: [WARD_X(1), 1.3, -1.2],
-    cam: (t) => crept(C([WARD_X(1) + 0.35, 1.4, 1.45], [WARD_X(1) + 0.33, 1.12, -1.15], 52, 0.03), t, 0.002),
+    cam: (t) => crept(C([WARD_X(1) + 0.6, 1.4, 1.5], [WARD_X(1) + 0.42, 1.12, -1.15], 52, 0.03), t, 0.002),
     stage: (W, t, f) => {
       show(W.drew, { ...SIT, x: WARD_X(1) - 0.1, z: -1.42, yaw: 0.5, expr: "curious", handL: [-0.4, 0.8, 0.2], handR: [0.14, 0.66, 0.22] }, f, 2); W.drew.root.position.y = 0.12;
       show(W.official, { x: WARD_X(1) + 0.75, z: -0.9, yaw: face(WARD_X(1) + 0.75, -0.9, WARD_X(1), -1.4), expr: "stern", handR: [0.18, 1.2, 0.36], handL: [-0.22, 0.62, 0.06] }, f, 9);
@@ -148,8 +148,8 @@ export const SHOTS: Shot[] = [
       W.mortar.visible = true; inHand(W, W.drew, "L", h, W.diploma, -0.02, 0.3);
     } },
   // NARRATOR "His thesis? Literally called Banked Blood." insert: the bound thesis, snap on "Banked"
-  { id: 13, set: "L", light: "room", w: 62, dof: 14, focus: [0.85, 0.95, 0.05],
-    cam: (t) => snap(C([0.95, 1.42, 0.55], [0.85, 0.93, 0.04], 40, -0.06), t, rel(62, 66), 0.62, 6),
+  { id: 13, set: "L", light: "room", w: 62, dof: 14, focus: [0.55, 0.95, -0.08],
+    cam: (t) => snap(C([0.66, 1.42, 0.42], [0.55, 0.93, -0.1], 40, -0.06), t, rel(62, 66), 0.62, 6),
     stage: (W, t, f) => { drewLab(W, f); } },
   // NARRATOR "Nearly fifteen thousand people donate." the donor ward, crane glide along the cots
   { id: 14, set: "L", light: "room", w: 68, dof: 0,

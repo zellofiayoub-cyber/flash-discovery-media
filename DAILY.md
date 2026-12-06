@@ -13,7 +13,7 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
    into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
 4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
-   working code is studio/src/videos/matzeliger/ (newest: dialogue + new arms/hands, fineTable, thinNoInk; older: patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
+   working code is studio/src/videos/drew/ (newest: dialogue episode, char3d shoulder/elbow fix, props5, street cull; older: matzeliger, patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
    world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
 
 ## Owner's rules (2026-12-03 feedback) - these override the skill's darker Look v2 defaults
@@ -118,3 +118,12 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   in a 9:16 frame must keep the lens line >= 0.5 m from the near head or it fills the frame; a raised hand near the face
   reads as eating/covering the mouth - keep gesture hands >= 0.25 m to the side; arms on heads read as distress, cheer
   with hands high and wide. Three still rounds (27, 19, 8 frames) were enough.
+- 2026-12-06 (EP06 Charles Drew, first DIALOGUE episode): 4 Kokoro voices (am_michael narrator, am_adam Drew, af_bella
+  nurse, bm_george official), 172 words = 61.8 s. BUG FIXED in drew/char3d.ts: the shoulder caps and elbows were never
+  positioned (the line was swallowed by a // comment) - copy char3d.ts from drew/ from now on. Medium close-ups need fov
+  ~50 at 1.5-1.6 m (fov 40 made the head fill the frame). Bottles: r = 0.2 h, glass opacity 0.16 (wider/opaque glass read
+  as pink jars). Never park a hero prop where the bench is crowded: a 2-row bottle rack and the desk lamp hid faces; after
+  moving a prop, re-aim every insert camera that pointed at it (the thesis insert rendered empty bench -> re-rendered 81
+  frames from a second bundle while nothing else used it). Street set: lamps/trees tagged userData.cull are hidden when
+  they sit near the lens ray (Film.tsx). Render ~15-29 frames/min with two halves (1866 frames in ~75 min). Stills:
+  4 rounds (30, 9, 3, 3 frames).
