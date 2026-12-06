@@ -59,6 +59,27 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
   Distinct voices per character (Kokoro English: am_*/af_* US, bm_*/bf_* UK; e.g. am_adam, am_onyx, am_echo,
   af_bella, af_sarah, bm_george, bf_emma). Working example: shorts/dialogtest + studio/src/videos/dialogtest.
 
+## Owner's rules (2026-12-07, approved after the plate test shorts/plates/plate_test.mp4) - REAL SETS FROM BLENDER
+From EP07 on every episode is made this way (it overrides the three.js sets of the older episodes):
+- ENVIRONMENT = Blender Cycles background plates. `pip install --break-system-packages bpy` (Blender as a Python
+  module, CPU Cycles works headless). One plate per camera angle, rendered ONCE (1080x1920, 96 samples + denoise,
+  ~10 min each): realistic procedural materials (tiles, wood grain, plaster bump, real glass with refraction, metal),
+  window/area lights, AgX "Punchy", exposure about -0.45. Template: shorts/plates/lab_plate.py (three.js coordinates,
+  converted with T(x,y,z) = (x,-z,y); camera dict CAM = pos/look/vertical fov). Keep it BRIGHT and colourful.
+  Photo/texture sites (Poly Haven, Wikimedia) are blocked from the sandbox: build everything procedurally.
+- CHARACTERS = our 3D cartoon characters (drew/char3d.ts), rendered alone on a transparent background in a Remotion
+  composition like studio/src/videos/platetest/Film.tsx: the SAME camera as the plate, holdout meshes
+  (MeshBasicMaterial colorWrite:false, renderOrder -1) for every plate object in front of a character (bench, bottles,
+  desks), a ShadowMaterial floor for contact shadows, lights matched to the plate (key from the plate's window side,
+  fill from the camera side, hemisphere), NeutralToneMapping. Render `--sequence --image-format=png`.
+- COMPOSITE with ffmpeg: overlay the PNG sequence on the plate, upscale to 2160x3840, gentle zoompan push (<= 5 % per
+  shot, the whole picture moves together - no shimmer), out at 1440x2560; then captions, mix, outro as before.
+- SHOTS: fewer and longer (3-5 locations, 2-4 plates per location, shots 3-6 s). Cut between plates instead of
+  moving the camera through the set. Medium close-ups for the speaking characters still keep the mouth in the upper
+  half. No ink outlines on the environment.
+- Planning cost: ~10 min per plate + a fast character pass (290 frames rendered in ~4 min), so 10-14 plates fit the
+  daily run.
+
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
   likes, comments, shares, subscribersGained; sort_by "-views") and video_traffic_source_type.
