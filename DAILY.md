@@ -13,7 +13,8 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
    into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
 4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
-   working code is studio/src/videos/drew/ (newest: dialogue episode, char3d shoulder/elbow fix, props5, street cull; older: matzeliger, patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
+   working code is studio/src/videos/cochrane/ (EP07, first Blender-plate episode: plates.py + character layer Film.tsx +
+   final/composite.py) and studio/src/videos/drew/ (newest: dialogue episode, char3d shoulder/elbow fix, props5, street cull; older: matzeliger, patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
    world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
 
 ## Owner's rules (2026-12-03 feedback) - these override the skill's darker Look v2 defaults
@@ -148,3 +149,16 @@ From EP07 on every episode is made this way (it overrides the three.js sets of t
   frames from a second bundle while nothing else used it). Street set: lamps/trees tagged userData.cull are hidden when
   they sit near the lens ray (Film.tsx). Render ~15-29 frames/min with two halves (1866 frames in ~75 min). Stills:
   4 rounds (30, 9, 3, 3 frames).
+- 2026-12-07 (EP07 Josephine Cochrane, FIRST BLENDER-PLATE EPISODE): shorts/cochrane/plates/plates.py builds 6 sets
+  (kitchen, shed, patent desk, hotel kitchen, World's Fair hall, modern kitchen) and renders 11 plates
+  (`render_all.sh`: 1080x1920, 32 samples + denoise = 2-7 min each on 2 cores, ~65 min total; 96 samples is not needed).
+  `plates.py --holdouts holdouts.json` exports every set's holdout boxes/cylinders + cameras -> studio plates.ts, so the
+  character layer (studio/src/videos/cochrane/Film.tsx, one composition, shot list = [frame, plate id]) always
+  matches the plate. Character layer is FAST: 1860 transparent PNG frames in ~11 min with one process (run it while
+  Blender renders). final/composite.py composites in PIL with a sub-pixel box resize (push 3.5 %, inserts 5 %) straight
+  to 1440x2560 (no zoompan jitter); encode.sh = composite + mix + captions + outro (~5.5 min). Preview plates at 30 %,
+  12 samples (~13 s) + `sheet.py` (stills over plates) before the final plate render. Gotchas: Blender brick/wave
+  textures are 2D in object XY, so on back/side walls they collapse to one colour (the shed wall rendered BLACK = mortar
+  colour): pass rot=WALLB / WALLS to tiles()/wood(). A cabinet box under a sink basin hides the basin contents (cut it
+  below the basin). A lathe "chip" must only cut the rim ring, not the whole plate (it read as a pie slice). Chairs need
+  holdouts (seat block + back plane only). Held props must sit beside the chest, never at mouth height.

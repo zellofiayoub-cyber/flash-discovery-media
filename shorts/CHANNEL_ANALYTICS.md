@@ -1,5 +1,32 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-07 (live Data API counts at ~09:50 UTC; Analytics API 11-07..12-07 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP06 Charles Drew "He Built the Blood Bank. His Own Blood Wasn't Allowed In It" | 12-06 10:41 | 66s | 297 live (~23 h) | n/a yet | n/a yet | 10 | 3.4% | 1 (ours) | n/a | n/a |
+| EP05 Jan Matzeliger "They Said His Machine Was Impossible..." | 12-05 14:45 | 66s | 1317 live | n/a yet | n/a yet | 42 | 3.2% | 2 (1 viewer + ours) | n/a | n/a |
+| EP04 Mary Anderson "Every Car Uses Her Idea..." | 12-04 10:31 | 64s | 1314 live (1286 API) | 37s | 58% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP03 Clair Patterson "He Found Poison in Every Human..." | 12-03 10:29 | 64s | 62 live (54 API) | 36s | 57% | 2 | 3.2% | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 62s | 147 live (146 API) | 43s | 70% | 7 | 4.8% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1365 live (1358 API) | 43s | 57% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1187 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 88 | 133s | 163% | 2 | 2.3% | 0 | 0 | 0 |
+
+What changed: EP06 (Drew, first DIALOGUE episode) got 297 views in its first ~23 h, under a quarter of EP04/EP05 (~1.3k
+each in a day). EP04's retention came in at 58% (37 s of 64 s) - same as EP01. No new viewer comments (still only the
+one Suriname comment on EP05); the "Have you ever given blood?" question got no answers. Likely causes for EP06: the
+topic (blood banking, segregation) is heavier and less "everyday object" than wipers/shoes, and the opening was a
+policy injustice, not a physical object the viewer touches every day. One data point - the dialogue format stays (owner
+rule), but the hook goes back to an object.
+
+Rule taken into EP07 (Josephine Cochrane, the dishwasher): back to the EP04/EP05 formula - an object everyone has in the
+kitchen + a person wronged (widowed, in debt) + a funny real detail (she invented it to save her plates, not her time).
+First episode with the owner's new Blender-plate sets (real-looking bright kitchen, shed, World's Fair, modern kitchen)
+and the cartoon characters on top. Dialogue ~40 % with her REAL quote as the turning point. The question is now an
+easy either/or about the viewer's own habit ("Dishwasher, or washing by hand?") instead of yes/no. 62 s.
+
 ## Review 2026-12-06 (live Data API counts at 09:15 UTC; Analytics API 11-06..12-06 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

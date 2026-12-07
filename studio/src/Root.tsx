@@ -10,6 +10,7 @@ import { DialogTest, DIALOGTEST_FRAMES } from "./videos/dialogtest/Film";
 import { DrewShort, DREW_FRAMES } from "./videos/drew/Film";
 import { PlateTest, PLATETEST_FRAMES } from "./videos/platetest/Film";
 import { StyleLab, STYLELAB_FRAMES } from "./videos/stylelab/Film";
+import { CochraneLayer, COCHRANE_FRAMES } from "./videos/cochrane/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -21,4 +22,5 @@ export const Root: React.FC = () => (<>
   <Composition id="DrewShort" component={DrewShort} durationInFrames={DREW_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PlateTest" component={PlateTest} durationInFrames={PLATETEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="StyleLab" component={StyleLab} durationInFrames={STYLELAB_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CochraneLayer" component={CochraneLayer} durationInFrames={COCHRANE_FRAMES} fps={30} width={1080} height={1920} />
 </>);
