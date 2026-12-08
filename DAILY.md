@@ -13,7 +13,7 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
    into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
 4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
-   working code is studio/src/videos/cochrane/ (EP07, first Blender-plate episode: plates.py + character layer Film.tsx +
+   working code is studio/src/videos/otis/ (EP08, newest Blender-plate episode; moving props like a hoist platform, ropes and a spring live in the character layer) and studio/src/videos/cochrane/ (EP07, first Blender-plate episode: plates.py + character layer Film.tsx +
    final/composite.py) and studio/src/videos/drew/ (newest: dialogue episode, char3d shoulder/elbow fix, props5, street cull; older: matzeliger, patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
    world/story/cast; keep the post chain and the manual postprocessing EffectComposer (R3F EffectComposer renders black here).
 
@@ -162,3 +162,14 @@ From EP07 on every episode is made this way (it overrides the three.js sets of t
   colour): pass rot=WALLB / WALLS to tiles()/wood(). A cabinet box under a sink basin hides the basin contents (cut it
   below the basin). A lathe "chip" must only cut the rim ring, not the whole plate (it read as a pie slice). Chairs need
   holdouts (seat block + back plane only). Held props must sit beside the chest, never at mouth height.
+- 2026-12-08 (EP08 Elisha Otis, second Blender-plate episode): 6 sets (Crystal Palace hall + hoist tower, Yonkers
+  bed factory, workbench with brake + train-brake models, 1857 store with the first passenger car, skyline, modern
+  lobby), 11 plates. MOVING set pieces (the hoist platform that rises and drops, the ropes that get cut, the brake
+  model's leaf spring that flattens into the ratchet teeth) are built in the three.js character layer, the static
+  tower/rails in the plate - holdouts for the uprights. Two plate queues in parallel (`plates/rq.sh A B ..` / `rq.sh C D ..`)
+  after the character layer finished: ~4-10 min per plate at 32 samples. Character layer: 1876 frames in ~16 min (one
+  process, while Blender ran). Impact kicks are done in final/composite.py `shake()` (base zoom 1.025 so the frame
+  never shows an edge). Gotchas: plates.py must `M.clear()` before each set in `--holdouts` (stale Blender materials
+  crash); a dark plate (skyline 0.43 luma) was lifted with PIL brightness 1.22 instead of a re-render; a raised axe in
+  front of the face hid it (keep the hands to the side and turn the body only ~0.6 rad away from the lens); hats need
+  ~2 m lens distance in a medium close-up (1.6 m cut the hat). char3d.ts (otis/) has a `beard` option.

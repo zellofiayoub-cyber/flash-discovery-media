@@ -1,5 +1,36 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-08 (live Data API counts at ~08:45 UTC; Analytics API 11-08..12-08 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP07 Josephine Cochrane "Her China Kept Chipping. So She Invented the Dishwasher" | 12-07 10:13 | 66s | 329 live (~23 h) | n/a yet | n/a yet | 10 | 3.0% | 1 (ours) | n/a | n/a |
+| EP06 Charles Drew "He Built the Blood Bank..." | 12-06 10:41 | 66s | 311 live (~46 h) | n/a yet | n/a yet | 10 | 3.2% | 1 (ours) | n/a | n/a |
+| EP05 Jan Matzeliger "They Said His Machine Was Impossible..." | 12-05 14:45 | 66s | 1318 live (1294 API) | 31s | 48% | 42 | 3.2% | 3 (1 viewer + our reply + ours) | 0 | +2 |
+| EP04 Mary Anderson "Every Car Uses Her Idea..." | 12-04 10:31 | 64s | 1325 live (1301 API) | 37s | 58% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP03 Clair Patterson "He Found Poison in Every Human..." | 12-03 10:29 | 64s | 62 live (59 API) | 35s | 55% | 2 | 3.2% | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball "She Found a Leprosy Treatment at 23..." | 12-02 10:04 | 62s | 147 live (146 API) | 43s | 70% | 7 | 4.8% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan "18 Men Went In. 11 Died..." | 12-02 07:09 | 76s | 1365 live (1363 API) | 43s | 57% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+| John Snow | 11-18 | 82s | 1321 | 56s | 69% | 30 | 2.3% | 0 | 0 | +1 |
+| Semmelweis | 11-19 | 92s | 1187 | 57s | 62% | 45 | 3.8% | 0 | 0 | 0 |
+| Thermus / PCR | 11-17 | 94s | 101 | 35s | 37% | 1 | 1% | 0 | 0 | 0 |
+| Gimli Glider | 11-20 | 82s | 96 | 125s | 152% | 2 | 2.3% | 0 | 0 | 0 |
+Traffic (30 d): Shorts feed 6650 (59% viewed), search 99 (197%), other pages 59, channel 28, subscribers 22, external 4.
+
+What changed: EP07 (dishwasher - everyday object, bright, first Blender-plate look) got 329 views in ~23 h, the same
+~300 level as EP06 (311 after two days). So yesterday's theory (EP06 lost because of a heavy topic) does not hold: the
+everyday-object hook came back and the result did not. The two episodes under ~350 are exactly the two DIALOGUE
+episodes; every narration-led bright episode (EP01, EP04, EP05) reached ~1.3k. Two data points, and EP07 also changed
+the look (Blender plates), so this is a correlation to flag to the owner, not proof. EP05's retention is in: 48% (31 s
+of 66 s), the lowest of the bright episodes - yet it still got its ~1.3k push. No new viewer comments (none of our
+questions has ever been answered: yes/no, either/or, money). Subscribers from the Shorts feed: +2 EP05, +1 EP04, +1 EP01.
+
+Rule taken into EP08 (Elisha Otis, the safety elevator): go back to the EP01 formula that topped the channel - a
+person in physical DANGER in the very first sentence and first frame ("orders them to cut the only rope holding him
+up", the axe already raised), an object every viewer uses daily (the elevator). Dialogue kept (owner rule) but cut to
+29 % of the words in short, punchy lines (EP07 ~40 %, EP06 ~45 %), with the narrator carrying the hook and the
+climax. New comment test: a number anyone can answer in one tap and that people like to compare ("What's the highest
+floor you've ever ridden to? Drop the number.") instead of yes/no. 62.5 s.
+
 ## Review 2026-12-07 (live Data API counts at ~09:50 UTC; Analytics API 11-07..12-07 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
