@@ -6,12 +6,18 @@ import bpy, math, sys, json
 from mathutils import Vector
 
 T = lambda x, y, z: (x, -z, y)
+# OVERSCAN (owner 12-08: camera moves): plates are rendered with a field OS x wider than the base framing in CAMS, on a
+# 1440x2560 canvas; final/composite.py then pans / zooms / rolls / whips inside it (the character layer does the same).
+OS = 1.25
 CAMS = {
     'H1': dict(loc='fair', pos=(1.7, 1.25, 6.6), look=(0.0, 3.5, -2.0), fov=62),       # Crystal Palace wide, low (tower + crowd)
     'H2': dict(loc='fair', pos=(0.2, 4.45, 0.1), look=(0.0, 4.2, -2.0), fov=50),     # MCU Otis on the raised platform
+    'H4': dict(loc='fair', pos=(0.85, 0.45, 1.3), look=(0.0, 3.6, -2.0), fov=58),        # low angle up at the platform from the dais front
+    'H5': dict(loc='fair', pos=(-0.35, 1.55, -0.55), look=(0.1, 1.45, 2.2), fov=54),      # reverse: the crowd's faces looking up
     'H3': dict(loc='fair', pos=(2.75, 1.45, 0.35), look=(1.45, 1.1, -1.45), fov=50),     # MCU assistant at the rope cleat
     'F1': dict(loc='factory', pos=(0.6, 1.62, 3.6), look=(0.05, 1.25, -1.8), fov=56),   # Yonkers bed factory wide (hoist)
     'F2': dict(loc='factory', pos=(-1.05, 1.42, 0.25), look=(-0.3, 1.12, -1.35), fov=50),  # MCU worker (hoist behind)
+    'F4': dict(loc='factory', pos=(-0.6, 1.65, -2.6), look=(0.95, 1.22, -0.85), fov=50),     # over the worker's shoulder onto Otis
     'F3': dict(loc='factory', pos=(0.3, 1.42, 0.78), look=(0.95, 1.12, -0.85), fov=50),    # MCU Otis (bedsteads behind)
     'W1': dict(loc='bench', pos=(0.0, 1.3, 0.62), look=(0.0, 1.22, -0.3), fov=42),        # insert: brake model (spring + toothed rails)
     'T1': dict(loc='bench', pos=(1.25, 1.24, 0.42), look=(1.25, 1.06, -0.3), fov=44),     # insert: train-brake model (wheel + shoe)
@@ -31,7 +37,7 @@ def reset(samples, scale):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 6; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 8
-    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, scale
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1440, 2560, scale
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = -0.45
     sc.render.image_settings.file_format = 'PNG'
     return sc
@@ -271,10 +277,10 @@ def fair():
     """1854 New York Crystal Palace: cast-iron + glass hall, cream/sky-blue painted iron, glass roof and dome glow,
     flags and bunting, exhibits; Otis's tall hoist tower in the middle (uprights with toothed guide rails, pulleys)."""
     M['floorf'] = checker('floorf', (0.96, 0.9, 0.76), (0.78, 0.36, 0.22), 1.0, 0.25)
-    M['ironc'] = M_('ironc', (0.93, 0.9, 0.8), 0.4, 0.2); M['ironb'] = M_('ironb', (0.18, 0.48, 0.86), 0.4, 0.2)
+    M['ironc'] = M_('ironc', (0.98, 0.84, 0.52), 0.4, 0.2); M['ironb'] = M_('ironb', (0.18, 0.48, 0.86), 0.4, 0.2)
     M['oak'] = wood('oak', (0.66, 0.4, 0.18), 0.35); M['oakS'] = wood('oakS', (0.66, 0.4, 0.18), 0.35, rot=WALLS)
     M['velvet'] = M_('velvet', (0.66, 0.06, 0.12), 0.8); M['bunt_b'] = M_('bunt_b', (0.1, 0.25, 0.7), 0.6)
-    M['glow'] = M_('glow', (0, 0, 0), 1, emit=(0.92, 0.96, 1.0), estr=3.2); M['rope'] = M_('ropeM', (0.78, 0.66, 0.42), 0.9)
+    M['glow'] = M_('glow', (0, 0, 0), 1, emit=(0.62, 0.8, 1.0), estr=3.4); M['rope'] = M_('ropeM', (0.78, 0.66, 0.42), 0.9)
     box('floor', -12, 12, -0.02, 0, -10, 10, 'floorf', 0)
     # back wall: tall arched windows of glowing glass between cast-iron pilasters
     box('bw', -12, 12, 0, 1.2, -9.1, -9.0, 'ironc', 0)
@@ -286,6 +292,20 @@ def fair():
             for yy in (2.8, 4.6, 6.4): box('mul', x + 0.18, x + 2.32, yy - 0.03, yy + 0.03, -9.05, -9.0, 'ironc', 0)
             box('mulv', x + 1.22, x + 1.28, 1.2, 9.0, -9.05, -9.0, 'ironc', 0)
     box('gal', -12, 12, 4.4, 4.7, -9.0, -6.8, 'ironc', 0.02)            # gallery balcony
+    box('fw', -12, 12, 0, 1.2, 9.0, 9.1, 'ironc', 0)                  # front wall (seen in the reverse angle H5)
+    for k in range(9):
+        x = -10 + k * 2.5
+        box('fpil', x - 0.18, x + 0.18, 0, 10, 8.8, 9.0, 'ironb', 0.02)
+        if k < 8:
+            box('fwin', x + 0.18, x + 2.32, 1.2, 9.0, 9.08, 9.12, 'glow', 0)
+            for yy in (2.8, 4.6, 6.4): box('fmul', x + 0.18, x + 2.32, yy - 0.03, yy + 0.03, 9.0, 9.05, 'ironc', 0)
+    box('fgal', -12, 12, 4.4, 4.7, 6.8, 9.0, 'ironc', 0.02)
+    for k in range(48): cyl('fbal', -11.8 + k * 0.5, 4.7, 6.85, 0.025, 0.9, 'ironb', 8)
+    for k in range(34):
+        x = -8.5 + k * 0.52; y = 6.6 - 0.4 * math.sin(math.pi * ((k % 11) / 10.0))
+        tri = cyl('fflag', x, 0, 6.7, 0.19, 0.3, ['red', 'white', 'bunt_b'][k % 3], 3); tri.rotation_euler = (math.pi / 2, math.pi, 0); tri.location = T(x, y, 6.7)
+    for x in (-6.0, 6.0):
+        box('fstall', x - 1.4, x + 1.4, 0, 1.0, 5.0, 6.4, 'oak', 0.02); box('fawn', x - 1.5, x + 1.5, 2.4, 2.5, 4.8, 6.6, ['gold', 'green'][x > 0], 0.02)
     for k in range(48): cyl('bal', -11.8 + k * 0.5, 4.7, -6.85, 0.025, 0.9, 'ironb', 8)
     box('galrail', -12, 12, 5.58, 5.64, -6.9, -6.8, 'ironb', 0.01)
     # side walls (glass)
@@ -329,8 +349,7 @@ def fair():
     # rope stanchions keeping the crowd back
     for x in (-2.2, -1.1, 0.0, 1.1, 2.2):
         cyl('stan', x, 0, 0.1, 0.03, 0.95, 'brass', 16); sphere('stk', x, 0.97, 0.1, 0.045, 'brass', 16)
-    for x in (-1.65, -0.55, 0.55, 1.65):
-        r = torus('swag', x, 0.95, 0.1, 0.55, 0.018, 'velvet', rot=(math.pi / 2, 0, 0)); r.scale = (1, 0.35, 1)
+    box('cord', -2.2, 2.2, 0.86, 0.89, 0.085, 0.115, 'velvet', 0.01)  # straight velvet cord (swag tori read as rings)
     world((0.86, 0.92, 1.0), 0.9)
     sun((0.35, -0.85, -0.3), 3.2)
     area((0, 10.5, -2), (0, 0, -2), 12.0, 2200, (1.0, 0.98, 0.95))
@@ -345,14 +364,15 @@ def factory():
     """1852 Yonkers bedstead factory: whitewashed brick, tall sunny windows, plank floor, beams, an open hoist with a
     heavy machine in a crate going upstairs, iron bedsteads stacked, a wood-turning lathe"""
     M['floor'] = wood('floor', (0.76, 0.54, 0.3), 0.45, 6, planks=3.0)
-    M['brickB'] = tiles('brickB', (0.95, 0.93, 0.88), (0.9, 0.87, 0.8), (0.72, 0.7, 0.66), 4, 0.8, 0.3, w=0.24, h=0.075, rot=WALLB)
-    M['brickS'] = tiles('brickS', (0.95, 0.93, 0.88), (0.9, 0.87, 0.8), (0.72, 0.7, 0.66), 4, 0.8, 0.3, w=0.24, h=0.075, rot=WALLS)
+    M['brickB'] = tiles('brickB', (0.8, 0.42, 0.28), (0.72, 0.36, 0.24), (0.9, 0.84, 0.74), 4, 0.8, 0.3, w=0.24, h=0.075, rot=WALLB)
+    M['brickS'] = tiles('brickS', (0.8, 0.42, 0.28), (0.72, 0.36, 0.24), (0.9, 0.84, 0.74), 4, 0.8, 0.3, w=0.24, h=0.075, rot=WALLS)
     M['beam'] = wood('beam', (0.55, 0.33, 0.15), 0.5); M['oak'] = wood('oak', (0.66, 0.4, 0.18), 0.35)
     M['green'] = M_('greenp', (0.16, 0.5, 0.36), 0.45); M['bediron'] = M_('bediron', (0.14, 0.2, 0.32), 0.35, 0.5)
     M['redp'] = M_('redp', (0.78, 0.2, 0.14), 0.45); M['rope'] = M_('ropeM', (0.78, 0.66, 0.42), 0.9)
     box('floor', -4, 4, -0.02, 0, -3.2, 5, 'floor', 0); box('ceil', -4, 4, 3.4, 3.46, -3.2, 5, 'beam', 0)
     for z in (-2.4, -0.8, 0.8, 2.4): box('beamc', -4, 4, 3.1, 3.4, z - 0.1, z + 0.1, 'beam', 0.01)
     box('bw', -4, 4, 0, 3.4, -3.26, -3.2, 'brickB', 0); box('rw', 3.94, 4.0, 0, 3.4, -3.2, 5, 'brickS', 0)
+    box('fw', -4, 4, 0, 3.4, 5.0, 5.06, 'brickB', 0); box('fwains', -4, 4, 0, 0.9, 4.97, 5.0, 'green', 0.004)  # front wall (reverse angle F4)
     box('wains', -4, 4, 0, 0.9, -3.2, -3.17, 'green', 0.004)
     # left wall with three tall sunny windows
     box('lw', -4.06, -4.0, 0, 0.8, -3.2, 5, 'brickS', 0); box('lw', -4.06, -4.0, 2.8, 3.4, -3.2, 5, 'brickS', 0)
@@ -499,7 +519,7 @@ def city():
     import random; random.seed(8)
     M['plaza'] = tiles('plaza', (0.86, 0.84, 0.8), (0.8, 0.78, 0.74), (0.6, 0.58, 0.55), 0.6)
     box('ground', -200, 200, -0.02, 0, -400, 20, 'plaza', 0)
-    pal = [(0.55, 0.72, 0.9), (0.85, 0.78, 0.66), (0.72, 0.42, 0.32), (0.9, 0.9, 0.92), (0.4, 0.6, 0.75), (0.95, 0.86, 0.6)]
+    pal = [(0.35, 0.62, 0.95), (0.95, 0.75, 0.45), (0.85, 0.38, 0.28), (0.92, 0.92, 0.95), (0.25, 0.7, 0.72), (0.98, 0.82, 0.35)]
     for i, c in enumerate(pal):
         M[f'twB{i}'] = tiles(f'twB{i}', c, tuple(v * 0.9 for v in c), tuple(v * 0.5 for v in c), 0.3, 0.25, 0.1, w=0.5, h=0.5, rot=WALLB)
         M[f'twS{i}'] = tiles(f'twS{i}', c, tuple(v * 0.9 for v in c), tuple(v * 0.5 for v in c), 0.3, 0.25, 0.1, w=0.5, h=0.5, rot=WALLS)
@@ -523,18 +543,18 @@ def city():
     nt = w.node_tree; bg = nt.nodes['Background']; sky = nt.nodes.new('ShaderNodeTexSky')
     try: sky.sky_type = 'NISHITA'; sky.sun_elevation = math.radians(50); sky.sun_rotation = math.radians(200)
     except Exception: pass
-    nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.35
+    nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.6
     sun((0.4, -0.8, 0.45), 4.5)
 
 def lobby():
     """today: a bright office lobby, pale marble floor, warm wood wall, two brushed-steel elevator doors in brass
     frames (left one open, cab lit), floor indicator, call buttons, a plant"""
-    M['marble'] = plaster('marbleF', (0.93, 0.92, 0.9), 0.12); M['woodw'] = wood('woodw', (0.72, 0.48, 0.28), 0.35, 5, rot=WALLB)
+    M['marble'] = plaster('marbleF', (0.9, 0.82, 0.7), 0.12); M['woodw'] = wood('woodw', (0.72, 0.48, 0.28), 0.35, 5, rot=WALLB)
     M['ss'] = M_('ss', (0.82, 0.83, 0.85), 0.22, 1.0); M['cab'] = M_('cabw', (0.9, 0.85, 0.75), 0.3)
     M['led'] = M_('led', (0, 0, 0), 1, emit=(1.0, 0.55, 0.15), estr=8.0); M['warm'] = M_('warm', (0, 0, 0), 1, emit=(1.0, 0.95, 0.85), estr=5.0)
     box('floor', -4, 4, -0.02, 0, -2.6, 4, 'marble', 0); box('ceil', -4, 4, 3.2, 3.25, -2.6, 4, 'white', 0)
-    box('bw', -4, 4, 0, 3.2, -2.66, -2.6, 'woodw', 0); box('lw', -4.06, -4, 0, 3.2, -2.6, 4, M_('lwm', (0.95, 0.94, 0.92), 0.6), 0)
-    box('rw', 4, 4.06, 0, 3.2, -2.6, 4, M_('rwm', (0.95, 0.94, 0.92), 0.6), 0)
+    box('bw', -4, 4, 0, 3.2, -2.66, -2.6, 'woodw', 0); box('lw', -4.06, -4, 0, 3.2, -2.6, 4, M_('lwm', (0.3, 0.66, 0.68), 0.6), 0)
+    box('rw', 4, 4.06, 0, 3.2, -2.6, 4, M_('rwm', (0.3, 0.66, 0.68), 0.6), 0)
     for (x0, opened) in ((-1.25, True), (0.45, False)):
         x1 = x0 + 1.1
         box('frame', x0 - 0.1, x1 + 0.1, 0, 2.35, -2.6, -2.52, 'brass', 0.01)
@@ -569,7 +589,7 @@ def build(loc):
 
 def camera(c):
     sc = bpy.context.scene
-    cam = bpy.data.cameras.new('cam'); cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(c['fov']); cam.clip_start = 0.02; cam.clip_end = 1000
+    cam = bpy.data.cameras.new('cam'); cam.sensor_fit = 'VERTICAL'; cam.angle_y = 2 * math.atan(OS * math.tan(math.radians(c['fov']) / 2)); cam.clip_start = 0.02; cam.clip_end = 1000
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
     co.location = T(*c['pos']); co.rotation_euler = (Vector(T(*c['look'])) - Vector(T(*c['pos']))).to_track_quat('-Z', 'Y').to_euler()
 

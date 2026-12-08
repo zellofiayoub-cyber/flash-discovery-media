@@ -39,3 +39,8 @@ In 1854 Elisha Otis stood on a raised platform and had its only rope cut, to pro
 - Height of the platform: not stated ("high above a crowd"); the 30-feet figure is single-source.
 - Date of the Crystal Palace demo: 1854 (Britannica: May 1854; PBS dates it 1853 - majority 1854).
 - Cause of death: diphtheria (Wikipedia, ASME); one source says cholera -> not said in the video.
+
+## v2 (2026-12-08 evening, owner feedback: camera motion, angles, colour)
+video.mp4 is now v2: 30 shots (was 21) incl. new angles H4 low angle, H5 crowd reaction, F4 reverse; a camera move in
+every shot (composite.py MOVES/SNAPS/KICKS/WHIPS on 1.25x overscan plates); colour grade + coloured sets (mean
+saturation 0.42 vs 0.28 in v1, mean luma 0.63). The published w54dDPXwzN8 is v1 (286 views at ~22:00 UTC).

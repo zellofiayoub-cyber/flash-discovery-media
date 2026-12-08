@@ -81,6 +81,24 @@ From EP07 on every episode is made this way (it overrides the three.js sets of t
 - Planning cost: ~10 min per plate + a fast character pass (290 frames rendered in ~4 min), so 10-14 plates fit the
   daily run.
 
+## Owner's rules (2026-12-08 feedback, after EP08) - CAMERA MOTION, MORE ANGLES, RICHER COLOUR
+Static plates made the Blender episodes feel still ("no camera movement, no change of angle" -> boredom, lower views
+and watch time). From EP08 v2 on:
+- OVERSCAN: plates.py renders every plate with OS = 1.25 x the base field (CAMS fov) on a 1440x2560 canvas, 24 samples
+  + denoise; the character layer (Film.tsx, composition 1440x2560) uses the same OS fov (plates.ts exports OS).
+- CAMERA MOVES in final/composite.py (template shorts/otis/final/composite.py): one MOVES row per shot
+  (zoom z0->z1, pan x, tilt y, roll), SNAPS (snap zooms on punch words), KICKS (impact shakes), WHIPS (whip pans with
+  directional motion blur on time/place jumps). EVERY shot moves: push-ins 10-35 %, pans/tilts, pull-back reveals;
+  never a locked frame. Zoom stays <= 1.42 (sharpness).
+- MORE ANGLES: >= 3 camera angles per location (wide, low angle, reverse/reaction, over-the-shoulder, inserts), no
+  plate used more than ~3 times in a row of the story, ~2-2.3 s per shot (EP08 v2: 30 shots in 62 s). Punch-in cuts
+  (same plate, tighter MOVES) count as a new shot size. A reaction angle (crowd faces) for every big moment.
+- POSES ARE WORLD STATE: Film.tsx poses by location + absolute frame (never by shot or camera), yaws toward a fixed
+  reference camera of the location, so any angle can be cut in anywhere.
+- COLOUR: no white/cream rooms - every set gets a colour (warm brick, butter-yellow iron, blue sky glass, teal walls),
+  plus the grade in composite.py (saturation x1.32, gentle S-curve, warm highlights). Check: mean saturation of the
+  final frames >= 0.38 (EP08 v1 was 0.28) and mean luma >= 0.5.
+
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
   likes, comments, shares, subscribersGained; sort_by "-views") and video_traffic_source_type.

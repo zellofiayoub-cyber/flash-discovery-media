@@ -6,7 +6,8 @@ rng = np.random.default_rng(11)
 voice, vsr = sf.read('../voice/voice_raw.wav')
 voice = np.interp(np.arange(int(len(voice) * SR / vsr)) / SR, np.arange(len(voice)) / vsr, voice)
 W = json.load(open('../voice/words.json'))
-shots = {int(a): (int(b) / 30, int(c) / 30) for a, b, c in (l.split() for l in open('shots.txt'))}
+shots = {int(a): (int(b) / 30, int(c) / 30) for a, b, c, _ in (l.split() for l in open('shots.txt'))}
+PLATE = {int(a): p for a, _, _, p in (l.split() for l in open('shots.txt'))}
 T = shots[max(shots)][1]
 N = int(round(T * 30)) * SR // 30
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -222,15 +223,16 @@ def whistle(d=0.9): tt = np.arange(int(d * SR)) / SR; return (sum(np.sin(2 * np.
 def ding(): tt = np.arange(int(1.4 * SR)) / SR; return (np.sin(2 * np.pi * 1318 * tt) + 0.4 * np.sin(2 * np.pi * 2637 * tt)) * np.exp(-tt * 3) * 0.5
 
 H = {}
-fair = (1, 2, 3, 12, 13, 14, 15, 16, 17, 18); fac = (4, 5, 6, 9, 11); bench = (7, 8, 10)
+WHIPS = (237, 597, 663, 1035, 1440, 1570, 1632)  # whip-pan cuts in final/composite.py
 for sid, (a, b) in shots.items():
-    if sid > 1: put(sfx, whoosh(0.3), a - 0.15, 0.4)
+    p = PLATE[sid][0]
+    if sid > 1: put(sfx, whoosh(0.45 if round(a * 30) in WHIPS else 0.3), a - (0.25 if round(a * 30) in WHIPS else 0.15), 0.7 if round(a * 30) in WHIPS else 0.4)
     H[sid] = (a, b)
-    if sid in fair: put(sfx, murmur(b - a), a, 0.8)
-    elif sid in fac: put(sfx, room(b - a), a, 1); put(sfx, lathe(b - a), a, 0.35); put(sfx, taps(b - a, 1.2) * 0.5, a, 0.4)
-    elif sid in bench: put(sfx, room(b - a), a, 1); put(sfx, birds(b - a), a, 0.3)
-    elif sid == 19: put(sfx, room(b - a), a, 1); put(sfx, murmur(b - a), a, 0.35)
-    elif sid == 20: put(sfx, traffic(b - a), a, 0.8); put(sfx, wind(b - a), a, 0.4)
+    if p == 'H': put(sfx, murmur(b - a), a, 0.8)
+    elif p == 'F': put(sfx, room(b - a), a, 1); put(sfx, lathe(b - a), a, 0.35); put(sfx, taps(b - a, 1.2) * 0.5, a, 0.4)
+    elif p in 'WT': put(sfx, room(b - a), a, 1); put(sfx, birds(b - a), a, 0.3)
+    elif p == 'S': put(sfx, room(b - a), a, 1); put(sfx, murmur(b - a), a, 0.35)
+    elif p == 'K': put(sfx, traffic(b - a), a, 0.8); put(sfx, wind(b - a), a, 0.4)
     else: put(sfx, room(b - a), a, 0.8); put(sfx, hum(b - a), a, 0.5)
 F = lambda fr: fr / 30
 # hook
@@ -243,13 +245,13 @@ put(sfx, hit(0.6, 2400), st('Then we make')['e'] - 0.3, 0.8)
 put(sfx, whistle(), F(597) + 0.2, 0.5); put(sfx, clatter(1.6, 6.0) * 0.5, F(597) + 0.2, 0.35)
 put(sfx, pop(), st('Now he built')['e'] - 0.3, 0.6); put(sfx, hit(0.4, 2400), st('Now he built')['e'] - 0.28, 0.5)
 # the brake model snaps
-put(sfx, crack(), F(812), 0.9); put(sfx, ratchet(0.25), F(812) + 0.08, 0.8); put(sfx, clink(), F(812) + 0.14, 0.8); put(sfx, hit(0.5, 2000), F(812) + 0.12, 0.6)
+put(sfx, crack(), F(812), 0.9); put(sfx, swish(), F(805), 0.5); put(sfx, ratchet(0.25), F(812) + 0.08, 0.8); put(sfx, clink(), F(812) + 0.14, 0.8); put(sfx, hit(0.5, 2000), F(812) + 0.12, 0.6)
 # orders? almost none
 put(sfx, chime(), st('Brilliant')['s'] + 0.1, 0.4); put(sfx, pop(), st('Orders?')['s'] + 0.1, 0.5); put(sfx, wahwah() * 0.6, st('Almost none')['s'] + 0.1, 0.55)
 # the Crystal Palace
 put(sfx, cheer(1.6) * 0.4, F(1035) + 0.2, 0.5); put(sfx, creak(2.8), F(1068), 0.8); put(sfx, ratchet(2.6, 8) * 0.4, F(1068), 0.4)
 put(sfx, hit(0.5, 1800), st('Cut the rope')['s'] + 0.05, 0.6)
-put(sfx, riser(1.6), st('Cut it!')['s'] - 1.1, 0.6)
+put(sfx, riser(1.6), st('Cut it!')['s'] - 1.1, 0.6); put(sfx, hit(0.4, 2600), F(1222), 0.6)  # snap zoom
 put(sfx, swish(), F(1258) - 0.15, 0.8); put(sfx, thud(), F(1258), 0.9); put(sfx, crack(), F(1258) + 0.02, 0.9)
 put(sfx, gasp(), F(1276), 1.0); put(sfx, ratchet(0.3), F(1280), 1.0); put(sfx, boom(), F(1280) + 0.1, 0.7); put(sfx, hit(0.6, 2000), F(1281), 0.9)
 put(sfx, hit(0.5, 1600), st('A few inches')['s'], 0.4); put(sfx, hit(0.6, 2200), st('And stops')['s'] + 0.1, 0.7)

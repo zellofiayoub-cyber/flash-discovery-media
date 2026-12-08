@@ -9,16 +9,16 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Char3D, blinkAt, Pose, V3 } from "./char3d";
 import { talkAt, AUDIO_END } from "./words";
-import { PLATES } from "./plates";
+import { PLATES, OS } from "./plates";
 
 export const FPS = 30;
 export const OTIS_FRAMES = Math.ceil(AUDIO_END * FPS);
 type PlateId = keyof typeof PLATES.cams;
 // shot list: [first frame, plate]
-export const SHOTS: [number, PlateId][] = [
-  [0, "H1"], [75, "H2"], [165, "H3"], [237, "F1"], [420, "F2"], [552, "F3"], [597, "T1"], [663, "W1"], [723, "F3"],
-  [790, "W1"], [912, "F1"], [1035, "H1"], [1148, "H2"], [1184, "H3"], [1220, "H2"], [1248, "H3"], [1275, "H1"],
-  [1356, "H2"], [1440, "S1"], [1570, "K1"], [1632, "M1"],
+export const SHOTS: [number, PlateId][] = [ // owner 12-08: more angles, ~2.2 s per shot, a camera move in every shot (composite.py MOVES)
+  [0, "H1"], [50, "H4"], [110, "H2"], [165, "H3"], [210, "H5"], [237, "F1"], [330, "F3"], [420, "F2"], [490, "F2"], [552, "F4"],
+  [597, "T1"], [663, "W1"], [723, "F3"], [790, "W1"], [912, "F1"], [1035, "H1"], [1085, "H4"], [1148, "H2"], [1184, "H3"], [1220, "H2"],
+  [1248, "H3"], [1268, "H4"], [1300, "H5"], [1330, "H1"], [1356, "H2"], [1415, "H5"], [1440, "S1"], [1570, "K1"], [1632, "M1"], [1752, "M1"],
 ];
 export const shotAt = (f: number) => { let i = 0; while (i + 1 < SHOTS.length && SHOTS[i + 1][0] <= f) i++; return i; };
 // story constants
@@ -132,7 +132,7 @@ const Inner: React.FC = () => {
   scene.background = null;
   const si = shotAt(f); const [f0, pid] = SHOTS[si]; const C = PLATES.cams[pid]; const loc = C.loc as string; const t = f - f0;
   const cam = camera as THREE.PerspectiveCamera;
-  cam.position.set(...(C.pos as unknown as V3)); cam.lookAt(...(C.look as unknown as V3)); cam.fov = C.fov; cam.near = 0.02; cam.far = 200; cam.updateProjectionMatrix();
+  cam.position.set(...(C.pos as unknown as V3)); cam.lookAt(...(C.look as unknown as V3)); cam.fov = (2 * Math.atan(OS * Math.tan((C.fov * Math.PI) / 360)) * 180) / Math.PI; cam.near = 0.02; cam.far = 200; cam.updateProjectionMatrix();
   const cp = new THREE.Vector3(...(C.pos as unknown as V3)), lk = new THREE.Vector3(...(C.look as unknown as V3));
   S.key.position.set(lk.x - 3.2, lk.y + 3.6, lk.z + 2.6); S.key.target.position.copy(lk);
   S.fill.position.copy(cp).add(new THREE.Vector3(0.6, 0.8, 0)); S.fill.target.position.copy(lk);
@@ -170,121 +170,102 @@ const Inner: React.FC = () => {
     }
   };
 
-  switch (pid) {
-    case "H1": {
-      const { py, cut } = fairState(); drawPlatform(py, cut);
-      const shock = f >= DROP_F && f < DROP_F + 30;
-      const onBoard = f < 1035 || f >= RISE_A - 6;
-      if (onBoard) {
-        show(S.otisHat, { x: -0.15, z: -1.95, yaw: face(-0.15, -1.95) * 0.6, headPitch: 0.25, expr: f >= DROP_F && f < DROP_F + 20 ? "shock" : f >= DROP_F + 20 ? "smile" : "smile",
-          handR: f >= DROP_F + 22 ? [0.42, 1.35, 0.2] : [0.46, 1.5, 0.12], handL: f >= DROP_F + 22 ? [-0.42, 1.35, 0.2] : [-0.2, 0.88, 0.2], blink: blinkAt(f, 3) }, py + 0.1);
-      } else { // walking up to the platform before it rises
-        const wk = sstep((t - 2) / 26);
-        show(S.otisHat, { x: lerp(-1.2, -0.15, wk), z: lerp(-0.6, -1.95, wk), yaw: 2.48, expr: "smile", walk: t / 10, handR: [0.18, 0.9, 0.15], handL: [-0.18, 0.9, 0.15], blink: blinkAt(f, 3) }, wk > 0.7 ? 0.12 : 0);
-      }
-      // the assistant at the cleat (with the axe)
-      const swing = f >= CUT_F - 12 && f < CUT_F + 8 ? sstep((f - (CUT_F - 12)) / 10) : f >= CUT_F + 8 ? 1 : 0;
-      show(S.helper, { x: 1.82, z: -1.5, yaw: -1.9, headPitch: -0.5, expr: shock ? "shock" : "nervous", handR: [0.2, lerp(1.45, 0.95, swing), 0.25], handL: [0.05, lerp(1.35, 0.9, swing), 0.25], blink: blinkAt(f, 7) });
-      hold(S.axe, S.helper, [0.15, lerp(1.45, 0.95, swing), 0.25], -0.25, lerp(-0.4, 1.3, swing));
-      const spots: [number, number][] = [[-2.3, 1.2], [-1.5, 2.0], [-0.7, 1.0], [0.4, 1.6], [1.2, 0.9], [-3.1, 1.7], [-2.6, 2.7]];
-      S.crowd.forEach((c, i) => { const [x, z] = spots[i]; const look = Math.atan2(0 - x, -2.0 - z);
-        const up = shock ? 0.25 : 0; const cheer = f >= DROP_F + 25 && f < 1356 + 200;
-        show(c, { x, z, yaw: look + sway(i) * 3, headPitch: -0.45 - up * 0.2, headYaw: sway(i + 2) * 2, expr: shock ? "shock" : cheer ? "smile" : i % 2 ? "curious" : "nervous",
-          handR: cheer && i % 2 ? [0.32, 1.45, 0.15] : shock && i % 3 === 0 ? [0.12, 1.18, 0.3] : [0.15, 0.85, 0.15], handL: cheer && i % 2 ? [-0.32, 1.45, 0.15] : [-0.15, 0.85, 0.15], blink: blinkAt(f, 11 + i), bounce: shock ? 0.02 * Math.exp(-(f - DROP_F) / 6) : 0 }); });
-      break;
-    }
-    case "H2": {
-      const { py, cut } = fairState(); drawPlatform(py, cut);
-      const x = 0.0, z = -1.95; const y0 = face(x, z);
+  // poses are WORLD state by absolute frame (owner 12-08: several angles per moment) - every camera of a location sees
+  // the same people; yaws are taken toward a fixed reference camera of the location, never the current one.
+  const faceFrom = (ref: PlateId, x: number, z: number) => { const r = PLATES.cams[ref].pos as unknown as V3; return Math.atan2(r[0] - x, r[2] - z); };
+  if (loc === "fair") {
+    const { py, cut } = fairState(); drawPlatform(py, cut);
+    const shock = f >= DROP_F && f < DROP_F + 30;
+    // OTIS on the platform (or walking up to it before it rises)
+    const ox = 0.0, oz = -1.95, oy0 = faceFrom("H2", ox, oz);
+    if (f >= 1035 && f < RISE_A - 6) {
+      const wk = sstep((f - 1037) / 26);
+      show(S.otisHat, { x: lerp(-1.2, ox, wk), z: lerp(-0.6, oz, wk), yaw: wk < 1 ? 2.48 : oy0, expr: "smile", walk: wk < 1 ? f / 10 : undefined, handR: [0.18, 0.9, 0.15], handL: [-0.18, 0.9, 0.15], blink: blinkAt(f, 3) }, wk > 0.7 ? 0.12 : 0);
+    } else {
       let p: Pose;
-      if (f < 165) p = { x, z, yaw: y0 + 0.15, headPitch: 0.18 - 0.2 * sstep((t - 30) / 15), headYaw: -0.2 + 0.2 * sstep((t - 30) / 15), expr: "smile", handR: [0.24, 0.92, 0.18], handL: [-0.24, 0.92, 0.18], blink: blinkAt(f, 3) };
-      else if (f < 1356) { // "Cut the rope." / "Cut it!" - points down at the rope, determined
-        const pt = sstep((t - 2) / 6); const second = f >= 1220;
-        p = { x, z, yaw: y0 + 0.1, headPitch: second ? 0.05 : 0.0, headYaw: 0.0, expr: second ? "grit" : "stern", talk: O, lean: second ? 0.05 : 0,
+      if (f < 165) { const wv = 1 - sstep((f - 70) / 10); // waves to the crowd, then looks down at them
+        p = { x: ox, z: oz, yaw: oy0 + 0.15, headPitch: 0.15, headYaw: -0.15, expr: "smile", handR: [lerp(0.24, 0.46, wv), lerp(0.92, 1.5, wv), lerp(0.18, 0.12, wv)], handL: [-0.24, 0.92, 0.18], blink: blinkAt(f, 3) }; }
+      else if (f < 1148) p = { x: ox, z: oz, yaw: oy0 + 0.1, headPitch: 0.2, expr: f >= RISE_A ? "smile" : "curious", handR: [0.3, 1.0, 0.2], handL: [-0.24, 0.92, 0.18], blink: blinkAt(f, 3) };
+      else if (f < DROP_F) { // "Cut the rope." / "Cut it!" - points down at the rope, determined
+        const second = f >= 1220; const pt = sstep((f - (second ? 1222 : 1150)) / 6);
+        p = { x: ox, z: oz, yaw: oy0 + 0.1, headPitch: second ? 0.05 : 0.0, expr: second ? "grit" : "stern", talk: O, lean: second ? 0.05 : 0,
           handR: [lerp(0.24, 0.4, pt), lerp(0.92, second ? 1.05 : 0.82, pt), lerp(0.18, 0.42, pt)], handL: [-0.2, 0.92, 0.2], blink: blinkAt(f, 5) };
+      } else if (f < 1356) { // the drop: shock, then relief and arms up
+        const up = sstep((f - DROP_F - 22) / 8);
+        p = { x: ox, z: oz, yaw: oy0, headPitch: 0.15 * (1 - up), expr: f < DROP_F + 20 ? "shock" : "smile", bounce: f < DROP_F + 12 ? 0.03 * Math.exp(-(f - DROP_F) / 4) : 0,
+          handR: [lerp(0.3, 0.45, up), lerp(1.0, 1.4, up), 0.2], handL: [lerp(-0.3, -0.45, up), lerp(1.0, 1.4, up), 0.2], blink: blinkAt(f, 3) };
       } else { // "All safe, gentlemen. All safe." - arms open, then a bow
-        const open = sstep((t - 2) / 8), bow = sstep((f - 1405) / 10) * (1 - sstep((f - 1428) / 10));
-        p = { x, z, yaw: y0, headPitch: bow * 0.35, expr: "smile", talk: O, lean: bow * 0.25,
+        const open = sstep((f - 1358) / 8), bow = sstep((f - 1405) / 10) * (1 - sstep((f - 1428) / 10));
+        p = { x: ox, z: oz, yaw: oy0, headPitch: bow * 0.35, expr: "smile", talk: O, lean: bow * 0.25,
           handR: [lerp(0.24, 0.5, open), lerp(0.92, 1.28, open), 0.22], handL: [lerp(-0.24, -0.5, open), lerp(0.92, 1.28, open), 0.22], blink: blinkAt(f, 2) };
       }
       show(S.otisHat, p, py + 0.1);
-      break;
     }
-    case "H3": {
-      const { py, cut } = fairState(); drawPlatform(py, cut);
-      const x = 1.58, z = -1.25; const y0 = face(x, z);
-      if (f < 1248) { // looking up at Otis: "You're sure?"
-        const up = f < 237 ? sstep((t - 10) / 15) : 0.6;
-        show(S.helper, { x, z, yaw: y0 - 0.25, headPitch: -0.35 * up, headYaw: -0.25, expr: f < 237 ? "nervous" : "shock", talk: A,
-          handR: [0.2, 0.75, 0.15], handL: [-0.22, 0.95, 0.25], blink: blinkAt(f, 7) });
-        hold(S.axe, S.helper, [0.2, 0.75, 0.15], -0.28, 0.2, undefined, -0.1);
-      } else { // the chop: raises the axe, swings it into the rope at the cleat
-        const lift = sstep(t / 5), swing = sstep((f - (CUT_F - 4)) / 4);
-        const hR: V3 = [lerp(0.3, 0.38 + lift * 0.05, lift) - swing * 0.12, lerp(0.85 + lift * 0.62, 0.95, swing), lerp(0.2, 0.08, lift) + swing * 0.3];
-        show(S.helper, { x, z, yaw: y0 - 0.6, headPitch: 0.2, headYaw: -0.35, expr: f < CUT_F ? "grit" : "shock", handR: hR, handL: [hR[0] - 0.04, hR[1] - 0.2, hR[2] + 0.02], blink: blinkAt(f, 7) });
-        hold(S.axe, S.helper, hR, -0.25, lerp(-0.6, 1.45, swing));
-      }
-      break;
+    // the ASSISTANT at the cleat with the axe
+    const hx = 1.58, hz = -1.25, hy0 = faceFrom("H3", hx, hz);
+    if (f < 110) { // axe up, ready (the hook picture)
+      show(S.helper, { x: hx, z: hz, yaw: hy0 - 0.6, headPitch: -0.35, headYaw: -0.3, expr: "grit", handR: [0.38, 1.45, 0.1], handL: [0.34, 1.25, 0.12], blink: blinkAt(f, 7) });
+      hold(S.axe, S.helper, [0.38, 1.45, 0.1], -0.25, -0.6);
+    } else if (f < 1248) { // axe down, looking up at Otis: "You're sure?"
+      const up = f < 237 ? sstep((f - 175) / 15) : 0.6;
+      show(S.helper, { x: hx, z: hz, yaw: hy0 - 0.25, headPitch: -0.35 * up, headYaw: -0.25, expr: f < 1035 ? "nervous" : "shock", talk: A,
+        handR: [0.2, 0.75, 0.15], handL: [-0.22, 0.95, 0.25], blink: blinkAt(f, 7) });
+      hold(S.axe, S.helper, [0.2, 0.75, 0.15], -0.28, 0.2, undefined, -0.1);
+    } else { // the chop
+      const lift = sstep((f - 1248) / 5), swing = sstep((f - (CUT_F - 4)) / 4);
+      const hR: V3 = [lerp(0.3, 0.38 + lift * 0.05, lift) - swing * 0.12, lerp(0.85 + lift * 0.62, 0.95, swing), lerp(0.2, 0.08, lift) + swing * 0.3];
+      show(S.helper, { x: hx, z: hz, yaw: hy0 - 0.6, headPitch: f > DROP_F ? -0.4 : 0.2, headYaw: -0.35, expr: f < CUT_F ? "grit" : "shock", handR: hR, handL: [hR[0] - 0.04, hR[1] - 0.2, hR[2] + 0.02], blink: blinkAt(f, 7) });
+      hold(S.axe, S.helper, hR, -0.25, lerp(-0.6, 1.45, swing));
     }
-    case "F1": {
-      if (f < 912) { // the worker eyes the hoist, Otis arrives
-        const wk = sstep((t - 40) / 45);
-        show(S.worker, { x: -0.3, z: -1.35, yaw: 0.6 - 0.5 * sstep((t - 110) / 20), headPitch: -0.25 + 0.25 * sstep((t - 110) / 20), expr: "nervous", handR: [0.2, 0.95, 0.25], handL: [-0.18, 0.9, 0.22], blink: blinkAt(f, 6) });
-        show(S.otis, { x: lerp(2.0, 0.95, wk), z: lerp(0.2, -0.85, wk), yaw: -2.4 + 1.6 * wk, expr: "curious", walk: wk < 1 ? t / 11 : undefined, headPitch: 0.05, handR: [0.18, 0.9, 0.15], handL: [-0.18, 0.9, 0.15], blink: blinkAt(f, 3) });
-      } else { // "Brilliant. Orders? Almost none. Nobody trusted it." - Otis shows the model, the worker shakes his head
-        const shake = Math.sin(t * 0.5) * 0.35 * sstep((t - 40) / 8) * (1 - sstep((t - 90) / 8));
-        show(S.otis, { x: 0.95, z: -0.85, yaw: face(0.95, -0.85) - 0.6, headPitch: t > 60 ? 0.2 : 0, expr: t < 30 ? "smile" : t < 60 ? "curious" : "nervous", handR: [0.3, t < 30 ? 1.15 : 0.95, 0.3], handL: [-0.2, 0.9, 0.25], blink: blinkAt(f, 3) });
-        show(S.worker, { x: -0.3, z: -1.35, yaw: 0.9, headYaw: shake, expr: "stern", handR: [0.08, 1.02, 0.25], handL: [-0.08, 1.0, 0.25], blink: blinkAt(f, 6) });
-      }
-      break;
-    }
-    case "F2": { // WORKER: "I'm not riding that hoist. If the rope snaps, it drops like a rock."
-      const x = -0.3, z = -1.35, y0 = face(x, z);
-      const thumb = sstep((t - 4) / 8) * (1 - sstep((f - 470) / 8)), drop = sstep((f - 500) / 10);
-      show(S.worker, { x, z, yaw: y0 - 0.1, headPitch: 0.0, headYaw: f < 470 ? -0.15 : 0, expr: f < 470 ? "stern" : "nervous", talk: Wk,
+    // the CROWD (faces toward the tower; the reverse angle H5 sees them)
+    const spots: [number, number][] = [[-1.0, 2.7], [0.75, 2.6], [-0.45, 1.85], [0.3, 1.7], [1.9, 1.2], [-2.3, 1.2], [-1.7, 2.3]]  // clustered so the reverse angle H5 sees 4-5 faces;
+    S.crowd.forEach((c, i) => { const [x, z] = spots[i]; const look = Math.atan2(0 - x, -2.0 - z);
+      const cheer = f >= DROP_F + 25 && f < 1640; const tense = f >= 1148 && f < DROP_F;
+      show(c, { x, z, yaw: look + sway(i) * 3, headPitch: -0.45 - (shock ? 0.05 : 0), headYaw: sway(i + 2) * 2, expr: shock ? "shock" : cheer ? "smile" : tense ? "nervous" : i % 2 ? "curious" : "smile",
+        handR: cheer && i % 2 ? [0.32, 1.45, 0.15] : shock && i % 3 === 0 ? [0.22, 1.18, 0.3] : [0.15, 0.85, 0.15], handL: cheer && i % 2 ? [-0.32, 1.45, 0.15] : [-0.15, 0.85, 0.15], blink: blinkAt(f, 11 + i), bounce: shock ? 0.02 * Math.exp(-(f - DROP_F) / 6) : 0 }); });
+  } else if (loc === "factory") {
+    const wx = -0.3, wz = -1.35, wy0 = faceFrom("F2", wx, wz);
+    const ox = 0.95, oz = -0.85, oy0 = faceFrom("F3", ox, oz);
+    // WORKER
+    if (f < 420) show(S.worker, { x: wx, z: wz, yaw: 0.6 - 0.5 * sstep((f - 350) / 20), headPitch: -0.25 + 0.25 * sstep((f - 350) / 20), expr: "nervous", handR: [0.2, 0.95, 0.25], handL: [-0.18, 0.9, 0.22], blink: blinkAt(f, 6) });
+    else if (f < 912) { // "I'm not riding that hoist. If the rope snaps, it drops like a rock." then listens
+      const thumb = sstep((f - 424) / 8) * (1 - sstep((f - 470) / 8)), drop = sstep((f - 500) / 10) * (1 - sstep((f - 552) / 10));
+      show(S.worker, { x: wx, z: wz, yaw: f < 552 ? wy0 - 0.1 : Math.atan2(ox - wx, oz - wz), headPitch: 0.0, headYaw: f < 470 ? -0.15 : f < 552 ? 0 : 0.3, expr: f < 470 ? "stern" : f < 552 ? "nervous" : "curious", talk: Wk,
         handR: [lerp(0.18, 0.4, thumb), lerp(0.9, 1.15, thumb), 0.22], handL: [-0.2 - 0.12 * drop, lerp(0.95, 1.25, drop) - 0.35 * sstep((f - 525) / 6), 0.3], blink: blinkAt(f, 6) });
-      break;
-    }
-    case "F3": { // OTIS: "Then we make it stop." / "An old wagon spring on top."
-      const x = 0.95, z = -0.85, y0 = face(x, z);
-      const first = f < 723; const g = sstep((t - 3) / 8);
-      show(S.otis, { x, z, yaw: y0 - 0.12, headPitch: 0.0, headTilt: sway(1) * 0.4, expr: first ? "smile" : "curious", talk: O,
-        handR: first ? [lerp(0.2, 0.34, g), lerp(0.9, 1.08, g), 0.3] : [lerp(0.2, 0.28, g), lerp(0.9, 1.12, g), 0.34], handL: first ? [-0.2, 0.9, 0.25] : [lerp(-0.2, -0.28, g), lerp(0.9, 1.12, g), 0.34], blink: blinkAt(f, 3) });
-      break;
-    }
-    case "W1": { // the brake model: rope taut -> snaps -> spring flattens and bites into the teeth, platform drops a hair
-      const snap = f >= SNAP_F; const k = snap ? sstep((f - SNAP_F) / 4) : 0;
-      const my = 1.13 - (snap ? 0.018 * sstep((f - SNAP_F) / 4) : 0) + (snap && f - SNAP_F < 10 ? Math.exp(-(f - SNAP_F) / 3) * Math.sin((f - SNAP_F) * 2) * 0.003 : 0);
-      S.model.visible = true; S.model.position.set(0, my, -0.3);
-      S.miniSpring.geometry = S.springs[Math.round(k * 20)];
-      const top = new THREE.Vector3(0, my + 0.16 + lerp(0.045, 0.004, k), -0.3);
-      if (!snap) S.ropeM1.set(top, new THREE.Vector3(0, 1.665, -0.3));
-      else { const fly = sstep((f - SNAP_F) / 6); S.ropeM1.set(new THREE.Vector3(0.0, lerp(top.y + 0.05, 1.6, fly), -0.3), new THREE.Vector3(0, 1.665, -0.3)); S.ropeM2.set(top, top.clone().add(new THREE.Vector3(0.012, 0.04 * (1 - fly * 0.5), 0))); }
-      break;
-    }
-    case "S1": { // 1857: the first passenger elevator - a lady inside with the operator, a gentleman steps in
-      const wk = sstep((t - 10) / 70);
-      show(S.operator, { x: -0.25, z: -3.0, yaw: 0.25, expr: "smile", handR: [0.18, 1.0, 0.2], handL: [-0.18, 0.9, 0.2], blink: blinkAt(f, 4) }, 0.1);
-      show(S.lady, { x: 0.45, z: -2.9, yaw: face(0.45, -2.9) - 0.2, headPitch: -0.05, expr: "smile", handR: [0.15, 0.95, 0.22], handL: [-0.15, 0.95, 0.25], blink: blinkAt(f, 1) }, 0.1);
-      show(S.gent, { x: lerp(0.9, 0.2, wk), z: lerp(-0.6, -2.45, wk), yaw: Math.PI - 0.25, expr: "smile", walk: wk < 1 ? t / 11 : undefined, handR: [0.18, 0.9, 0.12], handL: [-0.18, 0.9, 0.12], blink: blinkAt(f, 8) }, wk > 0.97 ? 0.1 * sstep((wk - 0.97) / 0.03) : 0);
-      break;
-    }
-    case "M1": { // today: she steps out of the elevator, glances at the nameplate, then asks the viewer
-      const wk = sstep((t - 6) / 40); const q = sstep((f - 1752) / 12);
-      const x = lerp(-0.7, -0.35, wk), z = lerp(-3.1, -1.25, wk);
-      show(S.modern, { x, z, yaw: lerp(0.15, face(x, z), q) + (f >= 1690 && f < 1752 ? -0.5 : 0), headPitch: f >= 1690 && f < 1752 ? -0.25 : 0, headYaw: f >= 1690 && f < 1752 ? -0.3 : 0,
-        expr: f < 1752 ? "curious" : "smile", walk: wk < 1 ? t / 11 : undefined,
-        handR: [lerp(0.18, 0.4, q), lerp(0.9, 1.08, q), lerp(0.15, 0.3, q)], handL: [lerp(-0.18, -0.4, q), lerp(0.9, 1.08, q), lerp(0.15, 0.3, q)], blink: blinkAt(f, 5) });
-      break;
-    }
-    default: break; // T1, K1: plate only
+    } else { const t2 = f - 912; const shake = Math.sin(t2 * 0.5) * 0.35 * sstep((t2 - 40) / 8) * (1 - sstep((t2 - 90) / 8));
+      show(S.worker, { x: wx, z: wz, yaw: 0.9, headYaw: shake, expr: "stern", handR: [0.08, 1.02, 0.25], handL: [-0.08, 1.0, 0.25], blink: blinkAt(f, 6) }); }
+    // OTIS walks in, then talks
+    if (f < 552) { const wk = sstep((f - 262) / 50);
+      show(S.otis, { x: lerp(2.0, ox, wk), z: lerp(0.2, oz, wk), yaw: wk < 1 ? -2.4 + 1.6 * wk : oy0 - 0.4, expr: "curious", walk: wk < 1 ? f / 11 : undefined, headPitch: f > 330 ? -0.1 : 0.05, headYaw: f > 330 ? -0.3 : 0, handR: [0.18, 0.9, 0.15], handL: [-0.18, 0.9, 0.15], blink: blinkAt(f, 3) }); }
+    else if (f < 912) { const first = f < 723; const g = sstep((f - (first ? 555 : 726)) / 8);
+      show(S.otis, { x: ox, z: oz, yaw: f < 600 ? Math.atan2(wx - ox, wz - oz) : oy0 - 0.12, headPitch: 0.0, headTilt: sway(1) * 0.4, expr: first ? "smile" : "curious", talk: O,
+        handR: first ? [lerp(0.2, 0.34, g), lerp(0.9, 1.08, g), 0.3] : [lerp(0.2, 0.28, g), lerp(0.9, 1.12, g), 0.34], handL: first ? [-0.2, 0.9, 0.25] : [lerp(-0.2, -0.28, g), lerp(0.9, 1.12, g), 0.34], blink: blinkAt(f, 3) }); }
+    else { const t2 = f - 912;
+      show(S.otis, { x: ox, z: oz, yaw: oy0 - 0.6, headPitch: t2 > 60 ? 0.2 : 0, expr: t2 < 30 ? "smile" : t2 < 60 ? "curious" : "nervous", handR: [0.3, t2 < 30 ? 1.15 : 0.95, 0.3], handL: [-0.2, 0.9, 0.25], blink: blinkAt(f, 3) }); }
+  } else if (loc === "bench" && pid === "W1") { // the brake model: rope taut -> snaps -> spring flattens and bites into the teeth
+    const snap = f >= SNAP_F; const k = snap ? sstep((f - SNAP_F) / 4) : 0;
+    const my = 1.13 - (snap ? 0.018 * sstep((f - SNAP_F) / 4) : 0) + (snap && f - SNAP_F < 10 ? Math.exp(-(f - SNAP_F) / 3) * Math.sin((f - SNAP_F) * 2) * 0.003 : 0);
+    S.model.visible = true; S.model.position.set(0, my, -0.3);
+    S.miniSpring.geometry = S.springs[Math.round(k * 20)];
+    const top = new THREE.Vector3(0, my + 0.16 + lerp(0.045, 0.004, k), -0.3);
+    if (!snap) S.ropeM1.set(top, new THREE.Vector3(0, 1.665, -0.3));
+    else { const fly = sstep((f - SNAP_F) / 6); S.ropeM1.set(new THREE.Vector3(0.0, lerp(top.y + 0.05, 1.6, fly), -0.3), new THREE.Vector3(0, 1.665, -0.3)); S.ropeM2.set(top, top.clone().add(new THREE.Vector3(0.012, 0.04 * (1 - fly * 0.5), 0))); }
+  } else if (loc === "store") { const t2 = f - 1440; const wk = sstep((t2 - 10) / 70);
+    show(S.operator, { x: -0.25, z: -3.0, yaw: 0.25, expr: "smile", handR: [0.18, 1.0, 0.2], handL: [-0.18, 0.9, 0.2], blink: blinkAt(f, 4) }, 0.1);
+    show(S.lady, { x: 0.45, z: -2.9, yaw: faceFrom("S1", 0.45, -2.9) - 0.2, headPitch: -0.05, expr: "smile", handR: [0.15, 0.95, 0.22], handL: [-0.15, 0.95, 0.25], blink: blinkAt(f, 1) }, 0.1);
+    show(S.gent, { x: lerp(0.9, 0.2, wk), z: lerp(-0.6, -2.45, wk), yaw: Math.PI - 0.25, expr: "smile", walk: wk < 1 ? t2 / 11 : undefined, handR: [0.18, 0.9, 0.12], handL: [-0.18, 0.9, 0.12], blink: blinkAt(f, 8) }, wk > 0.97 ? 0.1 * sstep((wk - 0.97) / 0.03) : 0);
+  } else if (loc === "lobby") { const t2 = f - 1632; const wk = sstep((t2 - 6) / 40); const q = sstep((f - 1752) / 12);
+    const x = lerp(-0.7, -0.35, wk), z = lerp(-3.1, -1.25, wk); const fy = faceFrom("M1", x, z);
+    show(S.modern, { x, z, yaw: lerp(0.15, fy, q) + (f >= 1690 && f < 1752 ? -0.5 : 0), headPitch: f >= 1690 && f < 1752 ? -0.25 : 0, headYaw: f >= 1690 && f < 1752 ? -0.3 : 0,
+      expr: f < 1752 ? "curious" : "smile", walk: wk < 1 ? t2 / 11 : undefined,
+      handR: [lerp(0.18, 0.4, q), lerp(0.9, 1.08, q), lerp(0.15, 0.3, q)], handL: [lerp(-0.18, -0.4, q), lerp(0.9, 1.08, q), lerp(0.15, 0.3, q)], blink: blinkAt(f, 5) });
   }
   return <primitive object={S.root} dispose={null} />;
 };
 
 export const OtisLayer: React.FC = () => (
   <AbsoluteFill>
-    <ThreeCanvas width={1080} height={1920} shadows gl={{ alpha: true, antialias: true, premultipliedAlpha: false }} camera={{ fov: 50, near: 0.02, far: 200 }}>
+    <ThreeCanvas width={1440} height={2560} shadows gl={{ alpha: true, antialias: true, premultipliedAlpha: false }} camera={{ fov: 50, near: 0.02, far: 200 }}>
       <Inner />
     </ThreeCanvas>
   </AbsoluteFill>

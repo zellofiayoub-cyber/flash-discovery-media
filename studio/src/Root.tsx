@@ -24,5 +24,5 @@ export const Root: React.FC = () => (<>
   <Composition id="PlateTest" component={PlateTest} durationInFrames={PLATETEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="StyleLab" component={StyleLab} durationInFrames={STYLELAB_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CochraneLayer" component={CochraneLayer} durationInFrames={COCHRANE_FRAMES} fps={30} width={1080} height={1920} />
-  <Composition id="OtisLayer" component={OtisLayer} durationInFrames={OTIS_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="OtisLayer" component={OtisLayer} durationInFrames={OTIS_FRAMES} fps={30} width={1440} height={2560} />
 </>);
