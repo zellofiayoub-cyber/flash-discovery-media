@@ -191,3 +191,9 @@ and watch time). From EP08 v2 on:
   crash); a dark plate (skyline 0.43 luma) was lifted with PIL brightness 1.22 instead of a re-render; a raised axe in
   front of the face hid it (keep the hands to the side and turn the body only ~0.6 rad away from the lens); hats need
   ~2 m lens distance in a medium close-up (1.6 m cut the hat). char3d.ts (otis/) has a `beard` option.
+- 2026-12-13 (EP09 Earl Bakken, battery pacemaker; back to NARRATION-LED, 4 short character lines): built over two runs
+  the same day - the first stopped after the character layer and 15 plates; the second found the two insert plates
+  (G5 TV stack, G6 metronome) had never been queued in rq.sh: always compare the SHOTS plate ids against
+  plates/final/*.png before encoding. Captions moved down (captions.py MV 560*SC -> 460*SC, block bottom ~76 % of
+  the height) - at 560 they crossed the mouth in the close-ups. Deleting the media branch is refused by both git push
+  and `gh api` here: use Zapier GitHub delete_branch. 17 plates, 34 shots, 64 s + outro.

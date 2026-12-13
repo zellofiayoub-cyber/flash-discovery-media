@@ -1,5 +1,38 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-13 (live Data API counts at ~09:50 UTC; Analytics API 11-13..12-13 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| "final captions" (Vaseline / Chesebrough, older Look-v2 short, NOT from this pipeline) | 12-11 19:54 | 82s | 1351 live (~38 h) | n/a yet | n/a yet | 47 | 3.5% | 0 | n/a | n/a |
+| EP08 Elisha Otis "He Ordered Them to Cut the Only Rope Holding Him Up" | 12-08 09:58 | 66s | 399 live (398 API) | 69s | 105% | 11 | 2.8% | 1 (ours) | 0 | 0 |
+| EP07 Josephine Cochrane "Her China Kept Chipping..." | 12-07 10:13 | 66s | 361 live | 30s | 47% | 12 | 3.3% | 1 (ours) | 0 | +3 |
+| EP06 Charles Drew "He Built the Blood Bank..." | 12-06 10:41 | 66s | 320 live | 37s | 56% | 10 | 3.1% | 1 (ours) | 0 | +2 |
+| EP05 Jan Matzeliger | 12-05 14:45 | 66s | 1321 | 31s | 48% | 42 | 3.2% | 3 | 0 | +2 |
+| EP04 Mary Anderson | 12-04 10:31 | 64s | 1327 | 37s | 59% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP03 Clair Patterson | 12-03 10:29 | 64s | 64 | 36s | 57% | 2 | 3.1% | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball | 12-02 10:04 | 62s | 149 | 44s | 71% | 7 | 4.7% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan | 12-02 07:09 | 76s | 1373 | 43s | 58% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+| John Snow / Semmelweis / Thermus / Gimli | 11-17..11-20 | 82-94s | 1326 / 1190 / 108 / 100 | 56 / 57 / 37 / 123s | 69 / 62 / 40 / 150% | 30 / 45 / 1 / 2 | | 0 | 0 | |
+Traffic (30 d): Shorts feed 7729 (60% viewed), search 131 (164%), channel pages 80, other pages 65, subscribers 16, external 4.
+
+What changed: no episode was published by this routine on 12-09, 12-10 or 12-12 (no commits, no uploads). On 12-11 an
+older narration-only Vaseline short (Look v2, three.js, 82 s, file-name title "final captions") went up outside this
+pipeline - and it reached 1351 views in ~38 h with ZERO dialogue, a raw file-name title and an 82 s length. That makes
+the split very clear: every NARRATION-LED upload sits at ~1.2-1.4k (Snow, Semmelweis, EP01, EP04, EP05, Vaseline = 6/6),
+every DIALOGUE episode sits at ~300-400 (EP06 320, EP07 361, EP08 399 = 3/3), whatever the look. EP08 had the best
+retention on the channel (105%, 69 s avg on a 66 s video) and still only got ~400 views, so people who saw it liked
+it - the feed simply showed it to fewer people (the first-second swipe test, where the dialogue episodes open on a
+character line or a slower set-up). Still no viewer answers to our comment questions. Shorts are 97% of views.
+
+Rule taken into EP09 (Earl Bakken, the battery pacemaker, Halloween 1957 blackout): NARRATION-LED again - the channel
+voice carries the hook and the story; only 4 short character lines (17% of the words, one of them a real quote) so the
+owner's format stays but the narrator leads. Blender-plate look kept (bright, more colour: stronger grade in
+composite.py, every set coloured), so this run isolates dialogue vs look: ~1.3k = dialogue share was the brake; ~400 =
+something in the plate look/pacing. Hook = physical danger in the first 3 s ("some children's hearts are plugged into
+the wall"), real-fact jokes ($8 first-month revenue, a metronome circuit, tested on a dog, Frankenstein, he later got
+a pacemaker himself). New comment test: a personal either/or everyone has lived ("What's the longest you've ever lived
+without power? Hours, or days?"). 64 s.
+
 ## Review 2026-12-08 (live Data API counts at ~08:45 UTC; Analytics API 11-08..12-08 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
