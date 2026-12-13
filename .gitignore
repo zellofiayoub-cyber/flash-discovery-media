@@ -7,3 +7,6 @@ shorts/*/voice/voice_raw.wav
 shorts/dialogtest/final/*.mp4
 shorts/*/final/picture.mp4
 shorts/*/plates/final/*.log
+shorts/*/final/qa/
+shorts/*/plates/prev/
+shorts/*/final/enc.log
