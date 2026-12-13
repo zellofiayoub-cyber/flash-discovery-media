@@ -14,3 +14,4 @@ shorts/*/audio/mix_v2.wav
 shorts/*/audio/music_v2.wav
 shorts/*/audio/music_v2.mid
 shorts/tools/score_demo.*
+__pycache__/
