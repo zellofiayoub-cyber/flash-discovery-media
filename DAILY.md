@@ -99,6 +99,41 @@ and watch time). From EP08 v2 on:
   plus the grade in composite.py (saturation x1.32, gentle S-curve, warm highlights). Check: mean saturation of the
   final frames >= 0.38 (EP08 v1 was 0.28) and mean luma >= 0.5.
 
+## Owner's rules (2026-12-13, viewer critique of EP09 passed on by the owner: "apply it from the next videos")
+The viewer liked the story and hook; the look read as "simple plastic", the motion as stiff, the whips as tiring and
+the sound as "voice + music only" (EP09 HAD beeps, thunder, a phone ring, metronome ticks and a cinema murmur - they
+were simply too quiet to hear on a phone). From EP10 on:
+- COLOUR 60-30-10, STILL BRIGHT: ~60 % of the frame calm (light walls in soft desaturated tints: pale blue-grey,
+  sage, warm sand - bright, never grey/gloomy), ~30 % mid colours (furniture, clothes), ~10 % strong accents that
+  carry the story (the orange cord, a red sign, the hero prop). Saturation lives in the accents, not the walls.
+  composite.py grade: SAT ~1.15, VIB ~0.6 (EP09 used 1.35 / 1.3 = overcooked on walls). Check: mean luma >= 0.5,
+  mean saturation 0.32-0.45 per still (EP09 had 0.65-0.81 shots = too much); the 12-08 >= 0.38 target is replaced by
+  this range.
+- LIGHT WITH DIRECTION: in plates.py one soft area key from the side (45-70 deg off the lens, ~3:1 key:fill) so walls
+  and props get gradients and soft shadows; the character layer keeps its face fill (faces stay lit). The ONE dark
+  beat a story needs (blackout, night) is really dark for 2-4 s: luma ~0.2-0.3, cool moonlight from the window +
+  lightning flashes (frame-level flash in composite.py), faces still readable by the moon/fill - then back to bright.
+- MATERIALS: no flat constant roughness. In plates.py's material helper: Noise Texture -> ColorRamp -> Roughness
+  (0.4-0.8), a faint noise/grime colour variation on walls/wood/metal, a Bevel shader node (radius ~0.01-0.02) into
+  the normal of every box-ish mesh so edges catch light, and an Ambient Occlusion node darkening corners and contact
+  points (Cycles AO multiply ~0.85). Characters: subtle roughness variation on skin/clothes in char3d.ts materials.
+- MOTION (characters are animated in Film.tsx/char3d.ts, not in Blender - the same principles in code): every pose
+  change eases (sstep / ease-in-out, never a raw linear lerp from one frame to the next); overlapping action - torso
+  starts, head follows 2-3 frames later, hands 4-6 frames later, hat/hair last with a small settle; idle life on
+  every visible character: breathing (chest/torso scale ~1.5 % at ~0.25 Hz, per-character phase), small head drift,
+  weight shifts, blinks every 3-4 s (blinkAt already exists), listeners react (nod, glance) while others talk.
+- TRANSITIONS: at most 1-2 whip pans per episode (only for a big time/place jump). Prefer MATCH CUTS: plan at
+  least two in the storyboard (cord -> cord, clock -> metronome, a shape or motion that continues across the cut),
+  plus hard cuts on action. The camera keeps moving inside shots (12-08 rule stays).
+- CAMERA: low angles for big machines and buildings, high angles for small/vulnerable moments, and shallow depth of
+  field: render plates with Cycles DOF (f-stop ~2.8-4, focus on the subject's distance) so backgrounds soften
+  behind the sharp character layer; inserts get stronger DOF.
+- SOUND, HEARD ON A PHONE: every scene's signature sound must be audible: hospital monitor beeps, power-down + thunder,
+  old phone ring, metronome tick, cinema murmur etc. In mix.py: SFX bed at about -3 dB (not -6) and spot effects
+  (one-shots) placed in the gaps between lines at full level; music ducks -12 to -15 dB under speech (duck depth
+  0.75-0.82, not 0.55) and swells back up in pauses and on reveals. Before encoding, listen-check by measuring: in
+  every gap > 0.4 s the SFX/music must reach within ~6 dB of the voice level.
+
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
   likes, comments, shares, subscribersGained; sort_by "-views") and video_traffic_source_type.
