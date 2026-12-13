@@ -11,7 +11,9 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
 2. `cp -r studio ~/studio && cd ~/studio && npm i --no-audit --no-fund` (versions are pinned in package.json).
 3. Voice: `pip install --break-system-packages kokoro-onnx soundfile`; download
    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx and voices-v1.0.bin
-   into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs downloads are blocked by the sandbox network).
+   into ~/tts/. Voice `am_michael`, speed 1.18 (ElevenLabs files can't be downloaded here yet - see the 12-13b rules).
+   Audio kit (12-13b): `apt-get update -qq && apt-get install -y -qq fluidsynth fluid-soundfont-gm sox`,
+   `pip install --break-system-packages pretty_midi pedalboard`, `git clone -q --depth 1 https://github.com/wyzowl/sfx-kit ~/assets/sfx-kit`.
 4. Load the `cartoon-3d-short` skill and follow it (Look v2, but with the OWNER'S LOOK RULES below, which win). Our
    working code is studio/src/videos/otis/ (EP08, newest Blender-plate episode; moving props like a hoist platform, ropes and a spring live in the character layer) and studio/src/videos/cochrane/ (EP07, first Blender-plate episode: plates.py + character layer Film.tsx +
    final/composite.py) and studio/src/videos/drew/ (newest: dialogue episode, char3d shoulder/elbow fix, props5, street cull; older: matzeliger, patterson) (char3d.ts, props.ts, props2.ts, world.ts, story.ts, Film.tsx, postfx.ts, lib.ts). Copy it to studio/src/videos/<slug>/ and change the
@@ -134,6 +136,45 @@ were simply too quiet to hear on a phone). From EP10 on:
   0.75-0.82, not 0.55) and swells back up in pauses and on reveals. Before encoding, listen-check by measuring: in
   every gap > 0.4 s the SFX/music must reach within ~6 dB of the voice level.
 
+## Owner's rules (2026-12-13b, after comparing with @segmentzero + "voices have no emotion, SFX weak, no real music")
+Segment Zero (same tools: Claude + three.js + Remotion) gets a median ~314k views per Short (top 6.4M); we get 0.4-1.4k
+with a HIGHER like rate (3-4.6 % vs their 1.6-2.7 %) - viewers who see us like it, the feed just doesn't push it. What
+they do differently and we now copy:
+- STORY = A MYSTERY ABOUT A THING. Keep our formula (a person in danger/wronged + an invention/discovery), but frame
+  every episode as a visual puzzle about an object, solved at the end: "Why was this boy's heart plugged into the
+  wall?", "Why did a dishwasher start with chipped china?". The hook shows the strange object/situation in the first
+  second and asks the question; the person enters as the answer. Their weakest videos are person-bios; their biggest
+  (Bohr's Nobel medals dissolved in a jar, 6.4M) is a science story told as an object mystery. Prefer stories with a
+  striking physical object or machine; topics with big Shorts audiences (engineering, war-time science, trains,
+  aviation, survival) are welcome as long as the invention-from-danger angle holds.
+- TITLES = A QUESTION, 5-8 words, about that object: "Why ...?" / "How did ...?" - no dramatic statement titles.
+  The thumbnail shows that object (curiosity thumb rule stays).
+- FEWER, LONGER SHOTS: one continuous camera move per shot with a focus pull (plate DOF + a small rack in the move),
+  ~10-16 shots per minute instead of 30+, whips max 1-2 (overrides the 12-08 "~2 s per shot" rule). Still never a
+  locked frame.
+- DESCRIPTION TRANSPARENCY: start with "Real:", then "Disputed:", then "Made up:" (faces, dialogue, sets), then
+  Sources. Pin a SOURCES comment (short list of sources) as the first comment and put the comment question in the
+  description's last line and in a second comment.
+- SOUND (owner: no emotion in the voices, weak SFX, no real music):
+  * VOICE - target: ElevenLabs (eleven_v4, voice "Alvin - Natural, Warm" 3IiMCW5qjo1cwfL6MO6Q, audio tags like
+    [serious] [whispering] [excited] [pause]; ~0.5 credit/char, ~500 credits per episode; the result includes word
+    timings). BLOCKED until the owner allows the download (elevenlabsusercontent.com in claude.ai Settings >
+    Capabilities, or approves the Zapier relay action code_action_githubcliapi__commit_binary_from_url). The plain
+    Zapier GitHub create_file relay CORRUPTS binaries - never use it for audio. Until then: Kokoro + DELIVERY TAGS in
+    SCRIPT.md (tools/dialogue_tts.py: [whisper] [serious] [sad] [excited] [shout] [tense] [happy] [fast] [slow]
+    [pause] [beat]) - tag at least every 2nd sentence so the read rises and falls: whisper the dread, [pause] before
+    reveals, [excited] on the invention, [serious] on the stakes.
+  * MUSIC - real instruments: tools/score.py (General MIDI orchestra via FluidSynth + FluidR3_GM, mood cues
+    tension / dark / curious / comedy / sad / hope / wonder / triumph, orchestral hits on punchlines). Mood changes
+    on story turns, never one loop for the whole film. No synthesized pad scores any more.
+  * SFX - recorded CC0 library ~/assets/sfx-kit (320 sounds: cinematic hits, real thunder, classic phone ring, clocks,
+    risers, whooshes, coins, paper, locks...; audiokit.find('word') lists ids). EVERY on-screen action and every
+    story beat gets one (placed by its sync point), plus a quiet ambience bed per location. Synth only for what the
+    kit lacks (dog bark, heartbeat, monitor beep).
+  * MIX - tools/audiokit.py Mix: voice chain (HPF, de-mud, presence, compression, short room), music ducked -13 dB
+    under speech and swelling back in gaps, final glue + limiter; its report must show no quiet gaps.
+    Template: shorts/bakken/audio/mix_v2.py (EP09 remixed as a demo: final/EP09 sound v2 demo.mp4).
+
 ## 1. Review the numbers (every run, before choosing the story)
 - Zapier YouTube get_report video_top for the last 30 days (metrics views, averageViewDuration, averageViewPercentage,
   likes, comments, shares, subscribersGained; sort_by "-views") and video_traffic_source_type.
@@ -152,7 +193,8 @@ were simply too quiet to hear on a phone). From EP10 on:
 - Shots anchored to word indices (story.ts pattern). Check 1 still per shot (scripts/stills.mjs, scale 0.5) and FIX
   framing before rendering: characters are ~1.6 m tall, faces at ~1.35 m; characters belong to a set group (reparent
   shared ones into the active set); nothing within 1 m of a lens unless it is the subject.
-- Sound: shorts/morgan/audio/mix.py pattern (original synth score, SFX, ducking; music +3 dB, SFX -6 dB).
+- Sound: shorts/bakken/audio/mix_v2.py pattern (tools/score.py real-instrument score + tools/audiokit.py recorded SFX,
+  beds, voice chain, -13 dB ducking) - see the 12-13b rules. The old synth mix.py pattern is retired.
 - Render: `npx remotion bundle src/index.ts --out-dir .rbundle`, then two parallel `scripts/render_chunks.sh` halves
   (resumable, ~25 frames/min total at 1080x1920). Background jobs die after 2 h: check and restart missing chunks.
 - Encode + captions + outro + QA: shorts/patterson/final/encode.sh (appends shorts/brand/outro.mp4 -> video.mp4),

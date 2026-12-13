@@ -9,6 +9,21 @@
 # character (age, gender, accent) and keep the narrator am_michael@1.18 (the channel's voice).
 import re, json, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
+from pedalboard import Pedalboard, PitchShift, LowpassFilter
+# DELIVERY TAGS (owner 12-13: "the voices have no emotion"): start a sentence with one or more tags, e.g.
+#   NARRATOR: [pause][whisper] And some children's hearts were plugged into the wall.
+# speed x, pitch semitones, gain dB, extra pause before (s); a tag may stand anywhere before the words.
+TAGS = {'whisper': (0.94, -0.3, -7.0, 0.0), 'serious': (0.93, -0.6, 0.0, 0.0), 'sad': (0.9, -0.9, -2.5, 0.0),
+        'excited': (1.08, 0.8, 2.0, 0.0), 'shout': (1.04, 1.4, 3.5, 0.0), 'fast': (1.1, 0.0, 0.0, 0.0),
+        'slow': (0.88, 0.0, 0.0, 0.0), 'tense': (0.97, -0.3, -1.0, 0.0), 'happy': (1.04, 0.6, 1.0, 0.0),
+        'pause': (1.0, 0.0, 0.0, 0.45), 'beat': (1.0, 0.0, 0.0, 0.25)}
+def perform(txt):
+    tags = re.findall(r'\[(\w+)\]', txt); clean = re.sub(r'\s*\[\w+\]\s*', ' ', txt).strip()
+    sp, pi, g, pre = 1.0, 0.0, 0.0, 0.0
+    for t in tags:
+        if t not in TAGS: sys.exit(f'unknown tag [{t}] - use one of {sorted(TAGS)}')
+        a, b, c, d = TAGS[t]; sp *= a; pi += b; g += c; pre += d
+    return clean, sp, pi, g, pre, tags
 
 SR, FPS = 24000, 30
 src = open(sys.argv[1]).read()
@@ -30,11 +45,16 @@ out = [np.zeros(int(0.25 * SR), np.float32)]; t = 0.25; segs = []; prev = None
 for spk, txt in lines:
     if prev is not None and spk != prev: out.append(np.zeros(int(0.12 * SR), np.float32)); t += 0.12  # turn change
     voice, speed = cast[spk]
-    for s in re.split(r'(?<=[\.\?\!])\s+(?=[A-Z"])', txt):
-        a, _ = k.create(s, voice=voice, speed=speed, lang='en-gb' if voice[0] == 'b' else 'en-us')
-        e = np.abs(a); idx = np.where(e > 0.01)[0]
+    for s in re.split(r'(?<=[\.\?\!])\s+(?=[A-Z"\[])', txt):
+        s, sp, pi, g, pre, tags = perform(s)
+        if pre: out.append(np.zeros(int(pre * SR), np.float32)); t += pre
+        a, _ = k.create(s, voice=voice, speed=speed * sp, lang='en-gb' if voice[0] == 'b' else 'en-us')
+        fx = ([PitchShift(semitones=pi)] if abs(pi) > 0.05 else []) + ([LowpassFilter(cutoff_frequency_hz=5200)] if 'whisper' in tags else [])
+        if fx: a = Pedalboard(fx)(a.astype(np.float32)[None, :], SR)[0]
+        a = a * 10 ** (g / 20)
+        e = np.abs(a); idx = np.where(e > 0.01 * 10 ** (min(g, 0) / 20))[0]
         a = a[max(0, idx[0] - 240): idx[-1] + 480] if len(idx) else a
-        segs.append({'text': s, 'spk': spk, 's': t, 'e': t + len(a) / SR})
+        segs.append({'text': s, 'spk': spk, 's': t, 'e': t + len(a) / SR, 'tags': tags})
         out.append(a.astype(np.float32)); t += len(a) / SR
         gap = 0.3 if s.endswith(('.', '?', '!')) else 0.18
         out.append(np.zeros(int(gap * SR), np.float32)); t += gap

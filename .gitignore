@@ -10,3 +10,7 @@ shorts/*/plates/final/*.log
 shorts/*/final/qa/
 shorts/*/plates/prev/
 shorts/*/final/enc.log
+shorts/*/audio/mix_v2.wav
+shorts/*/audio/music_v2.wav
+shorts/*/audio/music_v2.mid
+shorts/tools/score_demo.*
