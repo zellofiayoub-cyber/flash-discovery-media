@@ -15,3 +15,6 @@ shorts/*/audio/music_v2.wav
 shorts/*/audio/music_v2.mid
 shorts/tools/score_demo.*
 __pycache__/
+shorts/*/audio/music.wav
+shorts/*/audio/music.mid
+shorts/*/final/encode.log

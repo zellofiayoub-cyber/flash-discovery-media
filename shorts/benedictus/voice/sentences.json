@@ -1,0 +1,213 @@
+[
+ {
+  "text": "This glass flask just fell and shattered.",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 2.269083333333333,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "So why is it still in one piece?",
+  "spk": "NARRATOR",
+  "s": 3.019083333333333,
+  "e": 4.694958333333333,
+  "tags": [
+   "pause"
+  ]
+ },
+ {
+  "text": "Paris, nineteen oh three.",
+  "spk": "NARRATOR",
+  "s": 4.994958333333333,
+  "e": 6.232666666666667,
+  "tags": []
+ },
+ {
+  "text": "Chemist Edouard Benedictus knocks it to the floor.",
+  "spk": "NARRATOR",
+  "s": 6.532666666666667,
+  "e": 9.34775,
+  "tags": []
+ },
+ {
+  "text": "Cracked everywhere... and not one piece fell out?",
+  "spk": "BENEDICTUS",
+  "s": 9.76775,
+  "e": 12.528791666666667,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "The secret?",
+  "spk": "NARRATOR",
+  "s": 13.198791666666667,
+  "e": 13.84625,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "Nobody had washed it.",
+  "spk": "NARRATOR",
+  "s": 14.14625,
+  "e": 15.255041666666667,
+  "tags": []
+ },
+ {
+  "text": "It once held cellulose nitrate, a liquid plastic.",
+  "spk": "NARRATOR",
+  "s": 15.555041666666668,
+  "e": 18.534916666666668,
+  "tags": []
+ },
+ {
+  "text": "It dried into a clear skin, and the skin held every shard.",
+  "spk": "NARRATOR",
+  "s": 18.83491666666667,
+  "e": 22.115208333333335,
+  "tags": []
+ },
+ {
+  "text": "He made a note, and moved on.",
+  "spk": "NARRATOR",
+  "s": 22.415208333333336,
+  "e": 23.68625,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "He was also a painter.",
+  "spk": "NARRATOR",
+  "s": 23.986250000000002,
+  "e": 25.109333333333336,
+  "tags": []
+ },
+ {
+  "text": "But now Paris had cars.",
+  "spk": "NARRATOR",
+  "s": 25.409333333333336,
+  "e": 26.873541666666668,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "Their windshields were plain glass.",
+  "spk": "NARRATOR",
+  "s": 27.17354166666667,
+  "e": 28.812250000000002,
+  "tags": []
+ },
+ {
+  "text": "In a crash, they turned into knives.",
+  "spk": "NARRATOR",
+  "s": 29.112250000000003,
+  "e": 30.85395833333334,
+  "tags": []
+ },
+ {
+  "text": "Then he read about two women, badly cut by flying glass.",
+  "spk": "NARRATOR",
+  "s": 31.15395833333334,
+  "e": 34.710125000000005,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "The flask!",
+  "spk": "BENEDICTUS",
+  "s": 35.130125,
+  "e": 36.03870833333333,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "Glass, plastic, glass.",
+  "spk": "BENEDICTUS",
+  "s": 36.33870833333333,
+  "e": 38.424791666666664,
+  "tags": []
+ },
+ {
+  "text": "A glass sandwich.",
+  "spk": "NARRATOR",
+  "s": 38.84479166666666,
+  "e": 39.84058333333333,
+  "tags": []
+ },
+ {
+  "text": "He patented it in nineteen oh nine, and called it Triplex.",
+  "spk": "NARRATOR",
+  "s": 40.140583333333325,
+  "e": 43.110499999999995,
+  "tags": []
+ },
+ {
+  "text": "Car makers?",
+  "spk": "NARRATOR",
+  "s": 43.41049999999999,
+  "e": 44.15549999999999,
+  "tags": [
+   "fast"
+  ]
+ },
+ {
+  "text": "Not interested.",
+  "spk": "NARRATOR",
+  "s": 44.45549999999999,
+  "e": 45.36649999999999,
+  "tags": []
+ },
+ {
+  "text": "Then came World War One.",
+  "spk": "NARRATOR",
+  "s": 45.666499999999985,
+  "e": 47.00987499999999,
+  "tags": []
+ },
+ {
+  "text": "Its first big job: the eyepieces of gas masks.",
+  "spk": "NARRATOR",
+  "s": 47.309874999999984,
+  "e": 50.37820833333332,
+  "tags": []
+ },
+ {
+  "text": "Cars caught up in nineteen twenty seven, with Ford's Model A.",
+  "spk": "NARRATOR",
+  "s": 50.678208333333316,
+  "e": 54.47745833333332,
+  "tags": [
+   "slow"
+  ]
+ },
+ {
+  "text": "Today, when a windshield cracks into a spider web, and stays put... that's the dirty flask, still saving faces.",
+  "spk": "NARRATOR",
+  "s": 54.777458333333314,
+  "e": 60.86649999999998,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "So, has a windshield ever cracked on you?",
+  "spk": "NARRATOR",
+  "s": 61.16649999999998,
+  "e": 63.21474999999998,
+  "tags": []
+ },
+ {
+  "text": "Yes, or no?",
+  "spk": "NARRATOR",
+  "s": 63.51474999999998,
+  "e": 64.26774999999998,
+  "tags": []
+ }
+]

@@ -274,3 +274,18 @@ they do differently and we now copy:
   plates/final/*.png before encoding. Captions moved down (captions.py MV 560*SC -> 460*SC, block bottom ~76 % of
   the height) - at 560 they crossed the mouth in the close-ups. Deleting the media branch is refused by both git push
   and `gh api` here: use Zapier GitHub delete_branch. 17 plates, 34 shots, 64 s + outro.
+- 2026-12-14 (EP10 Edouard Benedictus, laminated safety glass; first episode with the full 12-13/12-13b package):
+  14 plates, 18 shots in 65 s, narration-led (2 short character lines). plates.py gained `finish_materials()` (noise
+  roughness, Bevel normal, AO + grime multiply on every opaque material), `cracked_glass()` (Voronoi crack lines,
+  optional spider-web rings) and camera DOF (CAMS fs/focus). Cost: with bevel+AO a plate is ~8-14 min at 80 % / 16
+  samples with two queues (B2 at 80 %/20 took 10.6 min) - composite.py resizes 80 % plates to 1440x2560; plan ~70 min
+  for 14 plates. Character layer (1949 frames) took only ~16 min in one process. Gotchas: Blender `box(..., rot=)`
+  spokes rotated about the wrong pivot (fan of lines across the car) - build radial parts with `seg()` endpoints;
+  holdouts built inside `group_new()` must be moved to world space (done there now); a holdout AABB of a turned car is
+  big - keep characters well outside it (the salesman vanished inside it); the Blender spider-web windshield read as
+  a dark slab, so the crack is a three.js decal (depthTest off, renderOrder -0.5) in the character layer instead;
+  hide the hero character in insert plates whose camera stands where he stands (B2/B4); an easel moved for one shot
+  ended up in front of another insert camera - re-check every camera after moving a prop. composite.py now picks the
+  gamma + saturation per plate (`fitgrade`) so every shot lands at luma ~0.5-0.66, saturation 0.32-0.45. No glass-break
+  sound in sfx-kit: audio/mix.py synthesizes it (crack transient + tinkles), plus bulb horn, engine, mask breaths.
+  encode.sh runs ~13 min: start it with nohup (the 10-min tool limit kills a foreground run).

@@ -1,5 +1,36 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-14 (live Data API counts at ~09:45 UTC; Analytics API 11-14..12-14 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP09 Earl Bakken "Their Hearts Were Plugged Into the Wall..." | 12-13 11:06 | 64s | 1321 live (~23 h) | n/a yet | n/a yet | 38 | 2.9% | 1 (ours) | n/a | n/a |
+| "final captions" (Vaseline, outside this pipeline) | 12-11 19:54 | 82s | 1368 live (1160 API) | 44s | 54% | 47 | 3.4% | 0 | 2 | +3 |
+| EP08 Elisha Otis | 12-08 09:58 | 66s | 400 live | 68s | 104% | 12 | 3.0% | 1 (ours) | 0 | 0 |
+| EP07 Josephine Cochrane | 12-07 10:13 | 66s | 362 live | 30s | 47% | 12 | 3.3% | 1 (ours) | 0 | +3 |
+| EP06 Charles Drew | 12-06 10:41 | 66s | 322 live | 37s | 56% | 10 | 3.1% | 1 (ours) | 0 | +2 |
+| EP05 Jan Matzeliger | 12-05 14:45 | 66s | 1324 | 31s | 48% | 42 | 3.2% | 3 | 0 | +2 |
+| EP04 Mary Anderson | 12-04 10:31 | 64s | 1329 | 37s | 59% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP03 Clair Patterson | 12-03 10:29 | 64s | 65 | | | 2 | | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball | 12-02 10:04 | 62s | 150 | 44s | 71% | 7 | 4.7% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan | 12-02 07:09 | 76s | 1374 | 43s | 58% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+Traffic (30 d): Shorts feed 8865 (59% viewed), search 142 (148%), channel pages 82, other pages 79, subscribers 16, external 4.
+
+What changed: EP09 (narration-led again, only ~17 % character lines, same Blender-plate look as the ~400-view EP07/EP08)
+reached 1321 views in ~23 h - back on the ~1.3k shelf. The test isolated the variable: the look did not hold EP07/EP08
+back, the DIALOGUE share did. Narration-led uploads are now 7/7 at ~1.2-1.4k, dialogue-led 3/3 at ~300-400. EP09's
+like rate (2.9 %) is a bit under the 3-4.6 % of the others. Still no viewer answers to any comment question (the
+either/or "Hours, or days?" got none in 23 h). Shorts feed is 97 % of views; every video plateaus at ~1.3k, i.e. the
+feed's first test pool - nothing has broken past it yet.
+
+Rule taken into EP10 (Edouard Benedictus, laminated safety glass): keep narration-led (~13 % character words, 2 short
+lines). First episode with the full 12-13b package, to try to break the ~1.3k ceiling: an OBJECT MYSTERY in the first
+frame and line ("This glass flask just fell and shattered. So why is it still in one piece?" over the cracked flask),
+a QUESTION title about that object ("Why Didn't This Shattered Flask Fall Apart?"), fewer longer shots (18 shots in
+65 s, two whips), real-instrument score + recorded SFX mix, Real/Disputed/Made-up description with a pinned sources
+comment, and the 12-13 look rules (60-30-10 colour, side key light, bevel/AO/roughness-noise materials, plate DOF,
+eased + idle character motion). Comment test: a yes/no about the viewer's own windshield, the most personal and
+concrete one so far.
+
 ## Review 2026-12-13 (live Data API counts at ~09:50 UTC; Analytics API 11-13..12-13 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 Rules: see CHANNEL_ANALYTICS.md. Avoid over-told classics (microwave, Fleming/penicillin, Velcro, Post-it, Newton's apple, Edison bulb).
 Verify every fact with 2 sources before scripting; mark single-source jokes.
 
-Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68), EP02 Alice Ball (12-02, 88Vm4pVJH6I), EP03 Clair Patterson / leaded gasoline (12-03, esiwaWoxHVY), EP04 Mary Anderson / windshield wiper (12-04, Ey0Y1Qfn_rE), EP05 Jan Matzeliger / shoe-lasting machine (12-05, hRuX7RgA8I0), EP06 Charles Drew / blood bank (12-06, s8oVHOi94oA), EP07 Josephine Cochrane / dishwasher (12-07, oaQyRbcUcx4), EP08 Elisha Otis / safety elevator (12-08, w54dDPXwzN8), Robert Chesebrough / Vaseline (uploaded outside this pipeline 12-11, FKb4cW95DTM), EP09 Earl Bakken / battery pacemaker (12-13, _kzqk9hwa68).
+Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68), EP02 Alice Ball (12-02, 88Vm4pVJH6I), EP03 Clair Patterson / leaded gasoline (12-03, esiwaWoxHVY), EP04 Mary Anderson / windshield wiper (12-04, Ey0Y1Qfn_rE), EP05 Jan Matzeliger / shoe-lasting machine (12-05, hRuX7RgA8I0), EP06 Charles Drew / blood bank (12-06, s8oVHOi94oA), EP07 Josephine Cochrane / dishwasher (12-07, oaQyRbcUcx4), EP08 Elisha Otis / safety elevator (12-08, w54dDPXwzN8), Robert Chesebrough / Vaseline (uploaded outside this pipeline 12-11, FKb4cW95DTM), EP09 Earl Bakken / battery pacemaker (12-13, _kzqk9hwa68), EP10 Edouard Benedictus / laminated safety glass (12-14, l91yNEZ4slo).
 
 ## Unused Patterson/Midgley angle: Midgley's CFCs + strangled by his own pulley harness (1944) - could be its own short later.
 
@@ -14,5 +14,4 @@ Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (
 10. Stephanie Kwolek (1965) - told to throw away a cloudy solution -> Kevlar.
 11. Patsy Sherman (1952) - spill on a tennis shoe nothing can clean -> Scotchgard.
 13. Richard James (1943) - falling spring keeps walking -> Slinky; later leaves for a Bolivian religious group.
-15. Edouard Benedictus (1903) - dropped flask cracks but holds -> safety glass.
 16. Wilson Greatbatch (1956) - wrong resistor -> pacemaker.
