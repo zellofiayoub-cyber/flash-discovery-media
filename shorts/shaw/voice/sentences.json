@@ -1,0 +1,258 @@
+[
+ {
+  "text": "Why are there glass eyes... in the middle of the road?",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 2.9829583333333334,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "Blame a cat.",
+  "spk": "NARRATOR",
+  "s": 3.7329583333333334,
+  "e": 4.480458333333333,
+  "tags": [
+   "pause"
+  ]
+ },
+ {
+  "text": "And a man who nearly went over the edge.",
+  "spk": "NARRATOR",
+  "s": 4.780458333333333,
+  "e": 6.632208333333333,
+  "tags": []
+ },
+ {
+  "text": "Yorkshire, the nineteen thirties.",
+  "spk": "NARRATOR",
+  "s": 6.932208333333333,
+  "e": 8.459916666666667,
+  "tags": []
+ },
+ {
+  "text": "Road mender Percy Shaw drives home at night, through thick fog.",
+  "spk": "NARRATOR",
+  "s": 8.759916666666667,
+  "e": 12.14,
+  "tags": []
+ },
+ {
+  "text": "One side of the road falls away.",
+  "spk": "NARRATOR",
+  "s": 12.440000000000001,
+  "e": 14.215125,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "A sheer drop.",
+  "spk": "NARRATOR",
+  "s": 14.515125000000001,
+  "e": 15.391750000000002,
+  "tags": []
+ },
+ {
+  "text": "No street lights.",
+  "spk": "NARRATOR",
+  "s": 15.691750000000003,
+  "e": 16.721625000000003,
+  "tags": [
+   "whisper"
+  ]
+ },
+ {
+  "text": "He can't see a thing.",
+  "spk": "NARRATOR",
+  "s": 17.021625000000004,
+  "e": 17.99091666666667,
+  "tags": []
+ },
+ {
+  "text": "Then, two eyes shine in his headlights.",
+  "spk": "NARRATOR",
+  "s": 18.74091666666667,
+  "e": 20.386750000000003,
+  "tags": [
+   "pause",
+   "excited"
+  ]
+ },
+ {
+  "text": "A cat, on a fence, right at the edge.",
+  "spk": "NARRATOR",
+  "s": 20.686750000000004,
+  "e": 22.65641666666667,
+  "tags": []
+ },
+ {
+  "text": "Whoa!",
+  "spk": "PERCY",
+  "s": 23.07641666666667,
+  "e": 23.66583333333334,
+  "tags": [
+   "shout"
+  ]
+ },
+ {
+  "text": "That's the edge!",
+  "spk": "PERCY",
+  "s": 23.96583333333334,
+  "e": 24.978125000000006,
+  "tags": []
+ },
+ {
+  "text": "He swings back onto the road.",
+  "spk": "NARRATOR",
+  "s": 25.398125000000007,
+  "e": 26.854625000000006,
+  "tags": []
+ },
+ {
+  "text": "So he builds eyes for the road: glass lenses that throw your headlights back, set in a rubber dome.",
+  "spk": "NARRATOR",
+  "s": 27.154625000000006,
+  "e": 32.34695833333334,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "The clever bit?",
+  "spk": "NARRATOR",
+  "s": 32.64695833333334,
+  "e": 33.43108333333334,
+  "tags": []
+ },
+ {
+  "text": "When a tyre squashes it, the rubber wipes the lenses clean, with rainwater from the base.",
+  "spk": "NARRATOR",
+  "s": 33.73108333333334,
+  "e": 38.64908333333334,
+  "tags": []
+ },
+ {
+  "text": "It washes its own face.",
+  "spk": "NARRATOR",
+  "s": 38.949083333333334,
+  "e": 40.221666666666664,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "Patented, nineteen thirty four.",
+  "spk": "NARRATOR",
+  "s": 40.52166666666666,
+  "e": 42.007,
+  "tags": []
+ },
+ {
+  "text": "Sales?",
+  "spk": "NARRATOR",
+  "s": 42.306999999999995,
+  "e": 42.83445833333333,
+  "tags": [
+   "fast"
+  ]
+ },
+ {
+  "text": "Slow.",
+  "spk": "NARRATOR",
+  "s": 43.13445833333333,
+  "e": 43.66983333333333,
+  "tags": []
+ },
+ {
+  "text": "Then, World War Two.",
+  "spk": "NARRATOR",
+  "s": 43.96983333333333,
+  "e": 45.110583333333324,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "Blackouts.",
+  "spk": "NARRATOR",
+  "s": 45.41058333333332,
+  "e": 46.08970833333332,
+  "tags": []
+ },
+ {
+  "text": "Masked headlights.",
+  "spk": "NARRATOR",
+  "s": 46.38970833333332,
+  "e": 47.32412499999998,
+  "tags": []
+ },
+ {
+  "text": "Suddenly, orders poured in.",
+  "spk": "NARRATOR",
+  "s": 47.62412499999998,
+  "e": 48.982666666666645,
+  "tags": []
+ },
+ {
+  "text": "He got rich, and stayed in the house he'd lived in since he was two.",
+  "spk": "NARRATOR",
+  "s": 49.28266666666664,
+  "e": 52.47720833333331,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "Hardly a carpet.",
+  "spk": "NARRATOR",
+  "s": 52.777208333333306,
+  "e": 53.681374999999974,
+  "tags": []
+ },
+ {
+  "text": "Hardly a curtain.",
+  "spk": "NARRATOR",
+  "s": 53.98137499999997,
+  "e": 54.93937499999997,
+  "tags": []
+ },
+ {
+  "text": "And a Rolls-Royce outside.",
+  "spk": "NARRATOR",
+  "s": 55.23937499999997,
+  "e": 56.59949999999996,
+  "tags": []
+ },
+ {
+  "text": "But Percy told the story more than one way.",
+  "spk": "NARRATOR",
+  "s": 56.89949999999996,
+  "e": 59.21391666666663,
+  "tags": [
+   "slow"
+  ]
+ },
+ {
+  "text": "Some nights, it was tram rails, shining in the fog.",
+  "spk": "NARRATOR",
+  "s": 59.513916666666624,
+  "e": 62.25020833333329,
+  "tags": []
+ },
+ {
+  "text": "So... cat, or tram rails?",
+  "spk": "NARRATOR",
+  "s": 62.55020833333329,
+  "e": 64.08916666666661,
+  "tags": []
+ },
+ {
+  "text": "Which do you believe?",
+  "spk": "NARRATOR",
+  "s": 64.38916666666661,
+  "e": 65.35212499999994,
+  "tags": []
+ }
+]

@@ -13,6 +13,7 @@ import { StyleLab, STYLELAB_FRAMES } from "./videos/stylelab/Film";
 import { CochraneLayer, COCHRANE_FRAMES } from "./videos/cochrane/Film";
 import { OtisLayer, OTIS_FRAMES } from "./videos/otis/Film";
 import { BenedictusLayer, BENEDICTUS_FRAMES } from "./videos/benedictus/Film";
+import { ShawLayer, SHAW_FRAMES } from "./videos/shaw/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -27,4 +28,5 @@ export const Root: React.FC = () => (<>
   <Composition id="CochraneLayer" component={CochraneLayer} durationInFrames={COCHRANE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="OtisLayer" component={OtisLayer} durationInFrames={OTIS_FRAMES} fps={30} width={1440} height={2560} />
   <Composition id="BenedictusLayer" component={BenedictusLayer} durationInFrames={BENEDICTUS_FRAMES} fps={30} width={1440} height={2560} />
+  <Composition id="ShawLayer" component={ShawLayer} durationInFrames={SHAW_FRAMES} fps={30} width={1440} height={2560} />
 </>);

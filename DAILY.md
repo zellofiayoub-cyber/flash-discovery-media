@@ -289,3 +289,16 @@ they do differently and we now copy:
   gamma + saturation per plate (`fitgrade`) so every shot lands at luma ~0.5-0.66, saturation 0.32-0.45. No glass-break
   sound in sfx-kit: audio/mix.py synthesizes it (crack transient + tinkles), plus bulb horn, engine, mask breaths.
   encode.sh runs ~13 min: start it with nohup (the 10-min tool limit kills a foreground run).
+- 2026-12-15 (EP11 Percy Shaw, the cat's eye road stud, published mG9iXYzf4dE): 15 plates rendered, 14 used (N4, a side view of the drop, read as flat fog - cut; 7 sets: modern road, 1930s fog road with the drop,
+  workshop, terrace street with tram rails = fog T1 / blackout B1 via flags, factory, house + Rolls-Royce, bare room),
+  20 shots in 66 s, narration-led (one short PERCY line). Hook = the object looking back at you: the hero stud lives in
+  the character layer (Film.tsx makeStud, additive glow sprites on the lenses) and is shot head-on from 10 cm so its two
+  lenses read as eyes; the same stud squashes under a rolling tyre and squirts rainwater (R3). Cat on the fence post with
+  glowing eyes = glowSprite() on the eye positions (emissive alone was invisible after tone mapping). Fog = transparent
+  emissive "fog cards" (plates.py fogmat/fog_cards) + faint beam cones - no Cycles volume (too slow); cards must face the
+  camera (z-planes for cameras looking down the road, x-planes via a per-plate flag for side views), seen edge-on they
+  draw hard lines. composite.py: NIGHT plates (N1-N4, B1) get their own fitgrade target (luma ~0.36 / 0.27, cool LUT)
+  instead of being lifted to 0.55. Gotchas: a `while pgrep -f 'plates.py H2'` wait loop matches its own bash -c command
+  line and never ends; the macro road plate came out near-white (grazing-angle specular on asphalt) - asphalt needs
+  roughness ~0.95 and Specular IOR Level ~0.08; the character layer (1981 frames) took ~17 min while two Blender queues
+  ran, and the plates ~10 min each with three processes on 2 cores.

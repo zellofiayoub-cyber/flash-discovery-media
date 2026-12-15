@@ -1,5 +1,36 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-15 (live Data API counts at ~09:45 UTC; Analytics API 11-15..12-15 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP10 Edouard Benedictus "Why Didn't This Shattered Flask Fall Apart?" | 12-14 11:01 | 65s | 1175 live (~23 h) | n/a yet | n/a yet | 43 | 3.7% | 2 (both ours) | n/a | n/a |
+| EP09 Earl Bakken "Their Hearts Were Plugged Into the Wall..." | 12-13 11:06 | 64s | 1331 live | n/a yet | n/a yet | 36 | 2.7% | 1 (ours) | n/a | n/a |
+| "final captions" (Vaseline, outside this pipeline) | 12-11 19:54 | 82s | 1369 live (1359 API) | 43s | 53% | 47 | 3.4% | 0 | 2 | +3 |
+| EP08 Elisha Otis | 12-08 09:58 | 66s | 401 live | 68s | 104% | 12 | 3.0% | 1 (ours) | 0 | 0 |
+| EP07 Josephine Cochrane | 12-07 10:13 | 66s | 363 live | 30s | 47% | 12 | 3.3% | 1 (ours) | 0 | +3 |
+| EP06 Charles Drew | 12-06 10:41 | 66s | 323 live | 37s | 56% | 10 | 3.1% | 1 (ours) | 0 | +2 |
+| EP05 Jan Matzeliger | 12-05 14:45 | 66s | 1326 | 31s | 48% | 42 | 3.2% | 3 | 0 | +2 |
+| EP04 Mary Anderson | 12-04 10:31 | 64s | 1330 | 37s | 59% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP03 Clair Patterson | 12-03 10:29 | 64s | 66 | | | 2 | | 1 (ours) | 0 | 0 |
+| EP02 Alice Ball | 12-02 10:04 | 62s | 151 | 44s | 71% | 7 | 4.6% | 1 (ours) | 0 | 0 |
+| EP01 Garrett Morgan | 12-02 07:09 | 76s | 1376 | 43s | 58% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+Traffic (30 d): Shorts feed 9048 (59% viewed), search 154 (140%), channel pages 85, other pages 84, subscribers 16, external 4.
+
+What changed: EP10, the first full 12-13b package (object mystery + question title + fewer longer shots + real-instrument
+score + recorded SFX), reached 1175 views in ~23 h - the same ~1.2-1.4k first-test shelf as every narration-led upload
+(EP09 was 1321 at the same age). So the new package did not break the ceiling on day 1, but it did not lose anything
+either, and its like rate rose to 3.7 % (EP09 2.9 %): viewers who get it like it more. Still no viewer comments: the
+personal yes/no ("Has a windshield ever cracked on you?") got none, like every personal question before it. Search
+keeps growing slowly (154 views, 140 % viewed) - question titles help there.
+
+Rule taken into EP11 (Percy Shaw, the cat's eye road stud): keep the package (narration-led, one short character
+line, object mystery). Push the first second harder: the hook frame is the object LOOKING BACK at you - a road stud
+shot head-on so its two glass lenses read as a pair of eyes staring up out of the asphalt, while the narrator asks
+"Why are there glass eyes... in the middle of the road?" (question title = the same words). First comment test of a
+STORY DISPUTE instead of a personal question: Shaw told the origin two ways (a cat on a fence vs tram rails shining in
+the fog), so the closing question is "cat, or tram rails? Which do you believe?" - a pick-a-side people can argue
+about. The night/fog drive is the one dark beat (cool, faces lit), then back to bright. 66 s, 20 shots.
+
 ## Review 2026-12-14 (live Data API counts at ~09:45 UTC; Analytics API 11-14..12-14 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
