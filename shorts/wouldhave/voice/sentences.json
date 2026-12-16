@@ -1,0 +1,220 @@
+[
+ {
+  "text": "Why won't this tin boat... stay upside down?",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 2.907375,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "Blame a shipwreck that a whole town watched.",
+  "spk": "NARRATOR",
+  "s": 3.657375,
+  "e": 5.657916666666667,
+  "tags": [
+   "pause"
+  ]
+ },
+ {
+  "text": "England, seventeen eighty nine.",
+  "spk": "NARRATOR",
+  "s": 5.957916666666667,
+  "e": 7.443583333333334,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "The ship Adventure is stuck on a sandbank, a few hundred yards offshore.",
+  "spk": "NARRATOR",
+  "s": 7.7435833333333335,
+  "e": 11.591083333333334,
+  "tags": []
+ },
+ {
+  "text": "Thousands watch.",
+  "spk": "NARRATOR",
+  "s": 11.891083333333334,
+  "e": 12.840750000000002,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "The sea is too rough for any boat.",
+  "spk": "NARRATOR",
+  "s": 13.140750000000002,
+  "e": 14.677458333333336,
+  "tags": []
+ },
+ {
+  "text": "One by one, the sailors drop from the rigging.",
+  "spk": "NARRATOR",
+  "s": 14.977458333333336,
+  "e": 17.513375000000003,
+  "tags": [
+   "sad"
+  ]
+ },
+ {
+  "text": "So, local gentlemen offer a prize, for a boat that can go out in a storm.",
+  "spk": "NARRATOR",
+  "s": 17.813375000000004,
+  "e": 22.00804166666667,
+  "tags": []
+ },
+ {
+  "text": "Enter William Wouldhave.",
+  "spk": "NARRATOR",
+  "s": 22.30804166666667,
+  "e": 23.58704166666667,
+  "tags": []
+ },
+ {
+  "text": "Parish clerk.",
+  "spk": "NARRATOR",
+  "s": 23.887041666666672,
+  "e": 24.639500000000005,
+  "tags": []
+ },
+ {
+  "text": "Famous for his colourful language.",
+  "spk": "NARRATOR",
+  "s": 24.939500000000006,
+  "e": 26.64895833333334,
+  "tags": []
+ },
+ {
+  "text": "The story goes, at a well, he saw a curved piece of wood in a bucket.",
+  "spk": "NARRATOR",
+  "s": 26.94895833333334,
+  "e": 30.610791666666675,
+  "tags": [
+   "whisper"
+  ]
+ },
+ {
+  "text": "Tip it over... it rolls back up.",
+  "spk": "NARRATOR",
+  "s": 30.910791666666675,
+  "e": 32.68525000000001,
+  "tags": []
+ },
+ {
+  "text": "A boat that turns itself back over!",
+  "spk": "WOULDHAVE",
+  "s": 33.105250000000005,
+  "e": 34.95420833333334,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "He builds a model, in tin.",
+  "spk": "NARRATOR",
+  "s": 35.374208333333335,
+  "e": 36.69866666666667,
+  "tags": []
+ },
+ {
+  "text": "The judges give him half the prize.",
+  "spk": "NARRATOR",
+  "s": 37.248666666666665,
+  "e": 39.08383333333333,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "One guinea.",
+  "spk": "NARRATOR",
+  "s": 39.38383333333333,
+  "e": 40.02708333333333,
+  "tags": []
+ },
+ {
+  "text": "Legend says he threw it down and stormed out.",
+  "spk": "NARRATOR",
+  "s": 40.32708333333333,
+  "e": 42.31145833333333,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "The records say... he kept it.",
+  "spk": "NARRATOR",
+  "s": 42.611458333333324,
+  "e": 44.11074999999999,
+  "tags": []
+ },
+ {
+  "text": "Boatbuilder Henry Greathead builds the real one, with cork in its sides.",
+  "spk": "NARRATOR",
+  "s": 44.410749999999986,
+  "e": 48.463958333333316,
+  "tags": []
+ },
+ {
+  "text": "He builds thirty one.",
+  "spk": "NARRATOR",
+  "s": 48.76395833333331,
+  "e": 49.754583333333315,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "One alone, the Zetland, saves over five hundred lives.",
+  "spk": "NARRATOR",
+  "s": 50.05458333333331,
+  "e": 53.28570833333331,
+  "tags": []
+ },
+ {
+  "text": "Parliament pays him twelve hundred pounds.",
+  "spk": "NARRATOR",
+  "s": 53.58570833333331,
+  "e": 55.661791666666645,
+  "tags": []
+ },
+ {
+  "text": "Wouldhave dies poor.",
+  "spk": "NARRATOR",
+  "s": 55.96179166666664,
+  "e": 57.23879166666664,
+  "tags": [
+   "slow"
+  ]
+ },
+ {
+  "text": "On his gravestone, they carved a lifeboat.",
+  "spk": "NARRATOR",
+  "s": 57.53879166666664,
+  "e": 59.57166666666664,
+  "tags": []
+ },
+ {
+  "text": "So, who invented the lifeboat?",
+  "spk": "NARRATOR",
+  "s": 59.871666666666634,
+  "e": 61.418791666666635,
+  "tags": []
+ },
+ {
+  "text": "The clerk, or the builder?",
+  "spk": "NARRATOR",
+  "s": 61.71879166666663,
+  "e": 62.83974999999997,
+  "tags": []
+ },
+ {
+  "text": "Type W, or G.",
+  "spk": "NARRATOR",
+  "s": 63.139749999999964,
+  "e": 64.33854166666663,
+  "tags": []
+ }
+]

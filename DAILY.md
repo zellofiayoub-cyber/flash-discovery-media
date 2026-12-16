@@ -302,3 +302,16 @@ they do differently and we now copy:
   line and never ends; the macro road plate came out near-white (grazing-angle specular on asphalt) - asphalt needs
   roughness ~0.95 and Specular IOR Level ~0.08; the character layer (1981 frames) took ~17 min while two Blender queues
   ran, and the plates ~10 min each with three processes on 2 cores.
+- 2026-12-16 (EP12 William Wouldhave / Henry Greathead, the first lifeboats): 14 plates (6 sets: home with the tub,
+  1789 beach + wreck / Redcar beach via the 'rescue' flag, Lawe House hall, well street by St Hilda's, boatyard,
+  churchyard), 23 shots in 65 s, narration-led (one short WOULDHAVE line). Hook = a moving object in a bright room: a
+  stick pushes the tin model upside down and it rolls back up inside 3 s (Film.tsx rightRoll() = damped righting roll).
+  BUGS FIXED in shorts/wouldhave/plates/plates.py (copy from here, not from shaw/): sun() pointed the lamp the wrong way
+  (`(-d).to_track_quat` lit everything from BELOW - outdoor ground came out flat grey, lit only by the sky): now
+  `d.to_track_quat('-Z', 'Y')`; this bpy has no 'NISHITA' sky (it silently kept the default sun) - nishita() now falls
+  back to 'MULTIPLE_SCATTERING' with sun_disc off and strength ~0.14 so the sun lamp, not the sky, lights the ground;
+  tiles()/wood() linked the Mix node's FLOAT sockets (use si/so 'A_Color'/'Result_Color'); ground() = plain two-colour
+  noise material for sand/earth/granite; outdoor sets need a huge far ground (or the black below-horizon sky shows as a
+  band); a grass box coplanar with the street rendered as a solid black strip (removed). EXPO default -0.95 for these
+  plates. Cost: interiors with bevel/AO ~15-18 min per plate with three queues on 2 cores (exteriors 5-10), ~95 min for
+  14 plates; previews at 30 % took ~40-70 s each. Character layer 1951 frames ~20 min (one process, during the plates).

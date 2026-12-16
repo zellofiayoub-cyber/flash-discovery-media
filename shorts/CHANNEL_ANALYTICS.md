@@ -1,5 +1,34 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-16 (live Data API counts at ~08:45 UTC; Analytics API 11-16..12-16 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP11 Percy Shaw "Why Are There Glass Eyes in the Road?" | 12-15 10:19 | 66s | 755 live (~22.5 h) | n/a yet | n/a yet | 18 | 2.4% | 2 (both ours) | n/a | n/a |
+| EP10 Edouard Benedictus "Why Didn't This Shattered Flask Fall Apart?" | 12-14 11:01 | 65s | 1175 live | n/a yet | n/a yet | 43 | 3.7% | 2 (both ours) | n/a | n/a |
+| EP09 Earl Bakken "Their Hearts Were Plugged Into the Wall..." | 12-13 11:06 | 64s | 1331 live (1321 API) | 41s | 61% | 36 | 2.7% | 1 (ours) | 1 | +2 |
+| "final captions" (Vaseline, outside this pipeline) | 12-11 19:54 | 82s | 1370 live | 43s | 53% | 47 | 3.4% | 0 | 3 | +3 |
+| EP08 Elisha Otis | 12-08 09:58 | 66s | 401 | 68s | 104% | 12 | 3.0% | 1 (ours) | 0 | 0 |
+| EP07 Josephine Cochrane | 12-07 10:13 | 66s | 363 | 30s | 47% | 12 | 3.3% | 1 (ours) | 0 | +3 |
+| EP06 Charles Drew | 12-06 10:41 | 66s | 323 | 37s | 56% | 10 | 3.1% | 1 (ours) | 0 | +2 |
+| EP05 Jan Matzeliger | 12-05 14:45 | 66s | 1326 | 31s | 48% | 42 | 3.2% | 3 | 0 | +2 |
+| EP04 Mary Anderson | 12-04 10:31 | 64s | 1330 | 37s | 59% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP01 Garrett Morgan | 12-02 07:09 | 76s | 1376 | 43s | 58% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+Traffic (30 d): Shorts feed 10355 (59% viewed), search 166 (131%), channel pages 105, other pages 93, subscribers 16, external 4.
+
+What changed: EP11 (Percy Shaw) is the first narration-led upload BELOW the ~1.2-1.4k shelf: 755 views at ~22.5 h and the
+lowest like rate in a week (2.4 %). The package was the same as EP10 (object mystery, question title, narration-led), so
+the likely difference is the opening: EP11's first frame was a dark night/fog macro of a road stud (the "one dark beat"
+spent on the hook), while every 1.2k+ upload opened bright. EP09's retention is now in: 41 s / 61 % - the best of the
+narration-led episodes since EP01, with a human-stakes hook (children's hearts). Still no viewer answers to any comment
+question, the either/or story dispute ("cat or tram rails?") included.
+
+Rule taken into EP12 (William Wouldhave / the first lifeboats): open BRIGHT and MOVING - the first frame is a sunny room,
+the hero object (a tin boat) is pushed upside down and rolls back up inside the first 3 s while the narrator asks "Why
+won't this tin boat stay upside down?" (title = the same question); human stakes in the second line ("Blame a shipwreck
+that a whole town watched"); the dark/stormy beat stays a daylight storm. Real-fact jokes: the legend says he threw the
+guinea down and stormed out - the records say he kept it; one guinea for him vs 1,200 pounds from Parliament for the
+builder. Comment test: the lowest-effort answer yet - one letter ("Type W, or G").
+
 ## Review 2026-12-15 (live Data API counts at ~09:45 UTC; Analytics API 11-15..12-15 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
