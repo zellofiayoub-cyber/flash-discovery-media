@@ -1,5 +1,10 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## STRATEGY CHANGE 2026-12-17 (owner: "reach 1,000,000 views, bold changes allowed")
+From EP14: 30-40 s LOOP format, spectacle at frame 0 + hook text, no outro, big-appeal topics (DAILY.md top section).
+Baseline to beat: ~1.2-1.4k views at 24 h, 59 % viewed vs swiped (channel, 30 d), ~41 s / 60 % average view.
+Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note |
+
 ## Review 2026-12-17 (live Data API counts at ~09:45 local; Analytics API 11-17..12-17 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

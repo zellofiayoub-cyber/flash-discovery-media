@@ -6,6 +6,38 @@ improved from the channel's own numbers. Approval to publish is standing (owner'
 Channel: Flash Discovery, UCHqziRhuPxor-tt8JbGTAyw (@flashddiscovery). YouTube is reached ONLY through the Zapier
 connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitHubCLIAPI) and through this repo.
 
+## OWNER'S GOAL 2026-12-17: 1,000,000 VIEWS - the LOOP FORMAT (overrides every older rule below where they conflict)
+Owner (12-17): "bold changes, restructure everything if needed - we must reach 1,000,000 views". Standing permission.
+Diagnosis from 13 episodes: every upload stops at the Shorts feed's first test pool (~1.2-1.4k) whatever the topic;
+41 % of feed viewers swipe away (59 % viewed), average view ~41 s / 60 % of a 64 s video; like rate 2-4 % = the people
+who stay like it. So the brake is the PACKAGE (first second + length), then the topic's reach. From EP14 on:
+1. LENGTH 30-40 s. Script 80-105 words (narrator am_michael@1.18 reads ~2.9 words/s). One event per sentence, at most
+   ONE date, no lecture. Real-fact jokes stay (one is enough).
+2. NO OUTRO, THE SHORT LOOPS: encode with `bash ../../tools/encode_loop.sh` (inside shorts/<slug>/final) - captions +
+   the corner mark shorts/brand/watermark.png for the whole video, no shorts/brand/outro.mp4. Write the last line so it
+   runs straight into the first line (e.g. last: "...and that's why" -> first: "every ship wears this circle"), and end
+   on the same plate/framing as the first shot, so the replay feels seamless.
+3. FRAME 0 = THE SPECTACLE: the most extreme moment of the story, already moving, at frame 0 (no set-up, no title
+   card, no slow push). First word of narration at <= 0.3 s. Big 2-4 word HOOK TEXT in the top third for the first
+   2.5 s (captions.ass extra style 'Hook', Poppins ~150 px, yellow on black outline) - many viewers watch muted.
+4. TOPICS FOR REACH: stories anyone gets in one second, with a body / danger / death / disaster / absurd visual
+   (someone injects himself, drinks bacteria, rides a rocket sled, boils 1,500 gallons of urine...). The old formula
+   (a person in danger or wronged + what came out of it) still fits most of them. Pick from BACKLOG.md "BIG-APPEAL"
+   first; obscure 19th-century inventors are now the exception.
+5. PACE: 9-13 shots in 35 s (~3 s each), every shot moving (12-08 rule), whips max 1. Production budget 6-9 plates
+   (2-3 sets) - fewer sets, more polish on the hook shot.
+6. TITLE <= 6 words, curiosity, no names, no dates ("He Drank This To Win A Nobel?"). Thumbnail rule unchanged.
+7. COMMENT QUESTION: <= 8 words, on screen in the last 2 s AND as the first comment; keep testing the joke prompts.
+8. MEASURE + DECIDE (shorts/CHANNEL_ANALYTICS.md): for every loop-format upload log views at ~24 h, average view %,
+   likes. After 3 uploads: median < 2,000 at 24 h -> change the next lever (topic category first, then the visual
+   style of the hook) - do not go back to 60 s. Any upload > 10,000 -> make the next 3 in the same mould (a series:
+   same hook shape, same kind of story).
+9. HONEST GROWTH ONLY: no bought views, bots, view-for-view, misleading thumbnails/titles or re-uploads of other
+   channels' work - YouTube punishes it and it would hurt the owner's channel.
+The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
+3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
+The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
+
 ## 0. Set up (fresh session)
 1. add_repo zellofiayoub-cyber/flash-discovery-media (push), clone, `git checkout production`.
 2. `cp -r studio ~/studio && cd ~/studio && npm i --no-audit --no-fund` (versions are pinned in package.json).
@@ -185,7 +217,7 @@ they do differently and we now copy:
 - From shorts/BACKLOG.md (or a better find): a PERSON in danger or wronged + an invention/discovery that came of it.
   Prefer stories rarely told on Shorts. Search to check they are not over-covered. Never repeat a done story.
 - Research with 2+ sources per fact; jokes are real facts. Write shorts/<slug>/SCRIPT.md (facts + sources + narration).
-- Narration 150-185 words (55-65 s at speed 1.18). Hook with stakes in the first 2 s. End with a one-line comment question.
+- Narration 80-105 words (30-40 s at speed 1.18, 12-17 LOOP FORMAT). Spectacle at frame 0, hook text, last line loops into the first.
 
 ## 3. Produce
 - Voice: shorts/morgan/voice/tts.py + align.py (sentence-level TTS, word times snapped to energy minima) -> words.json,
