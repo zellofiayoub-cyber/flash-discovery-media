@@ -34,6 +34,12 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    same hook shape, same kind of story).
 9. HONEST GROWTH ONLY: no bought views, bots, view-for-view, misleading thumbnails/titles or re-uploads of other
    channels' work - YouTube punishes it and it would hurt the owner's channel.
+10. ASSETS (12-17): Poly Haven (CC0 HDRIs, PBR textures, models). Run `python3 shorts/tools/polyhaven.py check`
+   in setup. If OK: light every outdoor plate with a real HDRI sky (PH.hdri_world) and give every hero surface a real
+   PBR texture (PH.pbr_material: planks, brick, concrete, rusty metal, sand...), and drop in Poly Haven props/models
+   where they beat a procedural box; keep the procedural helper as the fallback (`PH.pbr_material(...) or wood(...)`).
+   If BLOCKED: build procedurally as before and mention it once in the owner message. Also load the
+   `anthropic-skills:blender-skills` pack (modeling, materials, lighting, props) when building a new set.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
