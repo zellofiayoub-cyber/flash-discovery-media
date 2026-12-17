@@ -1,0 +1,107 @@
+[
+ {
+  "text": "This doctor is pushing a tube... into his own heart.",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 3.094875,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "Germany, nineteen twenty nine.",
+  "spk": "NARRATOR",
+  "s": 3.394875,
+  "e": 5.0765416666666665,
+  "tags": []
+ },
+ {
+  "text": "Werner Forssmann, a young surgeon, wants to reach the heart through a vein in the arm.",
+  "spk": "NARRATOR",
+  "s": 5.376541666666666,
+  "e": 9.799624999999999,
+  "tags": []
+ },
+ {
+  "text": "His boss says no.",
+  "spk": "NARRATOR",
+  "s": 10.099625,
+  "e": 11.211125,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "So he asks the nurse who guards the instruments.",
+  "spk": "NARRATOR",
+  "s": 11.511125,
+  "e": 13.996541666666666,
+  "tags": [
+   "whisper"
+  ]
+ },
+ {
+  "text": "She says: do it on me.",
+  "spk": "NARRATOR",
+  "s": 14.296541666666666,
+  "e": 15.537583333333332,
+  "tags": []
+ },
+ {
+  "text": "He ties her to the table... and does it on himself.",
+  "spk": "NARRATOR",
+  "s": 15.837583333333333,
+  "e": 18.240583333333333,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "Sixty centimetres of tube, up his arm, into his heart.",
+  "spk": "NARRATOR",
+  "s": 18.540583333333334,
+  "e": 21.426041666666666,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "Then he walks down to the X-ray room to prove it.",
+  "spk": "NARRATOR",
+  "s": 21.726041666666667,
+  "e": 24.064833333333333,
+  "tags": []
+ },
+ {
+  "text": "Twenty seven years later: the Nobel Prize.",
+  "spk": "NARRATOR",
+  "s": 24.364833333333333,
+  "e": 27.11525,
+  "tags": [
+   "slow"
+  ]
+ },
+ {
+  "text": "Today, it's how doctors look inside your heart.",
+  "spk": "NARRATOR",
+  "s": 27.41525,
+  "e": 29.777250000000002,
+  "tags": []
+ },
+ {
+  "text": "Would you try it on yourself?",
+  "spk": "NARRATOR",
+  "s": 30.077250000000003,
+  "e": 31.509333333333338,
+  "tags": []
+ },
+ {
+  "text": "This doctor did.",
+  "spk": "NARRATOR",
+  "s": 32.05933333333334,
+  "e": 32.958875000000006,
+  "tags": [
+   "beat"
+  ]
+ }
+]

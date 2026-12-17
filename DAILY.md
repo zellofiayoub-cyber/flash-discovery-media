@@ -368,3 +368,15 @@ they do differently and we now copy:
   height must stay below y ~1.15 or the paper covers the face; a speaker MCU framed with the face in the lower half
   can't be fixed in the composite (the crop clamps at the canvas edge) - aim the plate camera at the chest from the
   start. Character layer 1822 frames in ~16 min while three Blender queues ran; 13 plates ~45 min on three queues.
+- 2026-12-17b (EP14 Werner Forssmann, FIRST LOOP-FORMAT episode, published mXLWa-4rJOk): 33.7 s, 105 words, 11 shots,
+  7 plates (4 sets: 1929 X-ray room, 1929 operating room, the boss's office = study() with the 'office' flag, a modern
+  cath lab). Hook = a glowing fluoroscope screen in the character layer held in front of his chest (canvas redrawn per
+  frame: ribs, heart, the catheter line growing to `progress`), his face above it, frame 0 already moving. Tools added:
+  tools/encode_loop.sh (no outro, corner watermark at the top-left, y 56) and tools/captions_loop.py (HOOK="LINE1\NLINE2"
+  env -> 2.5 s top-third hook text; captions lowered to MV 330*SC so they clear a chest-height hero object).
+  composite.py: fitgrade now also searches darker gammas (1.3-1.7) and higher saturation (1.35-1.6), plus a per-plate
+  TINT (white 1929 operating room came out luma 0.85 / sat 0.09 -> mint tint). Lying characters: layDown() rotates the
+  root about z after pose() (skirts read as a hollow cone - avoid skirts on lying characters). Gotchas: a raised hand or
+  held object at 1.2-1.45 m covers the face; straps/bars across a lying woman's face read as a gag - keep them on the
+  waist/knees; render range must stop at FRAMES-1 (rc chunk 1000-1010 failed for a 1010-frame comp). Character layer
+  1010 frames ~15 min; plates ~15-18 min each with three queues on 2 cores (~50 min for 7).

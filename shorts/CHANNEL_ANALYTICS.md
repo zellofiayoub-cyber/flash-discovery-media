@@ -4,6 +4,7 @@
 From EP14: 30-40 s LOOP format, spectacle at frame 0 + hook text, no outro, big-appeal topics (DAILY.md top section).
 Baseline to beat: ~1.2-1.4k views at 24 h, 59 % viewed vs swiped (channel, 30 d), ~41 s / 60 % average view.
 Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note |
+| EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | | | | first loop episode; posted 3 h after EP13 on the same day (owner's request) - compare with care |
 
 ## Review 2026-12-17 (live Data API counts at ~09:45 local; Analytics API 11-17..12-17 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
