@@ -1,0 +1,235 @@
+[
+ {
+  "text": "Why does every cargo ship... wear this circle?",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 2.8377916666666665,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "Because sailors used to be sent out to drown.",
+  "spk": "NARRATOR",
+  "s": 3.5877916666666665,
+  "e": 5.749416666666667,
+  "tags": [
+   "pause"
+  ]
+ },
+ {
+  "text": "For money.",
+  "spk": "NARRATOR",
+  "s": 6.299416666666667,
+  "e": 6.899625,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "England, the eighteen sixties.",
+  "spk": "NARRATOR",
+  "s": 7.199625,
+  "e": 8.714291666666666,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "Owners overloaded old ships, and insured them for more than they were worth.",
+  "spk": "NARRATOR",
+  "s": 9.014291666666667,
+  "e": 13.086833333333335,
+  "tags": []
+ },
+ {
+  "text": "A ship like that was worth more sunk than afloat.",
+  "spk": "NARRATOR",
+  "s": 13.386833333333335,
+  "e": 15.896041666666669,
+  "tags": [
+   "whisper"
+  ]
+ },
+ {
+  "text": "Sailors called them coffin ships.",
+  "spk": "NARRATOR",
+  "s": 16.19604166666667,
+  "e": 17.853708333333337,
+  "tags": []
+ },
+ {
+  "text": "Refuse to board one?",
+  "spk": "NARRATOR",
+  "s": 18.153708333333338,
+  "e": 19.445750000000004,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "You could go to jail.",
+  "spk": "NARRATOR",
+  "s": 19.745750000000005,
+  "e": 20.835833333333337,
+  "tags": []
+ },
+ {
+  "text": "Enter Samuel Plimsoll, member of Parliament.",
+  "spk": "NARRATOR",
+  "s": 21.135833333333338,
+  "e": 23.43145833333334,
+  "tags": []
+ },
+ {
+  "text": "His idea: a line on the hull.",
+  "spk": "NARRATOR",
+  "s": 23.73145833333334,
+  "e": 25.40704166666667,
+  "tags": []
+ },
+ {
+  "text": "Load past it... and you don't sail.",
+  "spk": "NARRATOR",
+  "s": 25.707041666666672,
+  "e": 27.257750000000005,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "In eighteen seventy five, the government dropped his bill.",
+  "spk": "NARRATOR",
+  "s": 27.557750000000006,
+  "e": 30.674250000000004,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "Plimsoll stood up in Parliament...",
+  "spk": "NARRATOR",
+  "s": 30.974250000000005,
+  "e": 32.508791666666674,
+  "tags": []
+ },
+ {
+  "text": "I am determined to unmask the villains!",
+  "spk": "PLIMSOLL",
+  "s": 32.92879166666667,
+  "e": 35.48879166666667,
+  "tags": [
+   "shout"
+  ]
+ },
+ {
+  "text": "He shook his fist.",
+  "spk": "NARRATOR",
+  "s": 35.908791666666666,
+  "e": 36.74275,
+  "tags": [
+   "fast"
+  ]
+ },
+ {
+  "text": "The Prime Minister moved to reprimand him.",
+  "spk": "NARRATOR",
+  "s": 37.04275,
+  "e": 39.34941666666666,
+  "tags": []
+ },
+ {
+  "text": "A year later... the line was law.",
+  "spk": "NARRATOR",
+  "s": 39.64941666666666,
+  "e": 41.236458333333324,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "One catch.",
+  "spk": "NARRATOR",
+  "s": 41.53645833333332,
+  "e": 42.19158333333332,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "The owners got to choose where to paint it.",
+  "spk": "NARRATOR",
+  "s": 42.49158333333332,
+  "e": 44.38037499999999,
+  "tags": []
+ },
+ {
+  "text": "Some painted it on the funnel.",
+  "spk": "NARRATOR",
+  "s": 44.930374999999984,
+  "e": 46.42066666666665,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "It took fourteen more years to fix that.",
+  "spk": "NARRATOR",
+  "s": 46.720666666666645,
+  "e": 48.69612499999998,
+  "tags": []
+ },
+ {
+  "text": "Today every cargo ship carries his circle.",
+  "spk": "NARRATOR",
+  "s": 48.99612499999998,
+  "e": 51.127166666666646,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "And those canvas shoes with a rubber line?",
+  "spk": "NARRATOR",
+  "s": 51.67716666666664,
+  "e": 53.51349999999998,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "Plimsolls.",
+  "spk": "NARRATOR",
+  "s": 53.813499999999976,
+  "e": 54.539874999999974,
+  "tags": []
+ },
+ {
+  "text": "Named after it.",
+  "spk": "NARRATOR",
+  "s": 54.83987499999997,
+  "e": 55.684958333333306,
+  "tags": []
+ },
+ {
+  "text": "Owners painted it on the funnel.",
+  "spk": "NARRATOR",
+  "s": 55.9849583333333,
+  "e": 57.430541666666635,
+  "tags": []
+ },
+ {
+  "text": "Where would YOU paint it?",
+  "spk": "NARRATOR",
+  "s": 57.73054166666663,
+  "e": 58.66804166666663,
+  "tags": []
+ },
+ {
+  "text": "Wrong answers only.",
+  "spk": "NARRATOR",
+  "s": 58.96804166666663,
+  "e": 60.04074999999996,
+  "tags": []
+ }
+]

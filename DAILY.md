@@ -315,3 +315,18 @@ they do differently and we now copy:
   band); a grass box coplanar with the street rendered as a solid black strip (removed). EXPO default -0.95 for these
   plates. Cost: interiors with bevel/AO ~15-18 min per plate with three queues on 2 cores (exteriors 5-10), ~95 min for
   14 plates; previews at 30 % took ~40-70 s each. Character layer 1951 frames ~20 min (one process, during the plates).
+- 2026-12-17 (EP13 Samuel Plimsoll / the load line, published -ar7R_XolZk): 13 plates (6 sets: modern container port,
+  1860s dock with the overloaded "coffin ship" + a steamer, daylight storm at sea, jail cell, Plimsoll's study with a
+  test trough, House of Commons), 18 shots in 60.7 s, narration-led (one PLIMSOLL line = his real Hansard words).
+  Hook = a hull panel in the CHARACTER LAYER (canvas-painted navy/red plates + the mark, studio/src/videos/plimsoll
+  makeHullPanel) that drops in three jolts until the water (a slightly transparent three.js plane + an opaque "deep"
+  plane under it, so no seam with the plate's water) sits on the line through the disc. The mark on the steamer's
+  funnel is a curved CylinderGeometry decal (thetaStart/thetaLength) with a canvas texture, not Blender geometry - flat
+  bars on a curved funnel looked wrong. composite.py MOVES may use zoom < 1 (down to 1/OS = 0.8) to show the overscan:
+  used for the hook (whole mark incl. L/R) and inserts that came out too tight. Gotchas: a mark painted on the
+  quay side of a moored ship is hidden by the quay edge from any quay-level camera - paint it on the seaward side too
+  and shoot from the water (P2, with a 'seaside' flag that flips the sun); crate stacks need straight columns (per-level
+  x/z offsets made floating crates); a barrel prop sat exactly where a sailor stood (check stills); props held at chest
+  height must stay below y ~1.15 or the paper covers the face; a speaker MCU framed with the face in the lower half
+  can't be fixed in the composite (the crop clamps at the canvas edge) - aim the plate camera at the chest from the
+  start. Character layer 1822 frames in ~16 min while three Blender queues ran; 13 plates ~45 min on three queues.

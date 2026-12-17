@@ -1,5 +1,38 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-17 (live Data API counts at ~09:45 local; Analytics API 11-17..12-17 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP12 Wouldhave "Why Won't This Tin Boat Stay Upside Down?" | 12-16 10:46 | 65s | 993 live (~23 h) | n/a yet | n/a yet | 18 | 1.8% | 2 (both ours) | n/a | n/a |
+| EP11 Percy Shaw "Why Are There Glass Eyes in the Road?" | 12-15 10:19 | 66s | 860 live | n/a yet | n/a yet | 19 | 2.2% | 2 (both ours) | n/a | n/a |
+| EP10 Edouard Benedictus "Why Didn't This Shattered Flask Fall Apart?" | 12-14 11:01 | 65s | 1178 live (1178 API) | 41s | 60% | 43 | 3.7% | 2 (both ours) | 1 | 0 |
+| EP09 Earl Bakken "Their Hearts Were Plugged Into the Wall..." | 12-13 11:06 | 64s | 1333 live | 41s | 61% | 36 | 2.7% | 1 (ours) | 1 | +2 |
+| "final captions" (Vaseline, outside this pipeline) | 12-11 19:54 | 82s | 1371 live | 43s | 53% | 47 | 3.4% | 0 | 3 | +3 |
+| EP08 Elisha Otis | 12-08 09:58 | 66s | 402 | 68s | 104% | 12 | 3.0% | 1 (ours) | 0 | 0 |
+| EP07 Josephine Cochrane | 12-07 10:13 | 66s | 364 | 31s | 47% | 12 | 3.3% | 1 (ours) | 0 | +3 |
+| EP06 Charles Drew | 12-06 10:41 | 66s | 324 | 37s | 57% | 10 | 3.1% | 1 (ours) | 0 | +2 |
+| EP05 Jan Matzeliger | 12-05 14:45 | 66s | 1326 | 31s | 48% | 42 | 3.2% | 2 | 0 | +2 |
+| EP04 Mary Anderson | 12-04 10:31 | 64s | 1330 | 37s | 59% | 61 | 4.6% | 1 (ours) | 0 | +1 |
+| EP01 Garrett Morgan | 12-02 07:09 | 76s | 1376 | 43s | 58% | 51 | 3.7% | 1 (ours) | 0 | +1 |
+Traffic (30 d): Shorts feed 11505 (59% viewed), search 187 (123%), channel pages 128, other pages 102, subscribers 17, external 6.
+
+What changed: the bright, moving hook helped - EP12 reached 993 views at ~23 h vs EP11's 755 at the same age (+31 %) -
+but it is still under the ~1.2-1.4k shelf of EP09/EP10, and the like rate keeps falling (EP10 3.7 % -> EP11 2.2 % ->
+EP12 1.8 %). EP10's retention is now in: 41 s / 60 %, the same as EP09 - the object-mystery package holds viewers as
+well as the human-stakes one. EP11 and EP12 were both British 18th-19th century objects most viewers have never seen
+(a road stud at night, a tin model boat); EP09/EP10 were objects people own or know (a pacemaker, a windshield). No
+viewer has answered a comment question yet, the one-letter test ("Type W or G") included. No new viewer comments to reply to.
+
+Rule taken into EP13 (Samuel Plimsoll, the load line): the hook object is something viewers HAVE SEEN and never
+understood - the circle-and-line on the side of every cargo ship (and, as the closing twist, the plimsoll shoes in
+their own wardrobe). Bright and moving in the first 3 s: a modern hull drops in three jolts as containers land until the
+water sits exactly on the line through the circle, while the narrator asks "Why does every cargo ship... wear this
+circle?" (title = "Why Does Every Cargo Ship Have This Circle?"). Human stakes in line 2 ("sailors used to be sent out
+to drown. For money."). Real-fact jokes: owners chose where to paint the line - some painted it on the funnel; the
+shoes. One short PLIMSOLL line = his real Hansard words ("I am determined to unmask the villains!"). Comment test: the
+first JOKE prompt - "Where would YOU paint it? Wrong answers only." (invites jokes, not facts or opinions). 60.7 s,
+18 shots.
+
 ## Review 2026-12-16 (live Data API counts at ~08:45 UTC; Analytics API 11-16..12-16 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|
