@@ -40,6 +40,19 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    where they beat a procedural box; keep the procedural helper as the fallback (`PH.pbr_material(...) or wood(...)`).
    If BLOCKED: build procedurally as before and mention it once in the owner message. Also load the
    `anthropic-skills:blender-skills` pack (modeling, materials, lighting, props) when building a new set.
+10. SOUND v3 (owner 12-17: "the voice sounds robotic, the SFX are dense but don't fit"):
+   - VOICE: every episode so far used local Kokoro (ElevenLabs audio can't be downloaded here - its hosts are blocked
+     by this environment's network allowlist). As soon as the owner allows api.elevenlabs.io + elevenlabsusercontent.com
+     (claude.ai Settings > Capabilities), switch to ElevenLabs (ElevenLabs connector creative_generate_speech, eleven v3,
+     a warm storyteller voice from creative_list_voices, audio tags [whispers] [excited] [pause]; one generation per
+     episode, never retry-spam credits) and run tools/mkwords.py on its word timings. Test first: if the download is
+     still refused, fall back to Kokoro and say so in the owner message.
+   - SFX: LESS AND REAL. 4-8 effects per 35 s short, each tied to something SEEN on screen (a door, a machine, a splash)
+     plus at most 2 impacts on the twist. NO interface sounds from sfx-kit (pop-*, tone-ding-*, notification-*,
+     click-*, writing-*) and no synthetic "crowd"/"gull"/"horn" generators - they are what sounded wrong. No whoosh on
+     every cut (max 2). One quiet ambience bed per location. When ElevenLabs downloads work, generate story-specific
+     effects with it (e.g. "1929 X-ray machine humming and crackling") instead of the kit.
+   - MIX: voice first - music ducked -16 dB under speech, SFX never louder than the voice.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
