@@ -28,3 +28,7 @@ NARRATOR: [whisper] He goes blind. [beat] For a while.
 NARRATOR: [happy] Oh, and his team gave the world Murphy's Law. Anything that can go wrong... will.
 NARRATOR: [serious] He lived, and fought for seat belts in every car.
 NARRATOR: [slow] So next time you click yours, thank the man who went
+
+## ElevenLabs test (12-18, after publishing - NOT used in the published video)
+Alvin 3IiMCW5qjo1cwfL6MO6Q, eleven_v4, 557 credits, 31.84 s; flow EC7nfUyubJKeKnXfrmA9, generation aYaDI62LXFtlPCqnMwin.
+vidIQ assembly test (8 credits): https://assets.vidiq.com/compositions/3ae2b4cd-36ab-4850-84a4-77260ce3205e/gda24cammvh8ti6985cjnc1c.mp4

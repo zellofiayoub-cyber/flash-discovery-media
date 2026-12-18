@@ -15,6 +15,18 @@ Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (
 6. Anatoli Bugorski (1978) - put his head in a particle beam by accident, half his face stopped ageing (check facts).
 7. Midgley's pulley harness (1944) - see below; the man behind leaded petrol and CFCs (careful: EP03 told leaded petrol).
 
+## vidIQ outliers 12-18 (Shorts breakouts in our lane - new candidates, verify 2 sources each, our own angle)
+8. Marie Curie's notebooks are STILL radioactive (kept in lead boxes, readers sign a waiver) - present-tense hook.
+9. Clarence Dally (1890s-1904) - Edison's glassblower tested X-ray tubes on his own hands; lost both arms, died ->
+   Edison stopped X-ray work. Strong danger + famous name.
+10. Jerri Nielsen (1999) - doctor alone at the South Pole found a lump, biopsied and treated her own breast cancer
+   (airdropped drugs) until rescue.
+11. Richard Norris Williams (1912) - Titanic survivor, doctors wanted to amputate his frozen legs, he refused and
+   walked it off -> won Olympic gold in tennis 1924.
+12. SEASONAL (before 12-25): Edward H. Johnson (1882) - Christmas trees lit with candles kept burning houses down,
+   so Edison's partner hand-wired 80 red/white/blue bulbs -> electric Christmas lights. (rising: "christmas
+   traditions" +202 %).
+
 ## Unused Patterson/Midgley angle: Midgley's CFCs + strangled by his own pulley harness (1944) - could be its own short later.
 
 ## Next (ranked: underdog/medical first, then disasters, then absurd accidents)

@@ -53,6 +53,36 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
      every cut (max 2). One quiet ambience bed per location. When ElevenLabs downloads work, generate story-specific
      effects with it (e.g. "1929 X-ray machine humming and crackling") instead of the kit.
    - MIX: voice first - music ducked -16 dB under speech, SFX never louder than the voice.
+11. VOICE v4 = ELEVENLABS + vidIQ ASSEMBLY (owner 12-18: "continue using vidIQ and ElevenLabs"; tested 12-18, works).
+   This sandbox still cannot download from ElevenLabs or vidIQ hosts (403), so the voice never comes back here; vidIQ
+   joins it to our picture in the cloud and Zapier uploads vidIQ's MP4 by URL. Steps per episode:
+   a. Script as before (tags allowed: [excited] [serious] [tense] [whispering] [pause] [amused] [warmly]).
+   b. FULL ElevenLabs connector (mcp__ElevenLabs-98dfb0f4__*): creative_generate_speech, model eleven_v4, voice
+      Alvin 3IiMCW5qjo1cwfL6MO6Q, generations_count 1 (~550 credits per 30 s; Starter plan ~30k/month). Poll
+      creative_get_flow_run_status until done; its result lists `words` with start/end seconds: drop the [tag]
+      entries, write them to shorts/<slug>/voice/words.json ({w, s, e}) and run mkwords.py. Keep the result's
+      content_url (signed, valid ~2 days) in SCRIPT.md. Never call it twice for one episode.
+   c. Time shots, animation and captions to THOSE words. FRAMES = ceil((last word end + 0.1) * 30): vidIQ stretches
+      the picture to the voiceover if the voice is longer (12-18 test: 31.5 s clip played at 97 %), so make the
+      picture at least as long as the voice; the on-screen question sits over the last 2 s.
+   d. mix.py: render the music + SFX + beds with the voice bus muted (keep it loaded as the level reference), then
+      `ffmpeg -af "volume=70dB,loudnorm=I=-20:TP=-2"` -> audio/bed.mp3. encode_loop.sh as usual, then
+      `ffmpeg -an -c:v copy video.mp4 silent.mp4`.
+   e. Push silent.mp4 + bed.mp3 + thumbnail to media-<slug>; vidiq_compose (format vertical, one video scene,
+      keepNativeAudio false, voiceover.audioUrl = the ElevenLabs content_url, music = bed.mp3 with volume 0.9,
+      duckTo 0.25, fadeMs 250, captions {"style": "none"}). ~1 vidIQ credit per 4 s (8 for 32 s; plan 150/month
+      -> ~18 episodes; check vidiq_balance first). Poll vidiq_job_poll until completed; result.videoUrl
+      (assets.vidiq.com, permanent) is the upload file for Zapier upload_video; its preview frames are the QA (the
+      file cannot be opened here). Output is 1080x1920 and vidIQ fades the music in/out (a small dip at the loop).
+   f. FALLBACK: if ElevenLabs or vidIQ fails or credits run out, Kokoro + the local mix as in EP15 - publish anyway.
+12. TOPIC RESEARCH WITH vidIQ (12-18): vidiq_outliers (contentType short, language en, minEngagementRate 0.02, keyword
+   = the story type) costs 5 credits - run it about once a week, not daily, and refill BACKLOG.md BIG-APPEAL from it.
+   12-18 finding: the biggest breakouts in our lane are 18-38 s and state a strange PRESENT-TENSE fact ("Marie Curie's
+   notebooks are STILL radioactive" 605k, 388x; "the Darwin Awards list" 3.6M; Clarence Dally / Edison's X-rays 913k;
+   a doctor who treated her own cancer at the South Pole 140k, 5585x). Titles: "He/She did X... then Y". Our 30-35 s
+   loop length matches. Already-saturated (skip): Forssmann, Marshall's bacteria drink, Brand's urine, Bohr's medals.
+   vidIQ has no YouTube channel connected yet (owner: app.vidiq.com -> connect Flash Discovery) - after that,
+   vidiq_channel_analytics_extended report shorts_stayed_to_watch gives the swipe-away rate per Short (5 credits).
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
