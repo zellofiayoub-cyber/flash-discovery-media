@@ -18,3 +18,6 @@ __pycache__/
 shorts/*/audio/music.wav
 shorts/*/audio/music.mid
 shorts/*/final/encode.log
+shorts/*/audio/bed.wav
+shorts/*/audio/bed.mp3
+shorts/*/final/silent.mp4
