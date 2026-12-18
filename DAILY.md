@@ -38,7 +38,16 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    in setup. If OK: light every outdoor plate with a real HDRI sky (PH.hdri_world) and give every hero surface a real
    PBR texture (PH.pbr_material: planks, brick, concrete, rusty metal, sand...), and drop in Poly Haven props/models
    where they beat a procedural box; keep the procedural helper as the fallback (`PH.pbr_material(...) or wood(...)`).
-   If BLOCKED: build procedurally as before and mention it once in the owner message. Also load the
+   If BLOCKED: build procedurally as before and mention it once in the owner message.
+   12-18 UPDATE - THE LIBRARY WORKS: polyhaven.py now falls back to Poly Haven's GitHub mirror (shorts/tools/phmirror.py,
+   org zuujis-cc0, all CC0): ~1,000 HDRIs, ~880 PBR textures, ~520 glTF models. Setup: `python3 shorts/tools/phmirror.py
+   index` (~20 s, trees only) then `python3 shorts/tools/polyhaven.py check` -> "OK (GitHub mirror)". Find ids with
+   `phmirror.py find <word> [hdri|texture|model]`. In plates.py: PH.hdri_world('<id>') for every outdoor/window sky,
+   PH.pbr_material('<id>', scale=..) for hero surfaces (sand, brick, planks, concrete, metal), and
+   PH.model('<id>', x, y, z, yaw) for real props (furniture, lamps, tools, vehicles; glTF, real size in metres, also
+   loadable in the three.js character layer). Downloads are checked against each repo's MANIFEST sha256 and opened as
+   images before use. Test: shorts/plates/ph_mirror_test.png (35 %, 16 samples, 20 s). Keep the procedural helpers as
+   the fallback (`PH.pbr_material(...) or wood(...)`). Also load the
    `anthropic-skills:blender-skills` pack (modeling, materials, lighting, props) when building a new set.
 10. SOUND v3 (owner 12-17: "the voice sounds robotic, the SFX are dense but don't fit"):
    - VOICE: every episode so far used local Kokoro (ElevenLabs audio can't be downloaded here - its hosts are blocked

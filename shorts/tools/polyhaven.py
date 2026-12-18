@@ -1,5 +1,6 @@
-# Poly Haven (CC0) assets for the Blender plates - owner 12-17. Needs the sandbox to allow api.polyhaven.com,
-# dl.polyhaven.org (and polyhaven.com, cdn.polyhaven.com). Files are cached in ~/assets/polyhaven/<id>/.
+# Poly Haven (CC0) assets for the Blender plates - owner 12-17. Source: api.polyhaven.com when the sandbox allows it,
+# otherwise (12-18) its GitHub mirror through phmirror.py (works here: ~1,000 HDRIs, ~880 textures, ~520 models).
+# Files are cached in ~/assets/polyhaven/<id>/.
 # CLI:  python3 polyhaven.py check                      -> prints OK / BLOCKED
 #       python3 polyhaven.py list hdris|textures|models [category]   -> asset ids
 #       python3 polyhaven.py get <id> [1k|2k|4k]         -> downloads the HDRI / texture maps / model (.blend)
@@ -13,9 +14,16 @@ API = 'https://api.polyhaven.com'; CACHE = os.path.expanduser('~/assets/polyhave
 UA = {'User-Agent': 'flash-discovery-plates/1.0'}
 def _get(url, timeout=60):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+_API_OK = None
+def api_ok():
+    global _API_OK
+    if _API_OK is None:
+        try: _get(API + '/types', 15); _API_OK = True
+        except Exception: _API_OK = False
+    return _API_OK
 def ok():
-    try: _get(API + '/types', 15); return True
-    except Exception: return False
+    if api_ok(): return True
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import phmirror; return phmirror.ok()
 def assets(kind='hdris', category=None):
     q = f'{API}/assets?t={kind}' + (f'&c={category}' if category else '')
     return sorted(json.loads(_get(q)).keys())
@@ -24,7 +32,11 @@ def _dl(url, path):
         os.makedirs(os.path.dirname(path), exist_ok=True); data = _get(url, 300); open(path, 'wb').write(data)
     return path
 def get(aid, res='2k'):
-    """download one asset; returns {map_name: local_path}"""
+    """download one asset; returns {map_name: local_path} (API, else the GitHub mirror)"""
+    if not api_ok():
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import phmirror; return phmirror.get(aid, res)
+    return _get_api(aid, res)
+def _get_api(aid, res='2k'):
     files = json.loads(_get(f'{API}/files/{aid}')); out = {}
     if 'hdri' in files:
         f = files['hdri'][res]['hdr']; out['hdri'] = _dl(f['url'], f'{CACHE}/{aid}/{os.path.basename(f["url"])}')
@@ -67,8 +79,21 @@ def pbr_material(aid, scale=1.0, res='2k', name=None):
         nm = nt.nodes.new('ShaderNodeNormalMap'); L.new(n.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs['Normal'], b.inputs['Normal'])
     m['fin'] = 1   # real maps already carry roughness/grime: plates.py finish_materials() skips it
     return m
+def model(aid, x=0.0, y=0.0, z=0.0, yaw=0.0, scale=1.0, res='1k'):
+    """import a Poly Haven glTF model at three.js position (x, y, z), turned by yaw about the vertical; returns its root
+    empty (None if unavailable). Models are real-world size in metres."""
+    try: p = get(aid, res).get('gltf')
+    except Exception as e: print('polyhaven model failed:', e); return None
+    if not p: return None
+    import bpy
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p)
+    root = bpy.data.objects.new(aid, None); bpy.context.collection.objects.link(root)
+    for o in set(bpy.data.objects) - before - {root}:
+        if o.parent is None: o.parent = root
+    root.location = (x, -z, y); root.rotation_euler = (0, 0, yaw); root.scale = (scale, scale, scale)
+    return root
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] == 'check': print('OK' if ok() else 'BLOCKED - allow api.polyhaven.com + dl.polyhaven.org in claude.ai Settings > Capabilities')
+    if not a or a[0] == 'check': print('OK (api)' if api_ok() else 'OK (GitHub mirror)' if ok() else 'BLOCKED - allow api.polyhaven.com + dl.polyhaven.org, or github.com')
     elif a[0] == 'list': print('\n'.join(assets(a[1] if len(a) > 1 else 'hdris', a[2] if len(a) > 2 else None)))
     elif a[0] == 'get': print(json.dumps(get(a[1], a[2] if len(a) > 2 else '2k'), indent=1))
