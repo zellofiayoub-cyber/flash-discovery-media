@@ -17,6 +17,7 @@ import { ShawLayer, SHAW_FRAMES } from "./videos/shaw/Film";
 import { WouldLayer, WOULD_FRAMES } from "./videos/wouldhave/Film";
 import { PlimLayer, PLIM_FRAMES } from "./videos/plimsoll/Film";
 import { ForssLayer, FORSS_FRAMES } from "./videos/forssmann/Film";
+import { StappLayer, STAPP_FRAMES } from "./videos/stapp/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -35,4 +36,5 @@ export const Root: React.FC = () => (<>
   <Composition id="WouldLayer" component={WouldLayer} durationInFrames={WOULD_FRAMES} fps={30} width={1440} height={2560} />
   <Composition id="PlimLayer" component={PlimLayer} durationInFrames={PLIM_FRAMES} fps={30} width={1440} height={2560} />
   <Composition id="ForssLayer" component={ForssLayer} durationInFrames={FORSS_FRAMES} fps={30} width={1440} height={2560} />
+  <Composition id="StappLayer" component={StappLayer} durationInFrames={STAPP_FRAMES} fps={30} width={1440} height={2560} />
 </>);

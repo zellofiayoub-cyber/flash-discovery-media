@@ -4,7 +4,31 @@
 From EP14: 30-40 s LOOP format, spectacle at frame 0 + hook text, no outro, big-appeal topics (DAILY.md top section).
 Baseline to beat: ~1.2-1.4k views at 24 h, 59 % viewed vs swiped (channel, 30 d), ~41 s / 60 % average view.
 Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note |
-| EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | | | | first loop episode; posted 3 h after EP13 on the same day (owner's request) - compare with care |
+| EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | 1049 (at ~20 h) | n/a yet (API lag) | 23 (2.2 %) | first loop episode; posted 3 h after EP13 on the same day - still beat EP11/EP12 at the same age, EP13 starved (393) |
+| EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | | | | 2nd loop: first spectacle/danger topic from BIG-APPEAL; number hook text; binary Y/N question |
+
+## Review 2026-12-18 (live Data API counts at ~09:50 UTC; Analytics API 11-18..12-18 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP14 Forssmann "He Pushed This Into His Heart?" (LOOP) | 12-17 13:27 | 34s | 1049 live (~20 h) | n/a yet | n/a yet | 23 | 2.2% | 2 (both ours) | n/a | n/a |
+| EP13 Plimsoll "Why Does Every Cargo Ship Have This Circle?" | 12-17 10:18 | 65s | 393 live (~23.5 h) | n/a yet | n/a yet | 7 | 1.8% | 2 (both ours) | n/a | n/a |
+| EP12 Wouldhave "Why Won't This Tin Boat Stay Upside Down?" | 12-16 10:46 | 69s | 994 live | n/a yet | n/a yet | 24 | 2.4% | 2 (both ours) | n/a | n/a |
+| EP11 Percy Shaw "Why Are There Glass Eyes in the Road?" | 12-15 10:19 | 70s | 860 live (777 API) | 30s | 44% | 19 | 2.2% | 2 (both ours) | 0 | +1 |
+| EP10 Benedictus "Why Didn't This Shattered Flask Fall Apart?" | 12-14 11:01 | 69s | 1179 | 41s | 60% | 43 | 3.6% | 2 (both ours) | 1 | 0 |
+| EP09 Bakken "Their Hearts Were Plugged Into the Wall..." | 12-13 11:06 | 68s | 1333 | 41s | 61% | 36 | 2.7% | 1 (ours) | 1 | +2 |
+
+What changed: the first LOOP upload (EP14, 34 s, spectacle at frame 0, hook text, no outro) reached 1,049 views in ~20 h,
+ahead of EP12 (993 at ~23 h) and EP11 (755 at ~22.5 h) although it shared its day with EP13 - and EP13, posted 3 h
+earlier, stalled at 393 (the second same-day split we have seen: the two uploads competed for the same test pool; never
+again). EP11's retention is now in and confirms the dark/obscure-object diagnosis: 30 s / 44 %, the weakest since EP07.
+One loop data point is not a verdict (the decide rule needs 3); retention for EP14 arrives in ~2 days. Still no viewer
+comments; no replies needed.
+
+Rule taken into EP15 (John Paul Stapp, the rocket sled): keep the loop package and push rule 4 (topics for reach) harder -
+a body-in-danger SPECTACLE anyone gets in one second (a man on a rocket at 632 mph, stopped in 1.4 s), the number as the
+hook text ("632 MPH / TO ZERO"), a moving, already-roaring sled at frame 0 and the loop line "...thank the man who went /
+six hundred thirty-two miles an hour". 31.5 s, 88 words, 14 shots, 8 plates (3 sets). Sound v3: 8 real effects tied to
+what is on screen. Comment question as a one-letter binary ("Would you ride it? Type Y or N").
 
 ## Review 2026-12-17 (live Data API counts at ~09:45 local; Analytics API 11-17..12-17 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |

@@ -393,3 +393,18 @@ they do differently and we now copy:
   held object at 1.2-1.45 m covers the face; straps/bars across a lying woman's face read as a gag - keep them on the
   waist/knees; render range must stop at FRAMES-1 (rc chunk 1000-1010 failed for a 1010-frame comp). Character layer
   1010 frames ~15 min; plates ~15-18 min each with three queues on 2 cores (~50 min for 7).
+- 2026-12-18 (EP15 John Paul Stapp, rocket sled -> seat belts, published 0NZPfMx_wzo): 31.5 s, 88 words, 14 shots,
+  8 plates (3 sets: Holloman desert track with the water-brake trough, 1950s press room, modern car interior;
+  shorts/stapp/plates/plates.py). Fixed length: Film.tsx STAPP_FRAMES = 945 and composite N = 945 (not AUDIO_END) so
+  the tail after the last word holds the on-screen comment question; mix.py renders the Mix 1 s LONGER than the video
+  (audiokit fades the last second to silence - that fade must fall after the cut, or the loop audibly dips) and
+  -shortest trims it. captions.py now takes QUESTION= (top-third, last 2 s) next to HOOK= (Hook style 150 px).
+  Moving vehicle with a rider: the sled lives in the character layer (front tip = origin, one position law shared by the
+  hook shot and the last shot, so the last frame runs into frame 0); the rider sits by hiding his legs
+  (stapp/char3d.ts `showLegs(false)`) inside a waist-high tub - no sitting rig needed. "Riding" MCU = a static plate
+  behind the rider, zoom-blurred in composite.py (SPEED frame ranges) while the vehicle moves; BLIND = per-frame
+  gaussian blur + darken in composite.py. Gotchas: a composite MOVES pan can push the hook subject off the frame edge -
+  ALWAYS check frame 0 at its final zoom/pan (EP15 v1 had the rider cut off at the right edge); the curiosity_thumb.py
+  centre/radius are FRACTIONS of the width; Blender text() lies flat unless rot=(pi/2, 0, 0); low-poly cones read as
+  pyramids - mountains need 48 verts and must sit 2.5-3.5 km away. Cost: 8 plates ~10 min each on three queues (~40 min
+  total incl. the character layer, 945 frames in ~12 min while Blender ran), encode ~6 min.

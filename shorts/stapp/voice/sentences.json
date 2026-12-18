@@ -1,0 +1,95 @@
+[
+ {
+  "text": "Six hundred thirty-two miles an hour... to zero, in one point four seconds.",
+  "spk": "NARRATOR",
+  "s": 0.25,
+  "e": 4.614708333333334,
+  "tags": [
+   "excited"
+  ]
+ },
+ {
+  "text": "On purpose.",
+  "spk": "NARRATOR",
+  "s": 4.9147083333333335,
+  "e": 5.698958333333334,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "New Mexico, nineteen fifty four.",
+  "spk": "NARRATOR",
+  "s": 5.998958333333333,
+  "e": 7.944625,
+  "tags": []
+ },
+ {
+  "text": "Doctor John Stapp has plenty of volunteers... but he straps himself in instead.",
+  "spk": "NARRATOR",
+  "s": 8.244625000000001,
+  "e": 12.784041666666667,
+  "tags": []
+ },
+ {
+  "text": "The brakes hit him with more than forty times the pull of gravity.",
+  "spk": "NARRATOR",
+  "s": 13.084041666666668,
+  "e": 16.432375,
+  "tags": [
+   "tense"
+  ]
+ },
+ {
+  "text": "He goes blind.",
+  "spk": "NARRATOR",
+  "s": 16.732375,
+  "e": 17.732583333333334,
+  "tags": [
+   "whisper"
+  ]
+ },
+ {
+  "text": "For a while.",
+  "spk": "NARRATOR",
+  "s": 18.282583333333335,
+  "e": 19.004458333333336,
+  "tags": [
+   "beat"
+  ]
+ },
+ {
+  "text": "Oh, and his team gave the world Murphy's Law.",
+  "spk": "NARRATOR",
+  "s": 19.304458333333336,
+  "e": 21.53954166666667,
+  "tags": [
+   "happy"
+  ]
+ },
+ {
+  "text": "Anything that can go wrong... will.",
+  "spk": "NARRATOR",
+  "s": 21.83954166666667,
+  "e": 23.593458333333334,
+  "tags": []
+ },
+ {
+  "text": "He lived, and fought for seat belts in every car.",
+  "spk": "NARRATOR",
+  "s": 23.893458333333335,
+  "e": 26.610083333333336,
+  "tags": [
+   "serious"
+  ]
+ },
+ {
+  "text": "So next time you click yours, thank the man who went",
+  "spk": "NARRATOR",
+  "s": 26.910083333333336,
+  "e": 29.94604166666667,
+  "tags": [
+   "slow"
+  ]
+ }
+]
