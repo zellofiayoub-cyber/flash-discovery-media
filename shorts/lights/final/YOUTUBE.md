@@ -30,3 +30,5 @@ Real candles. On a dry tree. In the living room. Every single Christmas. Candles
 
 ## Published
 2026-12-20: https://youtube.com/shorts/AWacdaDGbb0 (public, cat 27, curiosity thumbnail: the burning tree circled, "REAL FIRE").
+Comments: sources UgxEoV0XIaPuIFLbQVB4AaABAg (pin by hand), question UgyQG4uMRbaooErztup4AaABAg. Media branches media-lights and
+media-vesna (left over from 12-19) deleted (Zapier GitHub delete_branch).
