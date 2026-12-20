@@ -9,6 +9,15 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
 | EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 09:58 UTC, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
 
+## WHERE VIEWERS LEAVE (YouTube Studio retention, pasted by the owner 12-20) - the drop is the "Place, year." line
+| Short | biggest drop | what the narration says at that moment |
+|---|---|---|
+| EP14 Forssmann | 4-6 s (105.6 % -> 63.9 %) | "Germany, nineteen twenty-nine." (3.4-4.7 s) then "Werner Forssmann, a young surgeon..." |
+| EP15 Stapp | 7-10 s (87.1 % -> 56.8 %) | "New Mexico, nineteen fifty-four." (6.0-7.6 s) then "Doctor John Stapp has plenty of volunteers" |
+| EP13 Plimsoll | 5-10 s (mild), then flat to 59-62 s | "England, the eighteen-sixties." (7.2-8.3 s) |
+EP16/EP17 retention not available yet. In all three, people leave right after the hook, exactly when the script
+switches from the strange thing to scene-setting (place + year + name). -> DAILY rule 20.
+
 ## STAYED TO WATCH per Short (owner pasted YouTube Studio AI, 12-20; first 4 h after publishing, same-age comparison)
 | Short | stayed to watch | frame 0 |
 |---|---|---|

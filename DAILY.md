@@ -169,6 +169,18 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    - MEASURE: the Data/Analytics API through Zapier does not give "stayed to watch". Ask the owner once a week to paste
      Studio's per-Short "Stayed to watch" (or connect the channel in vidIQ: vidiq_channel_analytics_extended
      shorts_stayed_to_watch), and log it next to the 24 h views.
+20. NO SCENE-SETTING AFTER THE HOOK (Studio retention 12-20): the biggest drop of every Short came at 4-10 s, exactly on
+   the "Place, year." line ("Germany, nineteen twenty-nine." / "New Mexico, nineteen fifty-four." / "England, the
+   eighteen-sixties."). So:
+   - Seconds 3-10 ESCALATE the hook instead of explaining it: the stakes, the shock or the next strange fact ("...and
+     his boss had said NO." / "Every year, the papers ran the same story."), with a NEW picture at ~3-4 s (a cut to a
+     closer or stranger image, not a wide establishing shot).
+   - NO standalone "Place, year." sentence anywhere. The year and place, if needed at all, ride inside a fast action
+     sentence after ~10 s ("...so in 1882 Edison's partner wired eighty bulbs"), or live only in the description.
+   - Names come after the viewer already cares (after ~10 s), never as the 2nd sentence.
+   - No wide establishing plate between 3 and 10 s; wides come later (Energy v3 still wants 30-40 % wides overall).
+   - Check: in SCRIPT.md, mark the words between 3 s and 10 s and ask "is this new, stranger or higher stakes than the
+     hook?" - if it is context, cut or move it.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
