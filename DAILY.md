@@ -8,6 +8,25 @@ connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitH
 
 ## OWNER'S GOAL 2026-12-17: 1,000,000 VIEWS - the LOOP FORMAT (overrides every older rule below where they conflict)
 Owner (12-17): "bold changes, restructure everything if needed - we must reach 1,000,000 views". Standing permission.
+>>> MANDATORY RUN CHECKLIST (owner 12-20: "everything learned today must be applied from tomorrow") - a run that skips
+>>> a gate does not publish. Details in rules 13-20 below.
+>>> [ ] SCRIPT: hook sentence <= 6 words that already says the strange thing; seconds 3-10 ESCALATE (stakes / stranger
+>>>     fact), NO "Place, year." sentence, names and dates only after ~10 s inside a fast sentence (rule 20).
+>>> [ ] TAGS: [excited]/[amused]/[curious]; no "...", [pause], [serious], [tense], [whispering] in the first 8 s; max ONE
+>>>     slow beat in the whole short (rule 18).
+>>> [ ] VOICE GATE: `python3 ../../tools/voicecheck.py` in shorts/<slug>/voice prints HOOK OK (>= 2.9 w/s, not quieter)
+>>>     before anything is timed to the voice (rule 18).
+>>> [ ] FRAME 0 GATE: one close, sharp subject (a face reacting + the strange object) filling the middle, composite zoom
+>>>     >= 1.3 on frame 0, no shake/whip/blur in frames 0-20, hook text from frame 0, new closer picture at ~3-4 s, no
+>>>     wide establishing plate between 3 and 10 s (rules 19-20). Check frames 0, 15, 100, 250 as stills.
+>>> [ ] TOPIC: timely, everyday-object story with a danger spectacle (rule 13); US audience (52 %), family-safe (20 %
+>>>     are 13-17).
+>>> [ ] ASSETS: every visible surface a real PBR material (Poly Haven / ambientCG), furniture from Poly Haven models,
+>>>     HDRI for every window/sky; hand-built only for what moves/burns (rule 17). Preview still per set.
+>>> [ ] CLOSING: alternate the binary comment question and an honest share prompt (rule 19).
+>>> [ ] AFTER UPLOAD: commit + push to production immediately (rule 16), then comments, then the owner message.
+>>> [ ] NUMBERS: log 24 h views + (when the owner pastes it) Studio "stayed to watch" and the retention drop second in
+>>>     shorts/CHANNEL_ANALYTICS.md; target stayed-to-watch >= 70 %.
 Diagnosis from 13 episodes: every upload stops at the Shorts feed's first test pool (~1.2-1.4k) whatever the topic;
 41 % of feed viewers swipe away (59 % viewed), average view ~41 s / 60 % of a 64 s video; like rate 2-4 % = the people
 who stay like it. So the brake is the PACKAGE (first second + length), then the topic's reach. From EP14 on:
