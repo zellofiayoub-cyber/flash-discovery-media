@@ -112,6 +112,29 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
 16. ALWAYS COMMIT (12-20): the 12-19 run published EP16 (k7PE-igchwE) but never committed code, notes or analytics to
    production and left media-vesna behind - commit to production right after the upload succeeds, before the
    comments and the owner message.
+17. REAL ASSETS FIRST, EVERY SURFACE (owner 12-20: "apply it", + "add any other free realistic library"). From EP18
+   nothing the camera sees is a procedural box/noise material when a real CC0 asset exists:
+   - FURNITURE / PROPS / DECOR: Poly Haven models first (`phmirror.py find <word> model`, PH.model). Build by hand
+     ONLY what must move, burn, break, glow or be held by a character (those live in the three.js layer), or what
+     no library has (check both libraries before building).
+   - SURFACES: every visible wall, floor, ceiling, rug, fireplace, worktop, fabric and metal gets a real PBR material:
+     Poly Haven textures (PH.pbr_material) or ambientCG (ACG.pbr_material, tools/ambientcg.py: wallpaper/paper, plaster,
+     bricks, marble, tiles, carpet, fabric, leather, wood, metal; 2,000+ materials). Keep the procedural helper only as
+     the fallback: `ACG.pbr_material('Bricks105', 1.0) or tiles(...)`. ambientCG's wallpapers are plain paper
+     (no printed pattern): for patterned period paper multiply its colour map with the stripes()/damask pattern, or
+     use `tint=` to colour it to the set's 60-30-10 palette.
+   - SKIES / WINDOWS / LIGHT: a Poly Haven HDRI for every set with a window or sky (PH.hdri_world).
+   - SETUP CHECK: `python3 shorts/tools/polyhaven.py check` and `python3 shorts/tools/ambientcg.py check` (both OK on
+     12-20). Find ids: `python3 shorts/tools/ambientcg.py find <word> [Material|HDRI|3DModel]`.
+   - STILL CHECK before the final plates: one preview per set - floor, walls, rug and furniture must read as real at
+     a glance, only the characters (and the story's moving props) look drawn. List every asset id in SCRIPT.md.
+   - LIBRARIES CHECKED 12-20 (licences read on their own pages): Poly Haven = CC0 (textures, HDRIs, models; API +
+     GitHub mirror). ambientCG = CC0 1.0, no credit needed, commercial OK (docs.ambientcg.com/license; API reachable).
+     NOT for this pipeline: ShareTextures (its licence forbids automated downloads), Kenney / Quaternius (low-poly,
+     not realistic), Sketchfab / BlendSwap / Smithsonian 3D (licence differs per model or host blocked - only by hand,
+     checking each model's own CC0 tag, if a story needs one specific real object).
+   - Test: shorts/plates/acg_test_parlor.jpg (EP17 parlor, left procedural, right ambientCG wallpaper + carpet +
+     marble) and shorts/plates/acg_maps.jpg (what the materials look like).
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.

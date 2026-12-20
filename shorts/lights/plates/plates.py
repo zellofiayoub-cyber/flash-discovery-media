@@ -350,6 +350,7 @@ def nishita(strength=0.5, elev=40, rot=150):
 # ================================================================ EP17 Lights - sets (three.js coords: y up)
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '../../tools'))
 import polyhaven as PH
+import ambientcg as ACG   # 12-20: second CC0 library (wallpaper, marble, carpet, plaster...)
 
 def ph_model(aid, x, y, z, yaw=0.0, s=1.0):
     try: return PH.model(aid, x, y, z, yaw, s)
@@ -357,7 +358,7 @@ def ph_model(aid, x, y, z, yaw=0.0, s=1.0):
 
 def rug(x0, x1, z0, z1, c1, c2, border):
     box('rugB', x0, x1, 0.0, 0.012, z0, z1, border, 0.004)
-    M['rugI'] = ground('rugI', c1, c2, 0.95, 6.0, 0.02)
+    M['rugI'] = ACG.pbr_material('Carpet016', 1.0, name='rugI', tint=tuple(min(1.0, c * 1.8) for c in c1)) or ground('rugI', c1, c2, 0.95, 6.0, 0.02)
     box('rugI', x0 + 0.18, x1 - 0.18, 0.012, 0.016, z0 + 0.18, z1 - 0.18, 'rugI', 0.002)
 
 def left_window(xw, z0, z1, y0, y1, wallm, h=3.2, za=-3.0, zb=4.2):
@@ -398,8 +399,8 @@ def parlor(flag):
     a window with snow outside on the left, grandfather clock, armchair, side table. flag 'A' = a family home (sage
     wallpaper), 'B' = Edward Johnson's home, New York 1882 (teal-blue wallpaper)"""
     pa, pb = ((0.52, 0.66, 0.42), (0.45, 0.59, 0.36)) if flag == 'A' else ((0.3, 0.55, 0.64), (0.25, 0.49, 0.58))
-    M['wp'] = stripes('wp', pa, pb, 9); M['oak'] = wood('oak', (0.46, 0.26, 0.12), 0.4, 14, rot=WALLB)
-    M['marble'] = ground('marble', (0.92, 0.9, 0.86), (0.8, 0.78, 0.74), 0.25, 3.0, 0.01); M['curtR'] = M_('curtR', (0.6, 0.08, 0.1), 0.85)
+    M['wp'] = ACG.pbr_material('Wallpaper001A', 1.2, name='wp', tint=tuple(min(1.0, c * 1.6) for c in pa)) or stripes('wp', pa, pb, 9); M['oak'] = wood('oak', (0.46, 0.26, 0.12), 0.4, 14, rot=WALLB)
+    M['marble'] = ACG.pbr_material('Marble012', 1.0, name='marble') or ground('marble', (0.92, 0.9, 0.86), (0.8, 0.78, 0.74), 0.25, 3.0, 0.01); M['curtR'] = M_('curtR', (0.6, 0.08, 0.1), 0.85)
     M['snowM'] = M_('snowM', (0.95, 0.97, 1.0), 0.7); M['firM'] = M_('firM', (0.1, 0.32, 0.16), 0.8)
     M['floorW'] = PH.pbr_material('wood_floor', scale=0.5) or wood('floorW', (0.5, 0.3, 0.15), 0.4, 9, planks=0.8)
     H = 3.2; XL, XR, ZB, ZF = -3.6, 3.6, -3.0, 4.2
