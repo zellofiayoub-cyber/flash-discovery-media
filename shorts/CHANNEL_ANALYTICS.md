@@ -9,6 +9,18 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
 | EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 09:58 UTC, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
 
+## YouTube Studio AI analysis (owner pasted it 12-20, last 28 days) - numbers our API cannot read
+- 14,850 views, +16 subscribers, 96.46 % from the Shorts feed; 8,924 unique viewers in 3 months, only 51 returning;
+  share rate 0.47 %.
+- Channel average: 57.29 % viewed (~36 s); "Stayed to watch" (did not swipe away) 61.86 % on average.
+- EP16 Vulovic (38 s, loop): COMPLETION 77.70 % but STAYED TO WATCH only 46.28 % -> the story holds people who stay,
+  more than half swipe away in the first second. EP12 tin boat: stayed 71.59 %, completion 47.75 % (the opposite).
+- Its advice: 30-45 s (done since EP14 - it mostly saw the older 60-80 s uploads), first 3 s visual and direct
+  (stayed-to-watch target 75 %+), a closing question / shock fact that makes people comment and share.
+Reading: the loop format fixed the MIDDLE and END (77.7 % completion); the brake is now the FIRST SECOND - the
+picture and first words people judge before swiping. That matches the owner's note that EP17's voice started slow.
+-> DAILY rule 19 (hook targets) and rule 18 (fast voice from the first word).
+
 ## Review 2026-12-20 (live Data API counts at ~09:45 UTC; Analytics API 11-20..12-20 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
 |---|---|---|---|---|---|---|---|---|---|---|

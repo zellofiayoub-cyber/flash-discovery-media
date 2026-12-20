@@ -149,6 +149,21 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
      shorts/<slug>/voice must print HOOK OK. If it fails, do NOT pay for random retakes: fix the tags/text once and
      regenerate (one retake max), or speed the opening up with ffmpeg `atempo` (<= 1.15, pitch kept) and re-time
      words.json by the same factor.
+19. THE FIRST SECOND IS THE BRAKE (YouTube Studio AI analysis, pasted by the owner 12-20): EP16 kept 77.7 % to the end
+   but only 46.3 % stayed past the first second (channel average 61.9 %); target STAYED TO WATCH >= 70 %. So frame 0
+   must win the swipe decision on its own, with the sound off:
+   - ONE big, close, readable subject filling the middle of the frame (a face in shock, the object on fire, the
+     machine at full speed) - no wide room shot, no small subject, nothing to "find". Composite zoom on frame 0 >= 1.3.
+   - Something already happening AND moving fast in the first 10 frames (fire flaring, a fall, an impact).
+   - Hook text on screen from frame 0, 2-4 huge words, a question or a shocking number.
+   - First narrated words fast and loud (rule 18 / voicecheck.py), the first sentence <= 6 words and it already says
+     the strange thing ("They lit Christmas trees with FIRE.") - no scene-setting.
+   - SHARE PROMPT: shares are 0.47 %. Every 2nd episode the closing on-screen line / question comment is a share
+     prompt that fits the story honestly ("Send this to someone who still uses real candles"), alternating with the
+     binary comment question; log which one ran in the loop-format log.
+   - MEASURE: the Data/Analytics API through Zapier does not give "stayed to watch". Ask the owner once a week to paste
+     Studio's per-Short "Stayed to watch" (or connect the channel in vidIQ: vidiq_channel_analytics_extended
+     shorts_stayed_to_watch), and log it next to the 24 h views.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
