@@ -135,6 +135,20 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
      checking each model's own CC0 tag, if a story needs one specific real object).
    - Test: shorts/plates/acg_test_parlor.jpg (EP17 parlor, left procedural, right ambientCG wallpaper + carpet +
      marble) and shorts/plates/acg_maps.jpg (what the materials look like).
+18. FAST, LIVELY VOICE FROM THE FIRST WORD (owner 12-20 on EP17: "starts tired and slow, only lively in the middle").
+   Measured on EP17 (tools/voicecheck.py): the first sentence ran 1.8 words/s and 1.4 dB quieter than the rest, the
+   middle ([excited]/[amused] lines) 3.3-3.4 w/s. Cause = OUR SCRIPT TAGS, not the voice: [tense] on the hook,
+   an ellipsis after "candles..." (held 1.1 s), [pause] and [serious] in the first 8 s, and a slow date sentence
+   ("Then, in 1882, ...") at 1.9 w/s. ElevenLabs v4 has no speed setting - pace comes from tags and punctuation. So:
+   - HOOK (first ~5 s): tag [excited] (or [excited] [fast]), short punchy sentences, NO "...", NO [pause], NO
+     [serious]/[tense]/[whispering] before 8 s. Target >= 2.9 words/s and as loud as the rest.
+   - WHOLE SCRIPT: [excited] / [amused] / [curious] carry it; at most ONE slow beat ([pause] or "...") in the whole
+     short, placed on the twist, never in the first 8 s or on the loop line. Dates and names go in the middle of a
+     fast sentence, not as their own slow clause.
+   - CHECK after the ElevenLabs take, before anything is timed to it: `python3 ../../tools/voicecheck.py` inside
+     shorts/<slug>/voice must print HOOK OK. If it fails, do NOT pay for random retakes: fix the tags/text once and
+     regenerate (one retake max), or speed the opening up with ffmpeg `atempo` (<= 1.15, pitch kept) and re-time
+     words.json by the same factor.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.
