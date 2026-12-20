@@ -90,8 +90,10 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    notebooks are STILL radioactive" 605k, 388x; "the Darwin Awards list" 3.6M; Clarence Dally / Edison's X-rays 913k;
    a doctor who treated her own cancer at the South Pole 140k, 5585x). Titles: "He/She did X... then Y". Our 30-35 s
    loop length matches. Already-saturated (skip): Forssmann, Marshall's bacteria drink, Brand's urine, Bohr's medals.
-   vidIQ has no YouTube channel connected yet (owner: app.vidiq.com -> connect Flash Discovery) - after that,
-   vidiq_channel_analytics_extended report shorts_stayed_to_watch gives the swipe-away rate per Short (5 credits).
+   12-20: Flash Discovery IS connected in vidIQ (YouTube account zellofi@gmail.com; vidIQ login hizounayoub267 - a
+   different Google account, that is fine). vidiq_channel_analytics_extended (shorts_stayed_to_watch, 5 credits) also
+   needs the vidIQ BROWSER EXTENSION running in the owner's browser signed in to zellofi@gmail.com; without it the call
+   returns extension_not_connected (no credits) -> ask the owner to paste Studio's 'Stayed to watch' instead.
 13. DECIDE RULE FIRED 12-20 -> TOPIC CATEGORY CHANGED. Loop uploads EP14-16 got 1049 / 792 / 1234 views at 24 h
    (median 1,049 < 2,000) and EP14's retention was only 48 % of 34 s, so the loop package alone does not lift the
    first test pool. From EP17: prefer TIMELY, EVERYDAY-OBJECT stories people are searching for right now (seasonal:
