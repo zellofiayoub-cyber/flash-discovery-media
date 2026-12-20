@@ -467,3 +467,17 @@ they do differently and we now copy:
   centre/radius are FRACTIONS of the width; Blender text() lies flat unless rot=(pi/2, 0, 0); low-poly cones read as
   pyramids - mountains need 48 verts and must sit 2.5-3.5 km away. Cost: 8 plates ~10 min each on three queues (~40 min
   total incl. the character layer, 945 frames in ~12 min while Blender ran), encode ~6 min.
+- 2026-12-20 (EP17 Edward H. Johnson / the first electric Christmas tree, published AWacdaDGbb0; FIRST LEVER CHANGE -
+  seasonal everyday-object topic): 37.0 s, 90 words (ElevenLabs Alvin, downloaded and mixed locally), 13 shots, 8 plates
+  (3 sets: 1880s parlor with sage paper = family home 'A', same room with teal paper = Johnson's home 'B', a modern living
+  room; shorts/lights/plates/plates.py with Poly Haven models + HDRIs). Fire = 120 flame sprites (teardrop canvas,
+  2/3 normal-blended so they read as flames, 1/3 additive) spreading over the cone surface from an ignition point by
+  distance (ig = d*110 frames) + a big additive glow + smoke + an orange PointLight; composite.py FIRE adds a warm
+  flicker to the plate. Fire time: frame 0 = tf 120 (already big), the loop tail 1062-1110 runs tf 72->120 so the
+  last frame flows into frame 0. Johnson's tree: 80 bulbs (MeshBasic red/white/blue + glow sprites) on a spiral,
+  lit bottom-to-top by `order`, on a pine box that turns. Gotchas: stacked newspaper planes z-fought (use
+  polygonOffset + 7 mm steps); coins with metalness 1 render black without an env map (metalness 0.3); after moving
+  a plate camera's look point, check the MCU against the caption block (EP17 J1 first had the mouth under the
+  captions -> composite y +0.07 at zoom ~1.1 lifted it to ~60 %). Cost: plates 80 %/16 samples took ~19 min each with
+  three Blender queues + the character layer on 2 cores (~45 min for 8); character layer 1110 frames ~13 min;
+  encode ~8 min.

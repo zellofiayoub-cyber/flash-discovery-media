@@ -27,3 +27,6 @@ Sources: Smithsonian Magazine - IEEE Spectrum - Detroit Post and Tribune 1882 (v
 
 ## Second comment (question)
 Real candles. On a dry tree. In the living room. Every single Christmas. Candles on a tree: brave or crazy? 👇
+
+## Published
+2026-12-20: https://youtube.com/shorts/AWacdaDGbb0 (public, cat 27, curiosity thumbnail: the burning tree circled, "REAL FIRE").

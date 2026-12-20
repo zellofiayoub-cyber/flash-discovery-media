@@ -485,7 +485,7 @@ CAMS = {
     'P2': dict(loc='parlorA', flags=('A',), pos=(0.25, 0.75, 0.25), look=(-1.0, 1.45, -1.6), fov=48, fs=2.8, focus=2.3),    # low on the candles: a branch catches
     'P5': dict(loc='parlorA', flags=('A',), pos=(3.0, 2.85, 3.5), look=(-0.4, 0.8, -1.0), fov=56, fs=8.0, focus=5.8),       # high wide: smoke, the family backs out
     'N1': dict(loc='parlorA', flags=('A',), pos=(2.3, 1.62, -0.55), look=(2.3, 0.74, -1.02), fov=48, fs=4.0, focus=1.0),    # insert: newspapers / the $300 bill drop on the side table
-    'J1': dict(loc='parlorB', flags=('B',), pos=(1.05, 1.42, 1.05), look=(0.55, 1.28, -0.55), fov=46, fs=2.8, focus=1.7),   # MCU: Johnson wiring a bulb / the reporter writing
+    'J1': dict(loc='parlorB', flags=('B',), pos=(1.05, 1.42, 1.05), look=(0.55, 1.45, -0.55), fov=46, fs=2.8, focus=1.7),   # MCU: Johnson wiring a bulb / the reporter writing
     'J2': dict(loc='parlorB', flags=('B',), pos=(0.15, 0.95, 0.3), look=(-1.0, 1.3, -1.6), fov=46, fs=3.2, focus=2.2),      # low on the bulb tree (bulbs light up, the tree turns)
     'J3': dict(loc='parlorB', flags=('B',), pos=(-2.4, 2.75, 3.3), look=(-0.2, 0.85, -1.2), fov=56, fs=8.0, focus=5.0),     # high wide: the turning tree, guests / the electrician on a ladder
     'M1': dict(loc='modern', pos=(1.7, 1.3, 1.9), look=(-0.2, 0.95, -1.4), fov=52, fs=4.0, focus=3.5),                      # today: a kid plugs the lights in

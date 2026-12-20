@@ -8,7 +8,7 @@
 import os, re, sys, math, subprocess
 import numpy as np
 from PIL import Image
-SEQ = os.path.expanduser('~/studio/out/lights/seq'); PL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../plates/final')
+SEQ = os.path.expanduser('~/studio/out/lights/seq'); PL = os.environ.get('PLATES_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../plates/final')
 src = open(os.path.expanduser('~/studio/src/videos/lights/Film.tsx')).read()
 SHOTS = [(int(a), b) for a, b in re.findall(r'\[(\d+), "([A-Z]\d)"\]', src.split('export const SHOTS')[1].split('];')[0])]
 N = 1110
@@ -16,19 +16,19 @@ CW, CH = 1440, 2560; OS = 1.25; OW, OH = 1440, 2560
 # per shot: (z0, z1, x0, x1, y0, y1, roll0, roll1) - z = zoom vs the base framing (1 = the plate's CAMS framing),
 # x / y = crop centre offset in base-frame widths / heights (+x right, +y down), roll in degrees
 MOVES = [
-    (1.18, 1.32, -0.12, -0.14, -0.02, -0.03, 0, -1.0),  # P1 HOOK: the candle tree burning, the family jumps back (frame 0 = the spectacle)
+    (1.14, 1.28, -0.01, -0.02, -0.02, -0.03, 0, -1.0),  # P1 HOOK: the candle tree burning, the family jumps back (frame 0 = the spectacle)
     (1.0, 1.15, 0.0, -0.02, -0.03, -0.07, 0, 2.0),     # P2 low on the burning branches: "on a dry tree"
     (1.02, 1.15, -0.04, -0.08, 0.0, 0.0, 0, 0),        # P5 high wide: smoke, the family backs away - "in the living room"
     (1.12, 1.34, 0.0, 0.0, 0.02, 0.0, 0, 0),           # N1 every year the papers ran the same story
-    (1.04, 1.2, 0.0, 0.02, -0.02, -0.03, 0, 0),        # J1 1882: Johnson wires a bulb (it glows on "Johnson")
+    (1.08, 1.2, 0.02, 0.03, 0.07, 0.08, 0, 0),          # J1 1882: Johnson wires a bulb (it glows on "Johnson")
     (1.0, 1.12, -0.02, -0.04, 0.0, -0.03, 0, 0),       # J2 eighty bulbs light up bottom to top
     (1.32, 1.42, -0.06, -0.06, -0.06, -0.1, 0, 0),     # J2 punch-in: red, white and blue, each the size of a walnut
-    (1.0, 1.14, -0.06, -0.08, 0.0, 0.0, 0, 0),         # J3 high wide: he made the tree spin
-    (1.04, 1.22, 0.0, 0.02, -0.02, -0.03, 0, 0),       # J1 the reporter writes: anything prettier
+    (1.0, 1.1, 0.0, 0.02, 0.0, 0.0, 0, 0),             # J3 high wide: he made the tree spin
+    (1.08, 1.22, 0.0, 0.02, 0.07, 0.08, 0, 0),          # J1 the reporter writes: anything prettier
     (1.18, 1.3, -0.02, 0.0, 0.0, 0.0, 0, 0),           # N1 the catch: the $300 bill
-    (1.16, 1.34, -0.1, -0.12, -0.02, -0.03, 0, 0),     # J3 rich families hired an electrician
+    (1.12, 1.28, -0.05, -0.06, -0.02, -0.03, 0, 0),     # J3 rich families hired an electrician
     (1.1, 1.28, -0.05, -0.07, 0.0, -0.02, 0, 0),       # M1 today: the kid plugs the lights in
-    (1.06, 1.18, -0.1, -0.12, -0.01, -0.02, 0, 0),     # P1 remember... once, -> loops into frame 0 (same plate, framing)
+    (1.04, 1.14, 0.0, -0.01, -0.01, -0.02, 0, 0),       # P1 remember... once, -> loops into frame 0 (same plate, framing)
 ]
 assert len(MOVES) == len(SHOTS), (len(MOVES), len(SHOTS))
 SNAPS = [(858, 6, 1.42)]

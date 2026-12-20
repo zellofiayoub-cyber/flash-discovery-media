@@ -33,7 +33,9 @@ def scratch(d):  # pencil on paper, in strokes
     t = np.arange(int(d * SR)) / SR; strokes = (np.sin(2 * np.pi * 2.6 * t) > 0.1).astype(float)
     return st2(bp(noise(d), 2500, 7000) * lp(strokes, 30) * 0.35)
 
-fire = load('el_fire.wav'); paper = load('el_paper.wav')
+for n in ("fire", "paper"):
+    if not os.path.exists(f"el_{n}.wav"): os.system(f"ffmpeg -nostdin -v error -y -i el_{n}.mp3 -ar 48000 -ac 2 el_{n}.wav")
+fire = load("el_fire.wav"); paper = load("el_paper.wav")
 render([(0.0, 'tension'), (F(350), 'wonder'), (F(620), 'triumph'), (F(795), 'comedy'), (F(1000), 'hope'), (F(1062), 'tension')],
        total, 'music.wav', bpm=112, key='D', hits=[wt('spin'), wt('dollars')])
 M = Mix(total)

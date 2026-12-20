@@ -7,7 +7,7 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | 1049 (at ~20 h; 1049 still at 3 d) | 48 % (16 s) | 23 (2.2 %) | first loop episode; posted 3 h after EP13 on the same day |
 | EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | 792 (at ~48 h) | n/a yet | 16 (2.0 %) | 2nd loop: speed/danger spectacle, number hook text, Y/N question - 1 viewer comment (gibberish, no answer) |
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
-| EP17 Johnson "They Lit Christmas Trees With Fire?" (12-20, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
+| EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 09:58 UTC, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
 
 ## Review 2026-12-20 (live Data API counts at ~09:45 UTC; Analytics API 11-20..12-20 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
