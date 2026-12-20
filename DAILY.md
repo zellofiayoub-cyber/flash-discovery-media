@@ -156,7 +156,10 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    must win the swipe decision on its own, with the sound off:
    - ONE big, close, readable subject filling the middle of the frame (a face in shock, the object on fire, the
      machine at full speed) - no wide room shot, no small subject, nothing to "find". Composite zoom on frame 0 >= 1.3.
-   - Something already happening AND moving fast in the first 10 frames (fire flaring, a fall, an impact).
+   - Something already happening in the first 10 frames (fire flaring, a screen glowing, a mark sinking) - but the
+     SUBJECT itself stays SHARP and readable: no camera shake (KICKS), whip, zoom blur or speed blur on frames 0-20.
+     Measured 12-20 (stayed to watch, first 4 h): close sharp face/object openings 58-64 % (EP13, EP14, EP17), the
+     speed/fall openings with shake and blur 46-48 % (EP15, EP16). A face reacting + the strange object together is best.
    - Hook text on screen from frame 0, 2-4 huge words, a question or a shocking number.
    - First narrated words fast and loud (rule 18 / voicecheck.py), the first sentence <= 6 words and it already says
      the strange thing ("They lit Christmas trees with FIRE.") - no scene-setting.

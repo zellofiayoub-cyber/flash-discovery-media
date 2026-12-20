@@ -9,6 +9,20 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
 | EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 09:58 UTC, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
 
+## STAYED TO WATCH per Short (owner pasted YouTube Studio AI, 12-20; first 4 h after publishing, same-age comparison)
+| Short | stayed to watch | frame 0 |
+|---|---|---|
+| EP14 Forssmann "He Pushed This Into His Heart?" | 64.49 % | close, sharp: his face over a glowing X-ray screen, catheter line growing |
+| EP17 Johnson "They Lit Christmas Trees With Fire?" | 61.59 % | medium: a burning candle tree + the family jumping back (voice started slow, 2.2 w/s) |
+| EP13 Plimsoll "Why Does Every Cargo Ship Have This Circle?" | 58.57 % | close: the hull mark, the water line jolting onto it |
+| EP15 Stapp "632 MPH To Zero. On Purpose?" | 47.61 % | low side view, the sled streaking past with an impact SHAKE on frame 0 (blurry, hard to read) |
+| EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived. #Shorts" | 45.76 % | (12-19 run, code not kept) |
+Reading: the openings that won are a CLOSE, SHARP, instantly readable subject (a face + a strange object); the two
+lowest opened on speed/fall motion (blur, shake). Topic change works so far: EP17 (seasonal) 2nd best despite its
+slow voice start. Audience 13-19 Dec (8,130 views): USA 51.7 %, Philippines 3.9 %, UK 2.7 %, India 2.6 %, Germany
+1.3 %; ages 25-34 34.3 %, 35-44 20.2 %, 13-17 19.9 %, 18-24 18.3 %, 45-54 7.3 % -> American references (dollars, mph,
+US holidays and everyday objects) fit; keep everything family-safe (1 in 5 viewers is 13-17).
+
 ## YouTube Studio AI analysis (owner pasted it 12-20, last 28 days) - numbers our API cannot read
 - 14,850 views, +16 subscribers, 96.46 % from the Shorts feed; 8,924 unique viewers in 3 months, only 51 returning;
   share rate 0.47 %.
