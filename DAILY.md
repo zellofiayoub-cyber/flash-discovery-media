@@ -92,6 +92,26 @@ who stay like it. So the brake is the PACKAGE (first second + length), then the 
    loop length matches. Already-saturated (skip): Forssmann, Marshall's bacteria drink, Brand's urine, Bohr's medals.
    vidIQ has no YouTube channel connected yet (owner: app.vidiq.com -> connect Flash Discovery) - after that,
    vidiq_channel_analytics_extended report shorts_stayed_to_watch gives the swipe-away rate per Short (5 credits).
+13. DECIDE RULE FIRED 12-20 -> TOPIC CATEGORY CHANGED. Loop uploads EP14-16 got 1049 / 792 / 1234 views at 24 h
+   (median 1,049 < 2,000) and EP14's retention was only 48 % of 34 s, so the loop package alone does not lift the
+   first test pool. From EP17: prefer TIMELY, EVERYDAY-OBJECT stories people are searching for right now (seasonal:
+   Christmas lights before 12-25, New Year, winter; objects everyone owns) told with a danger spectacle at frame 0
+   (EP17: a candle-lit Christmas tree on fire -> the first electric tree, 1882). Judge EP17-EP19 together; if their
+   median is still < 2,000 at 24 h, change the HOOK'S VISUAL STYLE next (rule 8), not the length.
+14. VOICE v5 (12-20): elevenlabsusercontent.com downloads WORK from the sandbox now (curl the generation_links
+   download_url -> voice/el.mp3, 200 OK). So: ElevenLabs voice (rule 11b, one generation) -> words.json from its word
+   timings (drop [tag] entries) -> local mix.py with `M.voice('../voice/voice.wav', chain=False)` (the kit's voice chain
+   made the mastered ElevenLabs file harsh) -> encode_loop.sh as before. The vidIQ assembly (rule 11d-e) is only the
+   fallback if the download is refused again. Story SFX: ElevenLabs sound effects (creative_generate_in_flow,
+   node_type sfx, eleven_text_to_sound_v3, 50 credits each, generations_count 1) for the 1-3 signature sounds.
+   ElevenLabs plan is FREE tier (10k credits/month; EP17 used ~690): keep to one voice take + <= 3 SFX per episode.
+15. POLY HAVEN via the API (12-20): api.polyhaven.com answers again and serves models AND textures as a .blend +
+   textures/ folder. tools/polyhaven.py now appends the .blend's objects in PH.model() and maps textures/<id>_diff /
+   _rough / _nor_gl in PH.pbr_material(). Used in EP17: wood_floor, ArmChair_01, sofa_03, grandfather/mantel clocks,
+   bookshelf, vase, ceiling lamp, HDRIs winter_sky + snow_field_puresky for the window views.
+16. ALWAYS COMMIT (12-20): the 12-19 run published EP16 (k7PE-igchwE) but never committed code, notes or analytics to
+   production and left media-vesna behind - commit to production right after the upload succeeds, before the
+   comments and the owner message.
 The older rules below still apply for look, sound, facts, sources and safety (bright, faces lit, Blender plates,
 3D cartoon cast, real-instrument score, recorded SFX, Real/Disputed/Made-up description, 2 sources per fact).
 The 55-65 s length, the 3.3 s outro (12-03 BRANDING rule) and "narration 150-185 words" are RETIRED.

@@ -60,9 +60,20 @@ def hdri_world(aid, strength=1.0, rot_z=0.0, res='2k'):
     nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
     bg = nt.nodes['Background']; nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = strength
     return w
+def _blend_maps(maps):
+    """12-20: the API path returns textures as a .blend + textures/<id>_diff/_rough/_nor_gl files: map those to keys"""
+    if 'blend' not in maps or 'Diffuse' in maps: return maps
+    d = os.path.join(os.path.dirname(maps['blend']), 'textures'); out = dict(maps)
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        f = os.path.join(d, fn)
+        if '_diff_' in fn: out['Diffuse'] = f
+        elif '_rough_' in fn: out['Rough'] = f
+        elif '_nor_gl_' in fn: out['nor_gl'] = f
+    return out
 def pbr_material(aid, scale=1.0, res='2k', name=None):
     try: maps = get(aid, res)
     except Exception as e: print('polyhaven blocked/failed:', e); return None
+    maps = _blend_maps(maps)
     import bpy
     m = bpy.data.materials.new(name or aid); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; L = nt.links
     tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale)
@@ -82,11 +93,17 @@ def pbr_material(aid, scale=1.0, res='2k', name=None):
 def model(aid, x=0.0, y=0.0, z=0.0, yaw=0.0, scale=1.0, res='1k'):
     """import a Poly Haven glTF model at three.js position (x, y, z), turned by yaw about the vertical; returns its root
     empty (None if unavailable). Models are real-world size in metres."""
-    try: p = get(aid, res).get('gltf')
+    try: fs = get(aid, res)
     except Exception as e: print('polyhaven model failed:', e); return None
-    if not p: return None
+    p = fs.get('gltf'); bl = fs.get('blend')
+    if not p and not bl: return None
     import bpy
-    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p)
+    before = set(bpy.data.objects)
+    if p: bpy.ops.import_scene.gltf(filepath=p)
+    else:  # 12-20: the API serves models as .blend (+ textures/): append every object, link it to the scene
+        with bpy.data.libraries.load(bl, link=False) as (src, dst): dst.objects = list(src.objects)
+        for o in dst.objects:
+            if o is not None and o.type != 'CAMERA' and o.type != 'LIGHT': bpy.context.collection.objects.link(o)
     root = bpy.data.objects.new(aid, None); bpy.context.collection.objects.link(root)
     for o in set(bpy.data.objects) - before - {root}:
         if o.parent is None: o.parent = root

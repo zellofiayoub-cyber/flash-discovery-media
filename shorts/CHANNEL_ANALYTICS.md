@@ -4,8 +4,40 @@
 From EP14: 30-40 s LOOP format, spectacle at frame 0 + hook text, no outro, big-appeal topics (DAILY.md top section).
 Baseline to beat: ~1.2-1.4k views at 24 h, 59 % viewed vs swiped (channel, 30 d), ~41 s / 60 % average view.
 Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note |
-| EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | 1049 (at ~20 h) | n/a yet (API lag) | 23 (2.2 %) | first loop episode; posted 3 h after EP13 on the same day - still beat EP11/EP12 at the same age, EP13 starved (393) |
-| EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | | | | 2nd loop: first spectacle/danger topic from BIG-APPEAL; number hook text; binary Y/N question |
+| EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | 1049 (at ~20 h; 1049 still at 3 d) | 48 % (16 s) | 23 (2.2 %) | first loop episode; posted 3 h after EP13 on the same day |
+| EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | 792 (at ~48 h) | n/a yet | 16 (2.0 %) | 2nd loop: speed/danger spectacle, number hook text, Y/N question - 1 viewer comment (gibberish, no answer) |
+| EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
+| EP17 Johnson "They Lit Christmas Trees With Fire?" (12-20, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
+
+## Review 2026-12-20 (live Data API counts at ~09:45 UTC; Analytics API 11-20..12-20 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (LOOP) | 12-19 09:00 | 38s | 1234 live (~25 h) | n/a yet | n/a yet | 5 | 0.4% | 0 | n/a | n/a |
+| EP15 Stapp "632 MPH To Zero. On Purpose?" (LOOP) | 12-18 09:49 | 32s | 792 live (~48 h) | n/a yet | n/a yet | 16 | 2.0% | 3 (2 ours + 1 gibberish) | n/a | n/a |
+| EP14 Forssmann "He Pushed This Into His Heart?" (LOOP) | 12-17 13:27 | 34s | 1049 live (1047 API) | 16s | 48% | 23 | 2.2% | 2 (ours) | 0 | 0 |
+| EP13 Plimsoll "Why Does Every Cargo Ship Have This Circle?" | 12-17 10:18 | 65s | 415 live (393 API) | 51s | 79% | 8 | 1.9% | 2 (ours) | 0 | +1 |
+| EP12 Wouldhave "Why Won't This Tin Boat Stay Upside Down?" | 12-16 10:46 | 69s | 1187 live (1085 API) | 33s | 48% | 24 | 2.0% | 2 (ours) | 0 | +1 |
+| EP11 Percy Shaw "Why Are There Glass Eyes in the Road?" | 12-15 10:19 | 70s | 864 | 31s | 45% | 19 | 2.2% | 2 (ours) | 1 | +1 |
+Traffic (30 d): Shorts feed 12310 (57 % avg viewed), search 205, channel pages 126, other pages 100, subscribers 17, external 12.
+
+What changed: the DECIDE RULE fired - three loop-format uploads, 24 h views 1049 / 792 / 1234 -> median 1,049, under
+the 2,000 bar. The loop package (30-38 s, spectacle at frame 0, hook text, no outro) did NOT break the ~1.2k first
+test pool, and EP14's retention is now in: 48 % / 16 s of 34 s - lower than the 60 s episodes' ~60 %, so the short
+length did not buy retention by itself. The three loop topics were three different "danger" categories (medical
+self-experiment, speed test, survival fall) and all landed in the same 0.8-1.2k band; the survival story (EP16) did
+best. Still no real viewer answer to a comment question (EP15's only viewer comment is gibberish). EP16's like rate (0.4 %) is
+the lowest ever - worth watching once its retention lands.
+
+Lever taken into EP17 (rule 8: change the topic category first): from "historic danger stunt" to a SEASONAL,
+EVERYDAY-OBJECT story with live search demand this week - the first electric Christmas tree (1882): Christmas trees
+used to be lit with real candles and kept catching fire. Frame 0 = a candle-lit tree in flames in a bright parlor with
+a family jumping back (hook text "CANDLES / ON A TREE?"), then Johnson's 80 red-white-blue bulbs and the spinning
+tree, the $300 joke (rich families hired an electrician for Christmas), a modern kid plugging in an LED tree, and the
+loop line "...remember... once," -> "Every Christmas, people lit real candles...". Title "They Lit Christmas Trees With
+Fire?" Question: "Candles on a tree: brave or crazy?" (binary again, one tap to answer). Production
+changes: ElevenLabs voice + 2 ElevenLabs SFX mixed locally (downloads work now), Poly Haven models/HDRIs in the plates.
+Next decide point: after EP17-EP19 (if the seasonal/everyday-object category also stays < 2k, change the hook's
+visual style next, per rule 8).
 
 ## Review 2026-12-18 (live Data API counts at ~09:50 UTC; Analytics API 11-18..12-18 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments | shares | subs |

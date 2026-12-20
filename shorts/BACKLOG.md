@@ -2,7 +2,7 @@
 Rules: see CHANNEL_ANALYTICS.md. Avoid over-told classics (microwave, Fleming/penicillin, Velcro, Post-it, Newton's apple, Edison bulb).
 Verify every fact with 2 sources before scripting; mark single-source jokes.
 
-Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68), EP02 Alice Ball (12-02, 88Vm4pVJH6I), EP03 Clair Patterson / leaded gasoline (12-03, esiwaWoxHVY), EP04 Mary Anderson / windshield wiper (12-04, Ey0Y1Qfn_rE), EP05 Jan Matzeliger / shoe-lasting machine (12-05, hRuX7RgA8I0), EP06 Charles Drew / blood bank (12-06, s8oVHOi94oA), EP07 Josephine Cochrane / dishwasher (12-07, oaQyRbcUcx4), EP08 Elisha Otis / safety elevator (12-08, w54dDPXwzN8), Robert Chesebrough / Vaseline (uploaded outside this pipeline 12-11, FKb4cW95DTM), EP09 Earl Bakken / battery pacemaker (12-13, _kzqk9hwa68), EP10 Edouard Benedictus / laminated safety glass (12-14, l91yNEZ4slo), EP11 Percy Shaw / cat's eye road stud (12-15, mG9iXYzf4dE), EP12 William Wouldhave + Henry Greathead / the first lifeboats (12-16, FVI7acogjos), EP13 Samuel Plimsoll / the load line + plimsoll shoes (12-17, -ar7R_XolZk), EP14 Werner Forssmann / self-catheterisation (12-17, mXLWa-4rJOk), EP15 John Paul Stapp / rocket sled + seat belts (12-18).
+Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (11-20), EP01 Garrett Morgan (12-02, Cg2h5L4Mw68), EP02 Alice Ball (12-02, 88Vm4pVJH6I), EP03 Clair Patterson / leaded gasoline (12-03, esiwaWoxHVY), EP04 Mary Anderson / windshield wiper (12-04, Ey0Y1Qfn_rE), EP05 Jan Matzeliger / shoe-lasting machine (12-05, hRuX7RgA8I0), EP06 Charles Drew / blood bank (12-06, s8oVHOi94oA), EP07 Josephine Cochrane / dishwasher (12-07, oaQyRbcUcx4), EP08 Elisha Otis / safety elevator (12-08, w54dDPXwzN8), Robert Chesebrough / Vaseline (uploaded outside this pipeline 12-11, FKb4cW95DTM), EP09 Earl Bakken / battery pacemaker (12-13, _kzqk9hwa68), EP10 Edouard Benedictus / laminated safety glass (12-14, l91yNEZ4slo), EP11 Percy Shaw / cat's eye road stud (12-15, mG9iXYzf4dE), EP12 William Wouldhave + Henry Greathead / the first lifeboats (12-16, FVI7acogjos), EP13 Samuel Plimsoll / the load line + plimsoll shoes (12-17, -ar7R_XolZk), EP14 Werner Forssmann / self-catheterisation (12-17, mXLWa-4rJOk), EP15 John Paul Stapp / rocket sled + seat belts (12-18, 0NZPfMx_wzo), EP16 Vesna Vulovic / 33,000 ft fall without a parachute (12-19, k7PE-igchwE), EP17 Edward H. Johnson / first electric Christmas tree (12-20).
 
 ## BIG-APPEAL (12-17 loop format: pick from here first; verify every fact with 2 sources, check it is not already
 ## a big Short elsewhere in the same framing; give it our own object-mystery angle)
@@ -23,7 +23,7 @@ Done: Thermus/PCR (11-17), John Snow (11-18), Semmelweis (11-19), Gimli Glider (
    (airdropped drugs) until rescue.
 11. Richard Norris Williams (1912) - Titanic survivor, doctors wanted to amputate his frozen legs, he refused and
    walked it off -> won Olympic gold in tennis 1924.
-12. SEASONAL (before 12-25): Edward H. Johnson (1882) - Christmas trees lit with candles kept burning houses down,
+12. [DONE EP17] SEASONAL (before 12-25): Edward H. Johnson (1882) - Christmas trees lit with candles kept burning houses down,
    so Edison's partner hand-wired 80 red/white/blue bulbs -> electric Christmas lights. (rising: "christmas
    traditions" +202 %).
 
