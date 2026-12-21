@@ -32,3 +32,5 @@ They called it the SAFE snow. ❄️ Send this to someone who still loves fake s
 ## Published
 2026-12-21: https://youtube.com/shorts/fggpn9nimAU (public, cat 27, 09:49 UTC, curiosity thumbnail: mom holding the box, the
 FIRE PROOF / ASBESTOS label circled, "FAKE SNOW?").
+Comments: sources Ugx3VBucusSSb2k0thx4AaABAg (pin by hand), share prompt UgwI-K-htqaHmwPYzgt4AaABAg. Media branch media-snow
+deleted (Zapier GitHub delete_branch; git push --delete is still cut off by the proxy).
