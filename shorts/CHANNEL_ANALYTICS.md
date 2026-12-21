@@ -7,7 +7,28 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP14 Forssmann "He Pushed This Into His Heart?" (mXLWa-4rJOk, 12-17 13:25 UTC, 33.7 s) | 1049 (at ~20 h; 1049 still at 3 d) | 48 % (16 s) | 23 (2.2 %) | first loop episode; posted 3 h after EP13 on the same day |
 | EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | 792 (at ~48 h) | n/a yet | 16 (2.0 %) | 2nd loop: speed/danger spectacle, number hook text, Y/N question - 1 viewer comment (gibberish, no answer) |
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
-| EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 09:58 UTC, 37 s) | | | | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0 |
+| EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 10:01 UTC, 37 s) | 1149 (at ~23.5 h) | n/a yet | 17 (1.5 %) | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0; binary question |
+| EP18 "They Sprinkled Asbestos On Christmas Trees?" (fggpn9nimAU, 12-21 09:49 UTC, 31.6 s) | | | | 5th loop, 2nd seasonal everyday-object (asbestos fake snow + lead tinsel); owner rules A/B/C applied (8 s at the danger object, twist at 6 s, deep saturated contrast look, light skin, feminine women, fitted hair, black limbs, building music); SHARE prompt |
+
+## Review 2026-12-21 (live Data API counts at ~09:45 UTC; Analytics API 11-21..12-21 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments |
+|---|---|---|---|---|---|---|---|---|
+| EP17 Johnson "They Lit Christmas Trees With Fire?" (LOOP) | 12-20 10:01 | 37s | 1149 live (~23.5 h) | n/a yet | n/a yet | 17 | 1.5% | 2 (ours) |
+| EP16 Vulovic "She Fell 33,000 Feet..." (LOOP) | 12-19 09:00 | 38s | 1238 live | n/a yet | n/a yet | 5 | 0.4% | 0 |
+| EP15 Stapp "632 MPH To Zero. On Purpose?" (LOOP) | 12-18 09:49 | 32s | 801 live (793 API) | 18s | 56% | 16 | 2.0% | 3 |
+| EP14 Forssmann "He Pushed This Into His Heart?" (LOOP) | 12-17 13:27 | 34s | 1051 live | 16s | 48% | 23 | 2.2% | 2 |
+| EP13 Plimsoll | 12-17 10:18 | 65s | 415 | 50s | 78% | 8 | 1.9% | 2 |
+| EP12 Wouldhave | 12-16 10:46 | 69s | 1188 | 32s | 48% | 24 | 2.0% | 2 |
+| Vaseline "He Burned His Own Skin to Sell Oil Sludge..." | 12-11 19:54 | 82s | 1374 | 43s | 53% | 47 | 3.4% | 0 |
+What the numbers say: EP17 (first seasonal everyday-object topic) reached 1,149 at ~23.5 h - in the same 0.8-1.25k band
+as the three stunt-topic loops (EP14 1,049 / EP15 792 / EP16 1,234 at 24 h), so the topic change alone has not broken
+the first test pool yet (decide point stays after EP17-EP19). EP15's retention is now in: 56 % of 32 s (EP14 48 %).
+Likes fell to 1.5 %. No new viewer comments to answer.
+Lever taken into EP18: the owner's 12-20 retention diagnosis (cliff at 4.5-8 s when the video leaves the danger scene for a
+calm "start of the story" scene) -> rule A: the first 8 s stay at the tree with the box and a lit, expressive face, the
+twist line at ~6 s ("But here's the strange part: it was sold as the SAFE snow!"), the flashback (cotton snow
+catching fire) is in the same room on the same tree, the video ends on the kid throwing snow -> frame 0. Plus the new
+look (rule B) and building music (rule C). Closing = SHARE prompt (alternating with EP17's binary question).
 
 ## WHERE VIEWERS LEAVE (YouTube Studio retention, pasted by the owner 12-20) - the drop is the "Place, year." line
 | Short | biggest drop | what the narration says at that moment |

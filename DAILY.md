@@ -7,6 +7,42 @@ Channel: Flash Discovery, UCHqziRhuPxor-tt8JbGTAyw (@flashddiscovery). YouTube i
 connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitHubCLIAPI) and through this repo.
 
 ## OWNER'S GOAL 2026-12-17: 1,000,000 VIEWS - the LOOP FORMAT (overrides every older rule below where they conflict)
+>>> OWNER'S NEW RULES 2026-12-20 (A, B, C - they override everything below where they conflict; applied from EP18)
+>>> A. STRUCTURE AFTER THE HOOK (retention curves): most Shorts lose ~1/3 of viewers in one cliff at 4.5-8 s, when the
+>>>    video cuts from the opening spectacle to a calm "start of the story" scene (EP14: cut at 4.4 s to an empty pale
+>>>    room, character small at the edge, caption "Nineteen twenty-nine", then the name, then a closed-eyes close-up).
+>>>    "He Ordered Them to Cut the Only Rope Holding Him Up" had NO cliff (61 % at the end): it stayed on the high platform for ~8 s, its
+>>>    flashback showed the rope/hoist, and it came back to the platform. So:
+>>>    1. Never open the second scene with a year, a date or a name - put them as a quick caption over the spectacle
+>>>       scene, or drop them.
+>>>    2. The first 8 s stay in the SAME place as the danger / the strange object, the character's face visible,
+>>>       expressive and well lit (no closed eyes, no character at the frame edge, no empty room).
+>>>    3. Any flashback keeps the danger object visible in the shot. Around 5 s add a new question / twist ("But that
+>>>       wasn't the strange part...") instead of background exposition.
+>>>    4. End on the story scene so it loops into frame 0; never end on a logo card.
+>>> B. VISUAL STYLE (owner's direct instructions):
+>>>    1. Deep, saturated colours and strong contrast between lit areas and shadows (dark rich shadows, bright key,
+>>>       big light-to-shadow gradients) - the pale washed-out beige palette is retired. composite.py fitgrade now aims
+>>>       at luma ~0.36-0.50, saturation ~0.45-0.58 with an S-curve of 0.48 (EP18); plates: dark ceilings, deep
+>>>       wallpaper/rug tints, one strong side key, weak cool fill, EXPO -1.45.
+>>>    2. Skin: white / very light (char3d default #fbefe7). Exception for accuracy: a real person with dark skin
+>>>       (e.g. Charles Drew) keeps their true tone.
+>>>    3. Women read clearly as women: visible rosy cheeks, light makeup (lipstick, a little blush), lashes, and a
+>>>       clearly feminine silhouette (bust line, narrower waist, wider hips) - modest, fully clothed, family-friendly,
+>>>       never sexualized. char3d.ts (snow/) `female: true, lips:` does this.
+>>>    4. Hair: realistic hair, fitted smoothly to the head in proportion, no seams or gaps. The owner's linked Blender
+>>>       hair library is NOT reachable from the cloud runs; snow/char3d.ts hairMat() + bean-shaped shells (same shape
+>>>       as the head, 3-5 % bigger) with a strand texture + sheen is the stand-in until hair assets are added to the
+>>>       repo (put .blend/.glb hair assets in assets/hair/ and a run will switch to them).
+>>>    5. Arms and legs one uniform colour, or solid black (char3d default limb #141216, cuffs + elbows too).
+>>>    Check the stills against A and B before the render and fix any shot that breaks them.
+>>> C. BACKGROUND MUSIC: energetic music under the voice from the very first frame, a light beat at the start that
+>>>    builds steadily; NEVER ElevenLabs music. Use YouTube Audio Library tracks the owner downloads into
+>>>    assets/music/youtube-audio-library/ (README.md lists title, artist, attribution); pick one not used in the last
+>>>    few days; music ~-18 to -22 dB under the voice, ducked under speech; an attribution line goes in the
+>>>    description when the licence asks. If the folder has no tracks: the skill's own synthesized score shaped the
+>>>    same way (score.py cues light -> big + the drum build in shorts/snow/audio/mix.py) and tell the owner the folder
+>>>    still needs tracks.
 Owner (12-17): "bold changes, restructure everything if needed - we must reach 1,000,000 views". Standing permission.
 >>> MANDATORY RUN CHECKLIST (owner 12-20: "everything learned today must be applied from tomorrow") - a run that skips
 >>> a gate does not publish. Details in rules 13-20 below.
@@ -569,3 +605,18 @@ they do differently and we now copy:
   captions -> composite y +0.07 at zoom ~1.1 lifted it to ~60 %). Cost: plates 80 %/16 samples took ~19 min each with
   three Blender queues + the character layer on 2 cores (~45 min for 8); character layer 1110 frames ~13 min;
   encode ~8 min.
+- 2026-12-21 (EP18 asbestos Christmas snow + lead tinsel, published fggpn9nimAU; first episode under the owner's 12-20
+  rules A/B/C): 31.6 s, 88 words (ElevenLabs Alvin; raw hook 2.60 w/s -> atempo 1.13 on the first 6.93 s only ->
+  HOOK OK 2.93 w/s), 12 shots, 7 plates in 2 sets (shorts/snow/plates/plates.py: 1940s living room 'home' - emerald
+  ambientCG wallpaper, oxblood carpet, dark ceiling, one warm side key + weak cool window fill, EXPO -1.45; 1939 sound
+  stage 'studio' - dark stage, painted-sky wall, 260 poppies, hand-built period spotlights + film camera). New char3d
+  (studio/src/videos/snow/char3d.ts - copy from here): light skin default, solid black limbs/cuffs/elbows, `female:
+  true` (bust/waist/hip lathe, lashes, strong blush, `lips:` lipstick), hair = bean-shaped shells + hairMat() strand
+  texture (hairDo 'bob'; the 'rolls' victory rolls read as cat ears and the end-curl torus sat on the mouth like a
+  donut - both dropped), head lowered 0.035 (shorter neck). Hook = the kid close + the box (label to the lens), the
+  throw particles in frame 0 come from a throw at frame -8 (the loop tail repeats it at 940). Stills caught: hair
+  "donut", flock pancakes (now small icosahedra), mom's back to the lens in H2 (turn 0.78 toward the camera), the box
+  covering mom's mouth (lift 0.3), characters outside H5's frame, the hazmat visor inside the hood. ElevenLabs SFX
+  were "busy" on the free tier -> synthesized SFX + EP17's fire. Music folder empty -> score.py + numpy drum build.
+  Cost: plates ~6-15 min each with three queues + the character layer (948 frames ~25 min) on 2 cores; encode ~8 min.
+  The Zapier upload with the thumbnail URL worked in one call.
