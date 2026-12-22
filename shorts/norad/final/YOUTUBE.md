@@ -32,3 +32,5 @@ Would you have hung up on the kid? 🎅 Yes or no?
 ## Published
 2026-12-22: https://youtube.com/shorts/EE7bHQd01AQ (public, cat 27, ~10:30 UTC, curiosity thumbnail: the colonel's shocked
 face over the red phone, "SANTA?").
+Comments: sources UgyKNCdHxgdTZvORJIx4AaABAg (pin by hand), question UgzHYv4_QYQccyv0APJ4AaABAg. Media branch media-norad
+deleted (Zapier GitHub delete_branch). Replied to the EP18 viewer comment (UgxzMq2AL9K2GeHTtHR4AaABAg).
