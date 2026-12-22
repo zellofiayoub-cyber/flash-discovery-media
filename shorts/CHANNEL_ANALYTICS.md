@@ -8,7 +8,25 @@ Loop-format log (fill every run): | EP | 24 h views | avg view % | likes | note 
 | EP15 Stapp "632 MPH To Zero. On Purpose?" (0NZPfMx_wzo, 12-18 ~09:47 UTC, 31.5 s) | 792 (at ~48 h) | n/a yet | 16 (2.0 %) | 2nd loop: speed/danger spectacle, number hook text, Y/N question - 1 viewer comment (gibberish, no answer) |
 | EP16 Vulovic "She Fell 33,000 Feet. No Parachute. And Lived." (k7PE-igchwE, 12-19 09:00 UTC, 38 s) | 1234 (at ~25 h) | n/a yet | 5 (0.4 %) | 3rd loop: survival/disaster. The 12-19 run published it but never committed its code/notes to production (only the media-vesna branch was left) |
 | EP17 Johnson "They Lit Christmas Trees With Fire?" (AWacdaDGbb0, 12-20 10:01 UTC, 37 s) | 1149 (at ~23.5 h) | n/a yet | 17 (1.5 %) | 4th loop, FIRST LEVER CHANGE: seasonal everyday-object topic (Christmas lights, 5 days before Christmas) + fire spectacle at frame 0; binary question |
-| EP18 "They Sprinkled Asbestos On Christmas Trees?" (fggpn9nimAU, 12-21 09:49 UTC, 31.6 s) | | | | 5th loop, 2nd seasonal everyday-object (asbestos fake snow + lead tinsel); owner rules A/B/C applied (8 s at the danger object, twist at 6 s, deep saturated contrast look, light skin, feminine women, fitted hair, black limbs, building music); SHARE prompt |
+| EP18 "They Sprinkled Asbestos On Christmas Trees?" (fggpn9nimAU, 12-21 09:49 UTC, 31.6 s) | 1379 (at ~24 h) | n/a yet | 12 (0.9 %) | 5th loop, 2nd seasonal everyday-object (asbestos fake snow + lead tinsel); owner rules A/B/C applied (8 s at the danger object, twist at 6 s, deep saturated contrast look, light skin, feminine women, fitted hair, black limbs, building music); SHARE prompt |
+| EP19 "Who Called America's War Phone?" (NORAD Santa call, 12-22, 33.8 s) | | | | | 6th loop, 3rd seasonal (closes the EP17-EP19 decide window): the most-searched Christmas-week story (NORAD Tracks Santa, 12-24) as a war-room mystery; rules A/B/C; binary question |
+
+## Review 2026-12-22 (live Data API counts at ~09:45 UTC; Analytics API 11-22..12-22 lags ~2 days)
+| video | published | len | views | avg view | retention | likes | like% | comments |
+|---|---|---|---|---|---|---|---|---|
+| EP18 "They Sprinkled Asbestos On Christmas Trees?" (LOOP) | 12-21 09:50 | 32s | 1379 live (~24 h) | n/a yet | n/a yet | 12 | 0.9% | 3 (2 ours + 1 viewer: "Lead and asbestos is crazy work") |
+| EP17 "They Lit Christmas Trees With Fire?" (LOOP) | 12-20 10:01 | 37s | 1144 live | n/a yet | n/a yet | 17 | 1.5% | 2 (ours) |
+| EP16 Vulovic (LOOP) | 12-19 09:00 | 38s | 1240 live (1233 API) | 29s | 77.7% | 5 | 0.4% | 0 |
+| EP15 Stapp (LOOP) | 12-18 09:49 | 32s | 801 | 18s | 56% | 16 | 2.0% | 3 |
+| EP14 Forssmann (LOOP) | 12-17 13:27 | 34s | 1052 (1050 API) | 16s | 48% | 23 | 2.2% | 2 |
+What the numbers say: EP18 - the first Short under the owner's 12-20 rules A/B/C (stay at the danger object for 8 s,
+twist at ~6 s, deep saturated look, building music) - is the best loop-format upload at 24 h (1,379 vs 792-1,240) and
+the first with a real viewer comment that reacts to the content; still under the 2,000 bar, so the decide rule waits for
+EP19 (EP17-EP19 median judged at the 12-23 run). Likes fell to 0.9 %.
+Lever taken into EP19: keep A/B/C unchanged (they moved the number up) and pick the single most-searched story of the
+week (NORAD Tracks Santa goes live on Christmas Eve) told as a mystery about a red phone: the hook line is the strange
+fact ("America's secret war phone was ringing!"), the twist at 5 s ("But the voice on the line was tiny"), the answer
+("Is this Santa Claus?") at 8 s, the name only at 23 s. Replied to the EP18 viewer comment.
 
 ## Review 2026-12-21 (live Data API counts at ~09:45 UTC; Analytics API 11-21..12-21 lags ~2 days)
 | video | published | len | views | avg view | retention | likes | like% | comments |

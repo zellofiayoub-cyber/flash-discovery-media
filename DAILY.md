@@ -620,3 +620,16 @@ they do differently and we now copy:
   were "busy" on the free tier -> synthesized SFX + EP17's fire. Music folder empty -> score.py + numpy drum build.
   Cost: plates ~6-15 min each with three queues + the character layer (948 frames ~25 min) on 2 cores; encode ~8 min.
   The Zapier upload with the thumbnail URL worked in one call.
+- 2026-12-22 (EP19 the 1955 Santa call on CONAD's red phone -> NORAD Tracks Santa, published EE7bHQd01AQ; 3rd seasonal
+  loop, closes the EP17-EP19 decide window - judge the median at the 12-23 run): 33.8 s, 95 words (ElevenLabs Alvin, one
+  take, 620 credits; leading 0.38 s silence trimmed -> first word 0.10 s, hook 3.02 w/s, HOOK OK with no atempo - short
+  [excited] sentences + a "!" on the hook line were enough), 12 shots, 5 new plates (shorts/norad/plates/plates.py
+  warroom(): teal steel panels, an emissive map board drawn by plates/board.py, consoles with radar scopes, a
+  hand-built desk so the holdout is exact) + EP18's H1/H3 home plates REUSED as-is (same CAMS + holdouts: copy the PNGs
+  and the home() set, no re-render - saves ~25 min). Owner rules A/B/C were already in the top section (EP18) and held.
+  Gotchas: area lights reflect as bright squares/streaks in a glossy board and in Poly Haven glass lamps - plates.py
+  area() now sets visible_glossy/visible_camera False; a hanging lamp at 2.9 m right over the desk filled the top of
+  the MCU (move practicals out of the lens cone); an insert camera 0.6 m from a 1.6 m character puts the face at the
+  frame top - instead PUNCH IN on the MCU plate in composite.py (zoom 1.3-1.4, y +0.03) so phone + eyes stay in frame;
+  a dark emissive-board plate grades to luma ~0.15 (readable, but don't hold it longer than 3 s). Cost: plates ~3-9 min
+  each (3 queues), character layer 1014 frames ~25 min in two halves, encode ~7 min; whole run ~50 min.
