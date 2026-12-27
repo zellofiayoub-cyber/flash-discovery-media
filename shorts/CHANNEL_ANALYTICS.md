@@ -1,5 +1,16 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+
+## Review 2026-12-27 (vidIQ analytics, before EP21)
+| video | views | avg view % | likes |
+|---|---|---|---|
+| EP20 NASA Soaker (12-25, 42 h) | 1,208 | n/a yet | 14 |
+| EP19 Santa phone (12-22) | 1,258 | 77.0 | 15 |
+| EP18 asbestos snow (12-21) | 1,489 | 121.7 | 12 |
+| EP17 candle tree (12-20) | 1,150 | 65.7 | 17 |
+Median EP17-19 = 1,258 (< 2,000) -> rule 13 fires: change the hook's visual style. EP18 (holiday object + danger) held viewers
+best. EP21 = that pattern (New Year ball + hot ash) in a new wide night look with bigger eyes. Closing ran: share prompt.
+
 ## STRATEGY CHANGE 2026-12-17 (owner: "reach 1,000,000 views, bold changes allowed")
 From EP14: 30-40 s LOOP format, spectacle at frame 0 + hook text, no outro, big-appeal topics (DAILY.md top section).
 Baseline to beat: ~1.2-1.4k views at 24 h, 59 % viewed vs swiped (channel, 30 d), ~41 s / 60 % average view.

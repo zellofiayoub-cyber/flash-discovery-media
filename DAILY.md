@@ -633,3 +633,14 @@ they do differently and we now copy:
   frame top - instead PUNCH IN on the MCU plate in composite.py (zoom 1.3-1.4, y +0.03) so phone + eyes stay in frame;
   a dark emissive-board plate grades to luma ~0.15 (readable, but don't hold it longer than 3 s). Cost: plates ~3-9 min
   each (3 queues), character layer 1014 frames ~25 min in two halves, encode ~7 min; whole run ~50 min.
+- 2026-12-27 (EP21 the Times Square ball, published Z7YJvR-p9EA; the 12-25 NASA Soaker Short 2IDM8UzYhdc = EP20 was made
+  outside this repo): 34.0 s, 104 words (Alvin, one take, 326 credits, atempo 1.07 -> hook 3.24 w/s), 14 shots, 9 plates in 5
+  sets (shorts/nyeball/plates/plates.py: night street + tower + 420 instanced hatted crowd, tower roof, office, restaurant,
+  modern roof). LEVER = the hook's visual style (EP17-19 < 2,000 at 24 h): wide night city, fireworks, hot ash. REUSE FROM HERE:
+  nyeball/char3d.ts (much bigger tall-oval eyes, pupils with `gaze: [x, y]`, hair no longer covers the brows, bigger
+  mouths; copy this one from now on), plates/tex.py (painted facades with an emission map = a whole lit city for free),
+  Film.tsx hats / fireworks / ashfall / crystal ball. Gotchas: additive sprites vanish on the transparent character layer -
+  use NormalBlending for anything that glows against the plate; street plates cost ~14 min at 70 %/12 samples with three
+  queues + the character layer (whole run ~60 min of rendering); a cover over a bulb-studded ball needs 15 % clearance.
+  UPLOAD: Zapier upload_video returned 429 twice; Windsor youtube_upload_video (account 142407 = Flash Discovery) worked at
+  once with the same raw GitHub URL, the cover goes in a second call (youtube_update_video_thumbnail).

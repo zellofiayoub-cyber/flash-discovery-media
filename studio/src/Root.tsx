@@ -21,6 +21,7 @@ import { StappLayer, STAPP_FRAMES } from "./videos/stapp/Film";
 import { LightsLayer, LIGHTS_FRAMES } from "./videos/lights/Film";
 import { SnowLayer, SNOW_FRAMES } from "./videos/snow/Film";
 import { NoradLayer, NORAD_FRAMES } from "./videos/norad/Film";
+import { NyeLayer, NYE_FRAMES } from "./videos/nyeball/Film";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="MorganShort" component={MorganShort} durationInFrames={MORGAN_FRAMES} fps={30} width={1080} height={1920} />
@@ -43,4 +44,5 @@ export const Root: React.FC = () => (<>
   <Composition id="NoradLayer" component={NoradLayer} durationInFrames={NORAD_FRAMES} fps={30} width={1440} height={2560} />
   <Composition id="LightsLayer" component={LightsLayer} durationInFrames={LIGHTS_FRAMES} fps={30} width={1440} height={2560} />
   <Composition id="StappLayer" component={StappLayer} durationInFrames={STAPP_FRAMES} fps={30} width={1440} height={2560} />
+  <Composition id="NyeLayer" component={NyeLayer} durationInFrames={NYE_FRAMES} fps={30} width={1440} height={2560} />
 </>);
