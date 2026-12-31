@@ -6,6 +6,45 @@ improved from the channel's own numbers. Approval to publish is standing (owner'
 Channel: Flash Discovery, UCHqziRhuPxor-tt8JbGTAyw (@flashddiscovery). YouTube is reached ONLY through the Zapier
 connector (YouTubeV4CLIAPI, default connection set). GitHub through Zapier (GitHubCLIAPI) and through this repo.
 
+## OWNER'S RULES 2026-12-31 - DAILY SHORT RESTARTED (this section overrides everything below where they conflict)
+Owner's words, summarised: publish every day without stopping; open with questions like the big stickman/Remotion
+channels; characters in Remotion that never stop moving, jumping, moving fast; fast camera; places (space etc.) in
+Blender with library materials (Poly Haven and others); a gripping topic; change the topic, niche or style freely -
+views are what matter; publish at a time that suits the American audience. Higgsfield is dropped (too expensive).
+D1. TIME: the Short goes public at 9:00 PM America/New_York. The run starts at about 6:40 PM New York. Upload it
+    PRIVATE with status.publishAt = today 21:00 New York time (convert with TZ=America/New_York; EST = 02:00 UTC next
+    day, EDT = 01:00 UTC), then read the video back and confirm publishAt. If scheduling is refused, or it is already
+    past 20:55, publish it public straight away. One Short per day. vidIQ benchmark 12-28: 00-03 UTC is the best
+    window for English Shorts, 14-20 UTC the weakest.
+D2. HOOK = A QUESTION, spoken in the first second and on screen from frame 0, answerable only by watching, usually
+    "What if you...?", "What happens if...?", "Why can't you...?", "How long could you survive...?". <= 8 words. It
+    must be about the VIEWER or something everyone knows, not about a historical person. (Rule "hook <= 6 words that
+    already says the strange thing" becomes: the question itself holds the strange thing.)
+D3. TOPICS: gripping what-if / survival / body / space / ocean / extreme-machine questions, plus modern inventions.
+    History only as one fast supporting fact. Escalate by steps (second 1, minute 1, hour 1, day 7...) so every 3 s
+    is worse or stranger than the last, with the biggest reveal in the last 5 s, then loop. Real science only, 2
+    sources per fact; when a number is an estimate say "about". Family-safe: no gore, no self-harm, nothing a viewer
+    could copy and get hurt by. Starter list in shorts/BACKLOG.md "WHAT-IF".
+D4. CHARACTERS: our own 3D cartoon characters (the approved look of the newest episodes), animated in
+    Remotion/three.js. They are NEVER still: a new action at least every 1-1.5 s (run, jump, fall, float, slide, get
+    blown away, panic, celebrate), whole-body squash and stretch, big faces. Fail the stills/motion check if any
+    character holds a pose longer than about 0.5 s. One recurring hero for every episode so viewers learn the channel.
+    Never copy another channel's characters.
+D5. CAMERA: fast and changing - a cut or a strong move every 1.5-2.5 s, snap zooms on punch words, orbits, follow
+    shots, low/high angles. Keep frames 0-20 sharp and readable (rule 19 stays: that was measured).
+D6. PLACES: Blender Cycles plates (space, planets, deep sea, storms, cities) with Poly Haven / ambientCG HDRIs,
+    textures and models; deep saturated colours. Use NASA public-domain imagery for planets where useful. Keep the
+    plate count to what the run can render in time (about 5-7).
+D7. VOICE: use ElevenLabs only while credits last (the owner cancelled the plan); otherwise Kokoro. The run never stops
+    for lack of credits. Never buy anything.
+D8. NO SHARED AFFILIATE PITCH unless the owner sends a product. Do not touch the links on the channel profile.
+D9. DECIDE: keep this question format for 10 Shorts (WQ01-WQ10), changing one lever at a time (topic type, first
+    frame, pace) and logging it in CHANNEL_ANALYTICS.md. After each 5, compare the 24 h median with the earlier
+    1.0-1.4k band. Any Short over 5,000 at 24 h -> make the next 3 in its mould. If the median of 10 is not better,
+    change the niche or style (the owner has pre-approved it) and say so in the message to him.
+    Context: 12-29 and 12-31 were two realistic AI product Shorts (eBXEveA4VCE: 621 views at ~53 h; KhLvE-OPx-0: 55 at
+    ~7 h, published 11:30 UTC) - that style is stopped.
+
 ## OWNER'S GOAL 2026-12-17: 1,000,000 VIEWS - the LOOP FORMAT (overrides every older rule below where they conflict)
 >>> OWNER'S NEW RULES 2026-12-20 (A, B, C - they override everything below where they conflict; applied from EP18)
 >>> A. STRUCTURE AFTER THE HOOK (retention curves): most Shorts lose ~1/3 of viewers in one cliff at 4.5-8 s, when the
