@@ -30,3 +30,6 @@ Would you jump in? 🪐 Yes or no?
 2026-12-31 ~00:25 UTC (01-01): uploaded PRIVATE via Zapier, publishAt 2027-01-01T02:00:00Z (21:00 New York 12-31) read
 back and confirmed; containsSyntheticMedia = true (videos.update response); not made for kids; thumbnail set.
 https://youtube.com/shorts/JiDfcO72EyQ
+2027-01-01 02:06 UTC: confirmed PUBLIC (28 views at +6 min). Comments posted: sources UgxURg3u3z2oa1N9GKl4AaABAg,
+question Ugw9pYmclpPtsa8awIF4AaABAg. (The API can't pin; a commentThreads insert on a PRIVATE scheduled video returns
+403, so comments go in after publishAt.) Media branch media-jupiter deleted via Zapier GitHub delete_branch.
