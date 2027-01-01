@@ -1,5 +1,27 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2026-12-31 (before WQ01; live Data API counts ~23:45 UTC + Analytics API 12-01..12-31, ~2 days lag)
+| video | published | len | views | avg view | avg view % | likes | shares |
+|---|---|---|---|---|---|---|---|
+| "Never Fill Your Tires To This Number" (KhLvE-OPx-0, realistic AI product style) | 12-31 11:30 UTC | 30s | 73 live (~12 h) | n/a yet | n/a yet | 0 | - |
+| "Why Your Car Won't Start In The Cold" (eBXEveA4VCE, realistic AI product style) | 12-29 13:09 | 25s | 621 live (~2.4 d) | n/a yet | n/a yet | 19 | - |
+| EP21 ball drop (Z7YJvR-p9EA) | 12-27 18:22 | 34s | 1,316 | 22s | 66.3 % | 13 | 0 |
+| EP20 NASA Soaker (2IDM8UzYhdc) | 12-25 21:46 | 32s | 1,210 | 16s | 53.0 % | 14 | 1 |
+| EP19 Santa phone (EE7bHQd01AQ) | 12-22 | 34s | 1,259 | 26s | 77.0 % | 15 | 0 |
+| EP18 asbestos snow (fggpn9nimAU) | 12-21 | 32s | 1,491 | 38s | 121.6 % | 12 | 1 |
+| EP17 candle tree (AWacdaDGbb0) | 12-20 | 38s | 1,151 | 24s | 65.7 % | 17 | 0 |
+What the numbers say: every animated loop Short since EP14 lands in the same 1.0-1.5k band (feed's first test pool);
+the two realistic AI product Shorts did WORSE (621 and 73), so the owner's restart back to animated cartoons is right.
+The best-held Short is still EP18 (121.6 % = rewatches: loops work when the story escalates). The top of the 30-day list
+is all ~1.3-1.5k, nothing broke out.
+Lever taken into WQ01 (owner 12-31 rules D1-D9): (1) TOPIC TYPE = a what-if SPACE question about the viewer (no history
+person), (2) a spoken + on-screen QUESTION hook from frame 0, (3) a recurring hero (kid astronaut, blue suit, yellow
+bolt) who never stops moving, (4) PUBLISH TIME 21:00 New York = 02:00 UTC (vidIQ: 00-03 UTC best for English Shorts;
+our uploads so far went out 09:00-13:00 UTC). WQ series log (D9, judge after 5 and 10):
+| WQ | title | id | publish (UTC) | len | 24 h views | avg view % | likes | lever / note |
+|---|---|---|---|---|---|---|---|---|
+| WQ01 | What If You Fell Into Jupiter? | JiDfcO72EyQ | 01-01 02:00 | 32.2 s | | | | first question-hook Short: space what-if, recurring astronaut hero, 9 PM NY slot; closing = binary comment question |
+
 
 ## Review 2026-12-27 (vidIQ analytics, before EP21)
 | video | views | avg view % | likes |

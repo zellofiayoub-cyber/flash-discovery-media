@@ -683,3 +683,14 @@ they do differently and we now copy:
   queues + the character layer (whole run ~60 min of rendering); a cover over a bulb-studded ball needs 15 % clearance.
   UPLOAD: Zapier upload_video returned 429 twice; Windsor youtube_upload_video (account 142407 = Flash Discovery) worked at
   once with the same raw GitHub URL, the cover goes in a second call (youtube_update_video_thumbnail).
+- 2026-12-31 (WQ01 "What If You Fell Into Jupiter?", first Short under the owner's 12-31 rules D1-D9): 32.2 s, 96 words
+  (ElevenLabs Alvin, one take, 277 credits, hook 3.51 w/s with no atempo - "[excited]" + a question as the first line), 20
+  shots, 7 plates (shorts/jupiter/plates/plates.py: banded Jupiter shader + red spot, cloud decks = noise-alpha planes,
+  a Vector-Rotate vortex, metal sea, core glow; Poly Haven HDRIs tinted for the air). NEW PATTERN FOR FALLING/FLOATING
+  STORIES: nothing touches the plate, so the character layer has its OWN camera orbiting the hero (no holdouts, no plate
+  cameras to match) - studio/src/videos/jupiter/Film.tsx (hero inside a pivot group: tumble = pivot rotation, squash =
+  pivot scale; SHOTS rows = [frame, plate, dist, azimuth, elevation, shift x, shift y]). Plates cost 2-6 min each at
+  55 %/12 samples (simple shaders); preview 20 %/8 = 20 s. Stills caught: the helmet highlight sprite read as a bald
+  patch (moved low/small), the hero's face hidden when the camera looks down on a head pitched down (keep camera
+  elevation <= 0.3 when headPitch > 0.2), the probe out of frame (keep props within x +-0.6 at dist 3-3.6, fov 46).
+  Recurring hero: kid astronaut, blue suit #1e7cff, yellow bolt badge, bubble helmet, white backpack - reuse him (D4).
