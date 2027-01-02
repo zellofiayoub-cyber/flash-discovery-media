@@ -45,6 +45,20 @@ D9. DECIDE: keep this question format for 10 Shorts (WQ01-WQ10), changing one le
     Context: 12-29 and 12-31 were two realistic AI product Shorts (eBXEveA4VCE: 621 views at ~53 h; KhLvE-OPx-0: 55 at
     ~7 h, published 11:30 UTC) - that style is stopped.
 
+D10. OWNER 2027-01-02 ON WQ02: "you rely only on close-ups, the ocean is almost absent or looks 2D, only a little of it
+    shows - very bad". Do not remake old Shorts; apply this from the next one (overrides D4/D5 framing where they conflict):
+    a. WIDE SHOTS: >= 40 % of shots show the PLACE, with the hero small (<= 1/4 of the frame height); every new place opens
+       with a wide. Closes (hero > 1/2 of the frame) <= 30 % of shots. The hook (frames 0-20) may stay close (rule 19).
+    b. REAL DEPTH, NOT A FLAT BACKDROP: render each place as a short Blender image SEQUENCE with a MOVING camera (dolly /
+       orbit / descent, ~2-4 s per shot at 40-55 %, 8-12 samples), not one still with a 2D zoom, so parallax is real.
+       Match the character-layer camera to the Blender camera for these wides (export its path), or keep the hero small
+       and centred so a mismatch cannot show. Compute allows it: WQ02 used ~40 min of the 2 h window.
+    c. FULL SCENES: foreground elements that pass the lens (rocks, kelp, coral, debris, bubbles), mid-ground life (fish
+       schools, creatures), a detailed floor/walls, volumetric-looking light shafts - never just a gradient + specks.
+       Poly Haven / ambientCG models and textures first.
+    d. GATE: before the final render, count wides/mediums/closes on the stills sheet and check that each place reads in
+       3D at a glance; fail and fix if closes dominate or any place looks like a flat painted backdrop.
+
 ## OWNER'S GOAL 2026-12-17: 1,000,000 VIEWS - the LOOP FORMAT (overrides every older rule below where they conflict)
 >>> OWNER'S NEW RULES 2026-12-20 (A, B, C - they override everything below where they conflict; applied from EP18)
 >>> A. STRUCTURE AFTER THE HOOK (retention curves): most Shorts lose ~1/3 of viewers in one cliff at 4.5-8 s, when the
