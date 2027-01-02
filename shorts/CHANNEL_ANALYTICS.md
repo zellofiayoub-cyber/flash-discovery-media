@@ -1,5 +1,22 @@
 # Flash Discovery (UCHqziRhuPxor-tt8JbGTAyw)
 
+## Review 2027-01-01 (before WQ02; live Data API counts ~23:45 UTC)
+Channel: 25 subscribers, 25,937 total views, 29 videos.
+| video | published (UTC) | views live | likes | comments |
+|---|---|---|---|---|
+| WQ01 Jupiter (JiDfcO72EyQ) | 01-01 02:00 | 1,188 (~22 h) | 11 | 3 |
+| Tires AI product (KhLvE-OPx-0) | 12-31 09:16 | 180 (~38 h) | 0 | 0 |
+| Cold car AI product (eBXEveA4VCE) | 12-29 13:09 | 624 (~3.4 d) | 19 | 2 |
+| EP21 ball drop (Z7YJvR-p9EA) | 12-27 18:22 | 1,316 | 13 | 2 |
+| EP20 NASA Soaker (2IDM8UzYhdc) | 12-25 21:46 | 1,210 | 14 | 0 |
+| EP19 NORAD (EE7bHQd01AQ) | 12-22 | 1,259 | 15 | 2 |
+| EP18 asbestos snow (fggpn9nimAU) | 12-21 | 1,492 | 12 | 6 |
+| EP17 candle trees (AWacdaDGbb0) | 12-20 | 1,152 | 17 | 2 |
+Reading: WQ01 (first question-hook, 9 PM NY) lands in the same first-test-pool band (~1.2k at 22 h) as the cartoon
+episodes, and far above the realistic AI product style (180 / 624) - so the cartoon what-if format stays (D9: judge after
+5). No Short is over 5,000, so no mould to copy yet. Lever for WQ02: topic type space -> ocean (one lever only); closing
+switches to the share prompt (rule 19 alternation).
+
 ## Review 2026-12-31 (before WQ01; live Data API counts ~23:45 UTC + Analytics API 12-01..12-31, ~2 days lag)
 | video | published | len | views | avg view | avg view % | likes | shares |
 |---|---|---|---|---|---|---|---|
@@ -20,7 +37,8 @@ bolt) who never stops moving, (4) PUBLISH TIME 21:00 New York = 02:00 UTC (vidIQ
 our uploads so far went out 09:00-13:00 UTC). WQ series log (D9, judge after 5 and 10):
 | WQ | title | id | publish (UTC) | len | 24 h views | avg view % | likes | lever / note |
 |---|---|---|---|---|---|---|---|---|
-| WQ01 | What If You Fell Into Jupiter? | JiDfcO72EyQ | 01-01 02:00 | 32.2 s | | | | first question-hook Short: space what-if, recurring astronaut hero, 9 PM NY slot; closing = binary comment question |
+| WQ01 | What If You Fell Into Jupiter? | JiDfcO72EyQ | 01-01 02:00 | 32.2 s | 1,188 (at 22 h) | | | first question-hook Short: space what-if, recurring astronaut hero, 9 PM NY slot; closing = binary comment question |
+| WQ02 | What If You Fell Into the Mariana Trench? | UK_L85pEB54 | 01-02 02:00 | 30.2 s | | | | lever: topic type SPACE -> OCEAN; same hero, same slot; closing = share prompt |
 
 
 ## Review 2026-12-27 (vidIQ analytics, before EP21)

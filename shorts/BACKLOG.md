@@ -10,7 +10,7 @@ W2. What if you jumped on the Moon? (space; how high, how long, then on other wo
 W3. What if Earth stopped spinning for one second? (everything keeps moving east)
 W4. How long could you survive in space without a suit? (about 10-15 s awake; keep it non-graphic)
 W5. What if you dug a hole through the Earth?
-W6. What happens at the bottom of the Mariana Trench? (pressure steps on the way down)
+W6. [DONE WQ02 UK_L85pEB54] What happens at the bottom of the Mariana Trench? (pressure steps on the way down)
 W7. What if the Sun vanished right now? (about 8 minutes before anyone notices)
 W8. What if the Moon came closer? (tides step by step)
 W9. Why can't a plane fly to space?

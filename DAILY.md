@@ -694,3 +694,14 @@ they do differently and we now copy:
   patch (moved low/small), the hero's face hidden when the camera looks down on a head pitched down (keep camera
   elevation <= 0.3 when headPitch > 0.2), the probe out of frame (keep props within x +-0.6 at dist 3-3.6, fov 46).
   Recurring hero: kid astronaut, blue suit #1e7cff, yellow bolt badge, bubble helmet, white backpack - reuse him (D4).
+- 2027-01-01 (WQ02 "What If You Fell Into the Mariana Trench?", UK_L85pEB54, scheduled 02:00 UTC 01-02): 30.2 s, 86 words
+  (ElevenLabs Alvin, one take, 509 credits, ~19.2k credits left on 01-01; hook 3.23 w/s, HOOK OK, no atempo). Reused the
+  WQ01 falling pattern whole (hero pivot + own orbit camera, no holdouts): studio/src/videos/trench/Film.tsx, 20 shots,
+  plates T1-T7 in shorts/trench/plates/plates.py (caustic surface, light shafts, glowing-speck planes, a Blender
+  anglerfish, ambientCG rock trench walls, Poly Haven sand floor, a displaced-cone Everest). TIMINGS on 2 CPUs: plates
+  41-138 s each at 55 %/12 (two queues), character layer 906 frames ~8 min, composite+encode ~6 min - the whole Short
+  fits in ~40 min of compute, so there is room for more shots/plates next time. GOTCHAS: (1) the rc_*.sh render names
+  frames 0-99 element-NN.png (2 digits) - to re-render a range delete element-[0-9][0-9].png too; (2) any head prop
+  (helmet lamp) must hide when unused - the dark lamp puck covered an eye on frame 0; (3) composite zoom >= 1.2 on a
+  2.3-2.6 m close crops the head: keep closes at z 1.0-1.1 with y offset -0.02..-0.1; (4) audio/mix.py drums(): guard
+  `if j > i` (crashed when a hit fell past the end). vidIQ not needed this run. Music folder still empty -> score.py.
